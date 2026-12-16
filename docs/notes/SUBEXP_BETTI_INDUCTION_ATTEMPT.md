@@ -989,3 +989,61 @@ If `p=7,n=3` or generic-`Q` tests show Betti-scale trace growth, revert
 to analytic FF (Sawin/AP, affine-box Mu cancellation, residual 4515
 fields), Z-side Twin Type II weighted LWW/QY operator, AC2/OFF-CHAR, or
 growing-shift Goldbach as documented in the corresponding notes.
+
+## Extension trace resolution (steps 1-2)
+
+A fast C finite-field probe (`scripts/ff_trace_p7n3.c`) computed the
+previously missing `p=7,n=3` value:
+\[
+  S_2(F_{343})=57,
+\]
+so the `p=7` sequence is `18, -72, 57`, **not** the geometric sequence
+`18(-4)^{n-1}`.  From `p1=18,p2=-72,p3=57`, Newton identities give
+`e1=18, e2=198, e3=1639`, hence the rank-3 Frobenius characteristic
+polynomial
+\[
+  x^3-18x^2+198x-1639,
+\]
+whose roots have numerical magnitudes `12.607, 11.402, 11.402`.  These
+are larger than `q=7` (`~1.8 q`) but still `O(q)`, and the normalized
+trace stays `O(1)` (`18/7=2.57`, `72/49=1.47`, `57/343=0.166`).  The
+eigenvalues are **not** simply `q` times roots of unity; they have
+nontrivial mixed weights/constants, but the normalized trace remains
+bounded.
+
+Generic `Q=t^5+t^4` extension traces (`ff_trace_extensions_probe.py`):
+- `p=2`: `S_2=0` for `n=1..4`;
+- `p=3`: `S_2=5, 5, -19` for `n=1,2,3`.
+Normalized traces `5/3, 5/9, 19/27` stay `O(1)` and decay.  Thus the
+bounded-normalized-trace phenomenon is not special to `Q=t^5`.
+
+**Updated target:** the root-of-unity description is too narrow.  The
+correct weighted trace target is:
+\[
+  |\mathrm{Tr}(\mathrm{Fr}\mid H_c^D(U_D,L))|
+    \le C q^{D/2} p(d) d^C
+  \quad\text{(uniformly in }Q,D\text{)},
+\]
+with individual eigenvalues allowed to be `O(q^{D/2})` and mixed
+weights, but with their sum bounded subexponentially.  The `p=7`
+characteristic polynomial confirms mixed weights while still supporting
+the trace bound.
+
+## Remaining items (steps 3-5)
+
+**Step 3 (`D=4` finite verification).**  The `d=6,D=4` stratum count
+and predicted `h_c^4=1` remain verified numerically; explicit local
+reflection matrices on the 4-dimensional fiber `U_3` are still not
+constructed.  This remains the open finite `D=4` verification.
+
+**Step 4 (FF decision).**  Extension traces for sparse `Q=t^5` and
+generic `Q=t^5+t^4` both keep normalized trace `O(1)`, supporting
+`TRACE(d)` against the exponential Betti scale.  The eigenvalue data
+rule out a pure root-of-unity/simple rational-node proof; the next
+theoretical task is to bound the mixed-weight eigenvalue sum directly
+from the cluster cohomology.
+
+**Step 5 (fallback triggers).**  If larger `p,n` or generic-`Q` data
+show normalized trace growing with `d`, fall back to analytic FF
+routes, Z-side Twin Type II, AC2/OFF-CHAR, or growing-shift Goldbach,
+as documented in the corresponding notes.

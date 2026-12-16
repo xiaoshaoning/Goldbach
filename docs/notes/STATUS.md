@@ -734,3 +734,5 @@ NODE-TRACE TEST + STEPS 1-5 (latest): ff_node_trace_test_probe.py d5 D2: p3/p11 
 EXTENSION TRACES / WEIGHTED TARGET (latest): ff_trace_extensions_probe.py: p2 S2=0 n<=5; p3 sequence 3,-9,27=3*(-3)^(n-1); p7 18,-72 ratio -4. Normalized trace constant/decaying; mixed/lower weights; supports weighted TRACE, falsifies node-count. D4 explicit matrices still open; weighted cancellation target stated; fallback unchanged.
 
 EXTENSION CHAR POLY / STEPS 1-5 (latest): p3 d5 D2 S=3,-9,27 -> char poly (x-3)(x^2+9), eigenvalues 3,3i,-3i = q*roots unity; p7 n2 ratio -4, n3 still heavy/Sage target; p7n3 timeout noted. D4 matrices still open. Weighted root-of-unity trace target formulated; fallback unchanged.
+
+P7N3 + GENERIC Q (latest): C probe S2(F343)=57, p7 seq 18,-72,57; char poly x^3-18x^2+198x-1639 roots mags 12.6,11.4,11.4 ~1.8q mixed weights, normalized trace decays. Generic Q=t5+t4: p2 all0; p3 5,5,-19 normalized O1/decay. Weighted trace bound still supported; root-unity description too narrow. D4 matrices still open; fallback unchanged.

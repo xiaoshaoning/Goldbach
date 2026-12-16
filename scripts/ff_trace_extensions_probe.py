@@ -230,6 +230,21 @@ def S2_extension(p, n):
     return total
 
 
+def S2_extension_Q(p, n, Qcoeffs):
+    """Qcoeffs low->high monic degree5; h monic degree2."""
+    F = GF(p, n, IRRED[p][n])
+    total = 0
+    neg_one = F.neg[F.one]
+    for a in range(F.q):
+        for b in range(F.q):
+            f = [F.add[Qcoeffs[0]][F.neg[a]],
+                 F.add[Qcoeffs[1]][F.neg[b]],
+                 F.add[Qcoeffs[2]][neg_one],
+                 Qcoeffs[3], Qcoeffs[4], Qcoeffs[5]]
+            total += mobius_degree5(f, F)
+    return total
+
+
 def main():
     print("p  n   q    S_2(d=5,D=2)")
     expected = {
@@ -242,8 +257,13 @@ def main():
             val = S2_extension(p, n)
             print(f"{p}  {n}  {p**n:3d}  {val:8d}")
             assert val == expected[(p, n)]
+    print("generic Q=t^5+t^4 (coeffs low->high [0,0,0,0,1,1]):")
+    Qg = [0, 0, 0, 0, 1, 1]
+    for p, n in [(2, 1), (2, 2), (2, 3), (2, 4), (3, 1), (3, 2), (3, 3)]:
+        val = S2_extension_Q(p, n, Qg)
+        print(f"{p}  {n}  {p**n:3d}  {val:8d}")
     print("EXTENSION TRACE PROBE COMPLETED")
-    print("p=3: 3,-9,27 = 3*(-3)^(n-1); p=7: 18,-72 ratio -4")
+    print("p=3: 3,-9,27 = 3*(-3)^(n-1); p=7: 18,-72 (n3=57 via C); generic Q: 5,5,-19 for p3 n1..3")
 
 
 if __name__ == "__main__":
