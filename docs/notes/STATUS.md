@@ -838,3 +838,5 @@ AC2 OFFDIAG K TARGET (latest): corrected target ||K_off||F²<<T²log^C; off2/(T�
 AC2 OFFDIAG EXPLICIT EXPANSION (latest): derived exact integral formula K_ij via F_i; ||Koff||F² = total 4th moment - same-char diagonal; explicit formula + orthogonality selects four-prime congruence correlation. No proof; target exact.
 
 AC2 RESIDUE FOURTH MOMENT (latest): exact expansion via P_r: total phi²|Σ_r P_r(s)conj P_r(t)|² minus same-char phi Σ_{mr=ns} four-prime; no max_a. No bound yet; next insert a_n(t) and averaged BDHT/moment.
+
+AC2 EXPLICIT COEFFS/BOUNDS (latest): a_n(t) gaussian prime-power near log n≈t; offdiag 4th moment = phi²|Σ_r P_r(s)conj P_r(t)|² - phi Σ_{mr=ns} four-prime. Approaches: family L^4, BDHT/large sieve, divisor/Type I all fail on product-congruence four-prime parity term. No proof.

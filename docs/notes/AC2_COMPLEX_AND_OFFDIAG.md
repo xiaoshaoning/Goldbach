@@ -466,3 +466,49 @@ the main fourth-moment structure.  No bound of this difference by
 `T^2 log^C(qT)` is proved; the next analytic step is to insert the
 explicit-formula coefficients `a_n(t)` and apply averaged BDHT/
 fourth-moment/divisor-sum estimates to the two residue-class sums.
+
+## Explicit-formula coefficients and averaged bounds attempt
+
+For a zero-test function `h(γ)` the explicit formula gives
+\[
+  \sum_{\rho\in Z_\chi}h(\gamma)
+  =-\frac1{2\pi}\sum_{n\ge1}
+     \Lambda(n)\chi(n)n^{-1/2}\,\widehat h(\log n)
+   +\text{archimedean/trivial}.
+\]
+For `h(γ)=e^{i t γ}` (with a smooth cutoff at scale `T`, e.g.
+`h_T(γ)=e^{i tγ}e^{-(γ/T)^2}`), `\widehat h_T(log n)` is supported near
+`log n≈t` with width `1/T`, so
+\[
+  F_\chi(t)\approx \sum_n a_n(t)\chi(n),\qquad
+  a_n(t)\sim \frac{T}{2\pi}\Lambda(n)n^{-1/2}
+     e^{-T^2(t-\log n)^2/4},
+\]
+plus archimedean/trivial terms.  Thus `P_r(t)=sum_{n≡r(q)}a_n(t)` is a
+prime-power sum in a residue class localized near `n≈e^t`, width
+`|t-log n|≲1/T`.
+
+Inserting this into the off-diagonal fourth moment gives a difference of
+two averaged congruence sums:
+- total term: `phi(q)^2 |sum_r P_r(s)conj P_r(t)|^2`, which expands into
+  two independent prime-power residue conditions;
+- diagonal term: `phi(q) sum_{mr≡ns (q)} a_m(s)\bar a_n(s)
+  a_r(t)\bar a_s(t)`, a product-congruence fourth moment of prime-power
+  blocks near `e^s` and `e^t`.
+Both are averages over **all** residues, not `max_a`.
+
+Standard tools considered:
+1. **Fourth moment of Dirichlet L-functions over complete character
+   families** (orthogonality/approximate functional equation) controls
+   `sum_i |L(s,chi_i)|^4`-type objects, but our object is a fourth moment
+   of zero sums/prime-power blocks with a short log window, not directly a
+   standard L-value moment.
+2. **Barban--Davenport--Halberstam/large-sieve** controls second moments
+   of prime sums in AP; applied to `P_r` it bounds
+   `sum_r |P_r|^2` by diagonal+large sieve, but not the difference of the
+   two congruence products above (four prime variables with `mr≡ns`).
+3. **Divisor-sum/Type I estimates** handle `m r≡n s` after splitting with
+   `gcd(m,n)`; the remaining coprimality/prime-power correlation is again
+   parity-sensitive and not controlled by elementary divisor bounds.
+No proof of `||K_off||_F^2<<T^2 log^C(qT)` obtained; the exact prime-side
+target is now the difference of the two averaged fourth moments above.

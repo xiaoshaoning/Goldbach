@@ -523,3 +523,5 @@ the folder to a local disk first, or run
    Derived explicit off-diagonal fourth-moment expansion for K_off; no proof yet.
 
    Exact residue-class fourth-moment expansion for AC2 K_off derived; no bound.
+
+   Inserted explicit-formula coefficients; averaged bounds attempted, remaining four-prime product congruence parity term.
