@@ -641,3 +641,5 @@ the folder to a local disk first, or run
    Added averaged-over-moduli autocorrelation probe/target; finite scaling O(1) and tight.
 
    Added Lean theorem for averaged-moduli Cauchy step in averaged autocorr target.
+
+   Observed autocorr S_q~c phi^2 T (T*S_norm constant), giving extra T room in averaged target.

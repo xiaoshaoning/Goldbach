@@ -58,3 +58,37 @@ for finite moduli `Fin N`, if `m q ^ 2 <= S q` for all `q`, then
 \]
 Compiled with `lake env lean`.  The arithmetic bound on `S_q` (the
 autocorrelation sum) remains the external condition.
+
+## T-scaling of S_avg_norm: an extra T margin
+
+From the probe table (logx=100):
+
+| T | actual `S_avg_norm` | T*actual | CUE `S_avg_norm` | T*CUE |
+|---:|---:|---:|---:|---:|
+| 25 | 1.096 | 27.4 | 0.628 | 15.7 |
+| 50 | 0.604 | 30.2 | 0.362 | 18.1 |
+| 75 | 0.445 | 33.4 | 0.234 | 17.5 |
+| 100 | 0.294 | 29.4 | 0.184 | 18.4 |
+
+Thus empirically (and in the synthetic baselines)
+\[
+S_q \;\asymp\; c\,\varphi(q)^2 T,
+\qquad
+\frac{S_q}{\varphi(q)^2T^2}\asymp \frac{c}{T}.
+\]
+So the averaged autocorrelation target
+\[
+\sum_{q\le Q}S_q\ll Q^3T^2\log^C(qT)
+\]
+has an extra factor of `T` of room compared with the observed/random
+scaling `Q^3 T`; the finite data even suggest the stronger target
+\[
+\sum_{q\le Q}S_q\ll Q^3 T\log^C(qT)
+\]
+(and this holds for the CUE/Poisson baselines as well).
+
+This is a key difference from the earlier `K_off`/`E_q` Cauchy targets,
+which scaled like `φ/T` and failed when `φ >> T`.  The autocorrelation
+averaged target is therefore a potentially viable uniform route; the
+remaining analytic problem is to prove the summed autocorrelation bound
+via large-sieve/character orthogonality across moduli.

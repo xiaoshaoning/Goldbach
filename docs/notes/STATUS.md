@@ -956,3 +956,5 @@ AC2 AUTOCORR DECOMP (latest): sum|R_h| dominated by cross character pairs 78-93%
 AC2 AVG AUTOCORR (latest): Cauchy over q gives target sum_{q<=Q} S_q << Q^3 T^2 log^C; cached q=29..53 T<=100 S_avg_norm .29-1.37 and aggregate bound tight vs actual. Finite diagnostic only.
 
 AC2 AVG AUTOCORR LEAN (latest): added Lean theorem ac2_summed_maxdev_bound ((sum m)^2 <= N sum S if m^2<=S), compiling; arithmetic S_q bound remains external.
+
+AC2 AVG AUTOCORR T-SCALING (latest): T*S_avg_norm roughly constant ~29-33 actual, ~16-18 CUE (logx100); S_q~c phi^2 T, so averaged target Q^3 T^2 has extra T margin; stronger Q^3 T target plausible; analytic proof still open.
