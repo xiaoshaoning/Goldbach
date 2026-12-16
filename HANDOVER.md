@@ -439,3 +439,5 @@ the folder to a local disk first, or run
    D4,d7 p2 n1..6 sequence gives rank5 inconsistency; normalized +-3 O1.
 
    d6 D4 p5 rank1 geometric 25^n confirmed; d7 D4 p3 zeros n1..4 and p2 mismatch.
+
+   d7 D4 p2 n7=0; order3 char λ³=-64 rank3 not5; slice Betti formula falsified at D4.

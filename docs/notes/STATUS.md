@@ -754,3 +754,5 @@ STEPS 1-5 D4/D7 (latest): abstract S5 standard reflection model D4 d6 rank4 inva
 D4 D7 P2 N5-N6 (latest): sequence 0,0,192,0,0,-12288 normalized +3/-3; rank5 Newton fit inconsistent (predicts +12288 at n6) => D4 cohom rank/degree or Betti formula needs revision; normalized trace still O1. D4 geometric matrices still open; fallback unchanged.
 
 D4 D6/D7 GOOD PRIMES (latest): d6 D4 p5 S4=25,625=25^n pure rank1 weight q^2 confirms Betti at d6; d7 D4 p3 n1..4 all 0; p2 0,0,192,0,0,-12288 still rank5 inconsistent; sparse/root-unity pattern suggests richer spectrum. Geometric D4 matrices still open; fallback unchanged.
+
+D4 D7 N7 RESOLUTION (latest): p2 sequence 0,0,192,0,0,-12288,0 satisfies S_n=-64 S_{n-3}; eigenvalues λ^3=-64 magnitude4=q²; multiplicity sum=3 => rank3 not C(5,4)=5. Betti formula C(d-2,D) FALSIFIED at D4,d7. p5 traces -25,625; p3 zeros. Normalized traces still O1; need revised cohom-degree/Betti formula; D4 matrices open.

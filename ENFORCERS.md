@@ -106,6 +106,9 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ff_trace_D4_d6_p5_n1.c` | C p=5 F5 d=6 D=4 S4=25 | run |
 | `scripts/ff_trace_D4_d6_p5_n2.c` | C p=5 F25 d=6 D=4 S4=625 | run |
 | `scripts/ff_trace_D4_d7_p3_n1..4.c` | C p=3 F3..F81 d=7 D=4 traces all 0 | run |
+| `scripts/ff_trace_D4_d7_p2_n7.c` | OpenMP C p=2 F128 D4,d7 trace S7=0 | run |
+| `scripts/ff_trace_D4_d7_p5_n1.c` | C p=5 F5 D4,d7 trace -25 | run |
+| `scripts/ff_trace_D4_d7_p5_n2.c` | C p=5 F25 D4,d7 trace 625 | run |
 | `scripts/ff_trace_D4_d7_p2_n6.c` | OpenMP C p=2 F64 D=4,d=7 trace S4=-12288 | compiled/run |
 | `scripts/ff_trace_D4_d7_probe.py` | p=2,d=7,D=4 extension traces 0,0,192,0 | pass |
 | `scripts/ff_trace_p5n4_D3_random.c` | OpenMP C p=5 F625 rank-4 completion S3=-1250 | compiled/run (20 cores) |

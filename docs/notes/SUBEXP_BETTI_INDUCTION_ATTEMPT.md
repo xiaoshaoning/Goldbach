@@ -1440,3 +1440,58 @@ rank-`C` geometric model.
 
 **Step 5 (fallback).**  Fallback routes unchanged if the D=4,d=7
 spectrum cannot be fit into the Betti/trace framework.
+
+## D=4,d=7,p=2 n=7 resolution: rank/Betti formula fails (steps 1-5)
+
+The OpenMP C probe `ff_trace_D4_d7_p2_n7.c` computed
+\[
+  S_7=0,
+\]
+so the `p=2` sequence through `n=7` is
+\[
+  0,\ 0,\ 192,\ 0,\ 0,\ -12288,\ 0.
+\]
+It satisfies the order-3 recurrence
+\[
+  S_n=-64 S_{n-3}\qquad(n\ge4),
+\]
+with characteristic eigenvalues satisfying `lambda^3=-64` (magnitude
+`4=q^{D/2}` for `q=2,D=4`).  Even allowing coalescing eigenvalues, the
+weighted multiplicity is fixed by
+`S_3 = -64 * (sum of multiplicities) = 192` (up to the cohomological
+sign), giving total multiplicity **3**, not `C(5,4)=5`.
+
+Thus:
+- at `d=7,D=4`, the total cohomological rank is `3`, not `5`;
+- the slice Betti formula `h_c^D=C(d-2,D)` **fails** at `D=4`;
+- earlier `d=6,D=4` rank-1 and `d=5,D=4` top-zero remain consistent
+  with observed counts, but the general formula must be revised.
+
+**Good-prime cross-check at p=5 (`Q=t^7+t^6`).**
+`ff_trace_D4_d7_p5_n1/n2.c` give
+\[
+  S_4(F_5)=-25,\qquad S_4(F_{25})=625,
+\]
+i.e. normalized `-1,+1`; compatible with a single weight-`q^2`
+eigenvalue `-25` (or a different higher-degree decomposition), further
+showing the naive `C(5,4)` prediction needs revision.
+
+## Step status
+
+**Step 1 (n=7 trace).**  Done; recurrence order3, rank 3, Betti formula
+fails at `D=4,d=7`.
+
+**Step 2 (cross-prime).**  p=5 gives `-25,625`; p=3 zeros through
+`n=4`; p=2 order-3 sequence; consistent with a smaller/higher-degree
+spectrum and not with simple rank5.
+
+**Step 3 (geometric D=4 matrices).**  Still not constructed; must be
+redone with the corrected D=4 rank.
+
+**Step 4 (Betti/trace).**  Normalized traces remain `O(1)` in all data
+(p2 max 3, p5 max1), so `TRACE` scaling survives, but the slice Betti
+formula `C(d-2,D)` is now falsified at `D=4`; the general cohom-degree
+formula must be recomputed.
+
+**Step 5 (fallback).**  Fallback routes unchanged: analytic FF,
+Z-side Twin Type II, AC2/OFF-CHAR, growing-shift Goldbach.
