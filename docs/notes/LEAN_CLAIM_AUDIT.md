@@ -112,3 +112,5 @@ interpretation remaining external.
 - `lean/Goldbach/AC2RatioBound.lean`: `ac2_ratio_l1_bound` verifies deterministic `norm(sum z_s A_s) <= sum norm(A_s)` for unit character values; the bound on L1 is an external condition.
 
 - `lean/Goldbach/AC2RatioBound.lean`: `ac2_summed_maxdev_bound` verifies finite averaged-moduli Cauchy step `(sum m)^2 <= N sum S` from `m^2 <= S`; arithmetic `S_q` bound is an external condition.
+
+- `lean/Goldbach/AC2RatioBound.lean`: `ac2_mgf_max_bound` verifies deterministic exponential-moment-to-maximum step; the MGF bound (SG) is an external analytic condition.

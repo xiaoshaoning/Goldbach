@@ -39,3 +39,15 @@ Findings:
 - (SG) is still an open arithmetic/analytic input, but it is a concrete
   formulation supported by the finite data and replaces vague "Gaussian
   behavior" assumptions.
+
+## Lean-verified Markov/union-bound bridge
+
+Added `ac2_mgf_max_bound` in `lean/Goldbach/AC2RatioBound.lean`:
+if `sum_a exp(t z_a) <= N exp(C t^2)` and `t>0`, then for every residue
+\[
+ z_a \le \frac{\log N + C t^2}{t}.
+\]
+Choosing `t = sqrt(log N / C)` gives `z_a <= 2 sqrt(C log N)`.
+This formally verifies the deterministic passage from the sub-Gaussian MGF
+condition (SG) to the residue maximum bound; the MGF estimate itself remains
+the external analytic input.

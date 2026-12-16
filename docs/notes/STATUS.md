@@ -1016,3 +1016,5 @@ AC2 BERNSTEIN SHELL (latest): local window bound max/(b*local)<=3.01 supported; 
 AC2 SUP T PROBE (latest): cumulative max over T'<=100 attained at T'=100 in all q=43,47,53 logx25/100; no intermediate-T excursion. Finite diagnostic only.
 
 AC2 SUBGAUSSIAN TARGET (latest): formulated (SG) mean exp(tZ)<=exp(Ct^2); finite logMGF/t^2 .39-1.54, maxZ 2.8-5.5 consistent; would imply R3 maxdev<=sqrt(log phi)RMS if proven. Finite diagnostic only.
+
+AC2 MGF LEAN (latest): added Lean ac2_mgf_max_bound; deterministic MGF->max bridge verified, analytic (SG) remains external.

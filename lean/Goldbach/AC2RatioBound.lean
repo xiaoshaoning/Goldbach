@@ -184,4 +184,32 @@ theorem ac2_summed_maxdev_bound
           exact mul_le_mul_of_nonneg_left h2 (Nat.cast_nonneg _)
     _ = (N : ℝ) * ∑ q : Fin N, S q := by rw [hcard]
 
+
+/-- Markov/union-bound step: an exponential-moment bound
+`sum_a exp(t z_a) <= N exp(C t^2)` implies every `z_a` is at most
+`(log N + C t^2)/t` for `t > 0`.  This is the deterministic bridge from the
+sub-Gaussian MGF target (SG) to the residue maximum bound. -/
+theorem ac2_mgf_max_bound
+    {N : ℕ} (z : Fin N → ℝ)
+    (t C : ℝ) (ht : 0 < t)
+    (hmgf : ∑ a : Fin N, Real.exp (t * z a)
+              ≤ (N : ℝ) * Real.exp (C * t ^ 2))
+    (a : Fin N) :
+    z a ≤ (Real.log (N : ℝ) + C * t ^ 2) / t := by
+  have hNpos : (0 : ℝ) < (N : ℝ) := by
+    exact_mod_cast (Nat.lt_of_le_of_lt (Nat.zero_le a.val) a.isLt)
+  have hsingle : Real.exp (t * z a)
+      ≤ ∑ b : Fin N, Real.exp (t * z b) := by
+    exact Finset.single_le_sum
+      (fun b _ => Real.exp_nonneg (t * z b)) (Finset.mem_univ a)
+  have hle : Real.exp (t * z a)
+      ≤ (N : ℝ) * Real.exp (C * t ^ 2) := le_trans hsingle hmgf
+  have hlog := Real.log_le_log (Real.exp_pos _) hle
+  rw [Real.log_exp, Real.log_mul (ne_of_gt hNpos) (Real.exp_ne_zero _),
+      Real.log_exp] at hlog
+  have hmul : t * z a ≤ Real.log (N : ℝ) + C * t ^ 2 := by
+    simpa [mul_comm] using hlog
+  have hdiv := div_le_div_of_nonneg_right hmul (le_of_lt ht)
+  rwa [mul_div_cancel_left₀ (z a) (ne_of_gt ht)] at hdiv
+
 end Goldbach

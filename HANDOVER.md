@@ -701,3 +701,5 @@ the folder to a local disk first, or run
    Sup_T probe: cumulative maximum attained at largest T in tested cases.
 
    Added MGF probe and explicit sub-Gaussian target (SG).
+
+   Added Lean ac2_mgf_max_bound for sub-Gaussian maximum bridge.
