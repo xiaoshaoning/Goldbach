@@ -715,3 +715,5 @@ the folder to a local disk first, or run
    Quantified absolute additive energy loss 41-156; phase cancellation required.
 
    Random large-logx sampling up to1e6 shows no resonances.
+
+   Recorded proof attempts for maximal/local large-sieve and RMS inputs; obstruction isolated.

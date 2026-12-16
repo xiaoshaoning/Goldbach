@@ -1030,3 +1030,5 @@ AC2 LOCAL AVG PROOF ATTEMPT (latest): local average =Ddiag+oscillatory dense-fre
 AC2 ADDITIVE ENERGY (latest): absolute shell cross-term bound Wabs/Ddiag=41-156; phase cancellation essential; no triangle-bound local average proof. Finite diagnostic only.
 
 AC2 RANDOM LARGE LOGX (latest): 25 random logx up to1e6 q43,47,53 T100; max maxdev/(phiT)<=.790 avg~.50; E_norm<=2.88; no resonance. Finite diagnostic only.
+
+AC2 LARGE SIEVE ATTEMPT (latest): tried Montgomery-Vaughan large sieve (no frequency separation), long-L average vs max, additive energy 41-156 loss, explicit formula returns Type III; RMS cross-shift needs character orthogonality. No proof.
