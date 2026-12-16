@@ -519,3 +519,5 @@ the folder to a local disk first, or run
    L2/K Frobenius probe: sufficient target ||K||_F^2<<T^2 log^C gives AC2 max_a; finite support, proof open.
 
    Corrected AC2 sufficient target to off-diagonal K energy; finite ratios support; fourth-moment expansion formulated.
+
+   Derived explicit off-diagonal fourth-moment expansion for K_off; no proof yet.

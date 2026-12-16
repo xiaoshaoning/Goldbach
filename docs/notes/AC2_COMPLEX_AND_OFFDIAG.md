@@ -379,3 +379,42 @@ character pairs `i!=j`.  Expanding `F_i` and summing over `i!=j` uses
 character orthogonality to select congruence conditions on the associated
 prime powers; the `i=j` diagonal is removed.  This is the precise
 complete-family fourth-moment object to bound.  No proof yet.
+
+## Explicit expansion of off-diagonal fourth moment (step 1)
+
+Let `Z_i` be the zeros of `L(s,chi_i)` and
+`F_i(t)=sum_{gamma in Z_i} e^{it gamma}` (truncated/smoothed).
+Using `w(u)=4/(4+u^2)=int e^{-2|xi|} e^{i xi u} dxi`, we have
+\[
+  K_{ij}=\int e^{-2|\xi|}
+    F_i(L+\xi)\overline{F_j(L+\xi)}\,d\xi,\qquad L=\log x.
+\]
+Therefore
+\[
+  \|K_{\rm off}\|_F^2
+  =\sum_{i\ne j}|K_{ij}|^2
+  =\int\!\!\int e^{-2|\xi|-2|\eta|}
+    \Bigl[\Bigl|\sum_i F_i(L+\xi)\overline{F_i(L+\eta)}\Bigr|^2
+      -\sum_i |F_i(L+\xi)|^2|F_i(L+\eta)|^2\Bigr]
+    d\xi d\eta .
+\]
+The bracket is the **off-diagonal fourth moment** over distinct
+characters.
+
+Inserting the explicit formula for each `L(s,chi_i)` replaces `F_i(t)` by
+a sum over prime powers `n` with coefficients `Lambda(n)chi_i(n)n^{-1/2}`
+and archimedean/trivial terms.  Summing over `i` and using character
+orthogonality:
+- `sum_i chi_i(n)\bar chi_i(m)` selects `n==m mod q` (for units);
+- the squared expression selects two independent congruences;
+- subtracting the `i=j` term removes the contribution where both pairs
+  use the same character, leaving a sum over pairs of character ratios
+  with congruence constraints among the four prime-power variables.
+
+Thus `||K_off||_F^2` is a complete-family fourth moment of Dirichlet
+L-functions/prime powers with off-diagonal character pairs removed.
+Elementary divisor/congruence bounds would need to control the remaining
+four-prime congruence correlation; no proof of the target
+`||K_off||_F^2 << T^2 log^C(qT)` is obtained.  The expansion identifies
+the exact object: a fourth moment over a full character family, not a
+fixed-shift Chowla correlation.

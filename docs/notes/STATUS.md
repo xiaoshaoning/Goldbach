@@ -834,3 +834,5 @@ AC2 RATIO T-SCALING (latest): max nonprincipal |A_s|/T O1 (q11 up to2.36), /(T l
 AC2 L2/K FROBENIUS TARGET (latest): ||A_non||2/(sqrtφ T logqT)<=.31; ||K||F2/(T²log²qT)<=.42. Bound ||K||F2<<T²log^C implies max_a<=√φ||A||2<=φTlog^{C/2} -> C2strong! Sufficient target clean; zero-pair energy proof still missing. Pause finite AC2.
 
 AC2 OFFDIAG K TARGET (latest): corrected target ||K_off||F²<<T²log^C; off2/(T²log²) .011/.040/.162 q5/q7/q11 T30; avoids diagonal phi T². Fourth-moment expansion over i!=j via character orthogonality; no proof.
+
+AC2 OFFDIAG EXPLICIT EXPANSION (latest): derived exact integral formula K_ij via F_i; ||Koff||F² = total 4th moment - same-char diagonal; explicit formula + orthogonality selects four-prime congruence correlation. No proof; target exact.
