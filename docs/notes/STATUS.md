@@ -966,3 +966,5 @@ AC2 SHIFT GAUSSIAN (latest): max_s |A_s|/sqrt(D_s) tracks sqrt(2log phi) (ratio 
 AC2 SHORT HEIGHT (latest): T=5..100 q=29..53; E_norm grows ~phi/T, D_s/T² up to18 (rules out D_s target if q>>T), S_norm stays ~1-3.6, max |A_s|/(Tlog)<=1.74; direct pointwise/A_s and averaged S routes more viable. Finite diagnostic only.
 
 AC2 SHIFT WINDOW (latest): sharp/Fejer/Gauss A_s pointwise scan q=43,47,53 T=100 dense logx; sharp max |A_s|/(Tlog)<=0.781, smoothing reduces scale 2-3x but same structure. Finite diagnostic only.
+
+AC2 GRAM PSD (latest): K Hermitian PSD via positive Lorentzian kernel, eff rank ~55-60%, trace/(phiT)~1.1; positivity alone insufficient (loses phi). Finite diagnostic only.

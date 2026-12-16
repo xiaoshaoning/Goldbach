@@ -651,3 +651,5 @@ the folder to a local disk first, or run
    Short-height T=5..100 scan: D_s/T² grows up to18, E_norm ~phi/T; S_norm and pointwise A_s remain moderate.
 
    Windowed pointwise A_s scan: sharp max <=0.781, smoothing reduces scale but not structure.
+
+   Verified PSD Gram structure of K; full rank, trace bound loses phi.
