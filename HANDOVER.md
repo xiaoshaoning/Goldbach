@@ -346,3 +346,4 @@ the folder to a local disk first, or run
    Added ac2_complex_logx_scan.py: logx scan confirms no off-origin max/avg spike in finite model.
    Added full paper docs/paper/goldbach_full.tex/pdf and Lean PaperSkeleton.lean (verified along with Deterministic.lean).
    Review pass: shared numeric_utils/lww_finite_model, cleaned ENFORCERS and stale FF status in summary docs/z_progress.
+   Added GALOIS_GROUP_ACTION_INVESTIGATION.md: Galois/SGA analysis of remaining gaps; no proof, explains missing Frobenius/purity/mu trace.

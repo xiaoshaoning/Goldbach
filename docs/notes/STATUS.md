@@ -596,3 +596,5 @@ FF NOTE REVISED (latest): `docs/paper/ff_goldbach_note.tex/pdf` now explicitly s
 
 REVIEW PASS (latest): centralized duplicated sieve helpers in `scripts/numeric_utils.py` and shared LWW finite model in `scripts/lww_finite_model.py`; removed dead code in twin_circle probe; ENFORCERS now covers all 69 scripts + Lean files; stale FF claims in STATUS/NEXT/Z_ATTACK/FINAL_THEOREM/ASSEMBLED and z_progress updated to unconditional-asymptotic vs conditional-exact distinction.
 
+GALOIS INVESTIGATION (latest): `GALOIS_GROUP_ACTION_INVESTIGATION.md` examines whether Gal(Qbar/Q)/SGA/Grothendieck can address gaps. Findings: FF uses canonical Frob_q + Deligne purity; over Q no canonical Frobenius/weight bound, Spec Z no finite-field trace formula, mu not finite-dimensional Galois trace, and cyclotomic Galois quotient is abelian so max_a is non-conjugacy Fourier l-infinity; none closes AC2 or twisted EH_mu; modest group Fourier/anabelian/Langlands paths only reformulate obstructions.
+
