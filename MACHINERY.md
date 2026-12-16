@@ -40,7 +40,9 @@ of the cohomological/homological/tensor tools ("the hen").
   `C(f;k)` (repairs/extends Lemma BC);
 - Uniform slice Betti/small-model conjecture for the fixed-high-coefficient
   discriminant slice;
-- Uniform Witt-character `L^infinity`/growing-conductor average;
+- Uniform Witt-character `L^infinity`/growing-conductor average
+  (proved for bounded conductor `L<=L0`, in particular `L<=p`; growing `L`
+  open -- see `docs/notes/WITT_BOUNDED_CONDUCTOR_THEOREM.md`);
 - Glued cross-`h` family complex for the slice;
 - Extensions to higher-genus function fields, Dedekind domains,
   multivariate polynomial rings, and multiple linear forms.

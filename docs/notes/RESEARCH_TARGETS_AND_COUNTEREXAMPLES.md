@@ -45,6 +45,13 @@ finite searches at larger `p,D,k` could disprove the polynomial form.
 
 ### Target T2: Uniform growing-conductor Witt-character L-infinity bound
 
+**Restricted theorem (proved).**  For every fixed finite conductor bound
+`L<=L0` (in particular `L<=p`), T2 holds uniformly in `d`:
+`|B_L(R)| <= C(q,L0) d^{L0-1} q^{(d-L)/2}`.  The proof is in
+`WITT_BOUNDED_CONDUCTOR_THEOREM.md` (principal char + Weil root bound for
+nonprincipal chars + Fourier inversion).  The open part is uniformity as
+`L->infty` (where `q^{L/2}` and `d^{L}` cannot be absorbed).
+
 Let `G_L=(F_q[t]/t^L)^x = H x U_L`, `H=F_q^x`,
 `U_L=1+tF_q[t]/t^L` (order `q^{L-1}`, a p-group).  For monic degree-`d`
 polynomials `f` with `f(0)!=0`, define for `R in U_L`
