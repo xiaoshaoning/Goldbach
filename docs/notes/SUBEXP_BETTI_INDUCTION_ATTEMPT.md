@@ -1537,3 +1537,47 @@ Betti/cohom-degree formula does not.
 3. Construct geometric `D=4,d=6` cluster matrices with corrected rank.
 4. If no clean formula emerges, pivot to fallback analytic FF/Z-side
    routes.
+
+## More D=3,d=7 traces and status (steps 1-5)
+
+C OpenMP probes `ff_trace_D3_d7_p2_n6.c`, `_n7.c` extend the generic
+`Q=t^7+t^6`, `D=3`, `p=2` sequence:
+\[
+  2,\ -4,\ -40,\ 48,\ 352,\ 704,\ -1664 \quad(n=1,\dots,7).
+\]
+It does not satisfy an order-1,2,3 recurrence; an order-4 fit has a free
+parameter (3 equations from 7 terms), so more terms are needed to get the
+recurrence order/rank.  It is nondegenerate and not the old simple pure
+pattern.
+
+**D=4,d=8,p=3** remains at `S_4=9,117` (n=1,2) because the `q^4`
+degree-8 C probe needs a degree-8 distinct-degree routine; more terms
+are still required.
+
+## Betti-formula status (step 2)
+
+Known generic ranks:
+- `D=2`: `d=4->1, d=5->3`;
+- `D=3`: `d=6->4`, `d=7` rank not yet determined (>=4 distinct
+  eigenvalues);
+- `D=4`: `d=5->0, d=6->1, d=7->3` (matches `C(d-4,2)` on those points,
+  but `d=8` unknown).
+No clean uniform formula is established; `C(d-2,D)` is falsified at
+`D=4,d=7`.  The `D=7` order>=4 data reinforce that the rank pattern is
+not the old binomial one.
+
+## Steps 3-5
+
+**Step 3 (geometric D=4 matrices).**  Still open; corrected rank data
+needed before constructing actual cluster matrices.
+
+**Step 4 (TRACE).**  All available extension sequences have normalized
+traces `O(1)`:
+- `D=3,d=7,p=2`: `max |S|/q^{3/2}` at n=7 is `1664/128^{1.5}≈1.15`;
+- `D=4,d=8,p=3`: `1.0,1.44`.
+`TRACE` scaling remains supported even though the Betti formula is
+unclear.
+
+**Step 5 (fallback).**  Fallback routes unchanged: analytic FF
+(Sawin/AP, affine-box Mu cancellation, residual 4515 fields), Z-side
+Twin Type II, AC2/OFF-CHAR, growing-shift Goldbach.

@@ -443,3 +443,5 @@ the folder to a local disk first, or run
    d7 D4 p2 n7=0; order3 char λ³=-64 rank3 not5; slice Betti formula falsified at D4.
 
    More traces: D3,d7 p2 2,-4,-40,48,352; D4,d8 p3 9,117; Betti formula revised/nonuniform; Lean audit updated.
+
+   D3,d7 p2 n6,n7 computed; recurrence order >=4; Betti formula remains unresolved.
