@@ -847,3 +847,46 @@ Obstructions:
 
 No proof obtained; Selberg upper-bound sieve cannot by itself isolate the
 off-diagonal fourth moment at the required scale.
+
+## Large-sieve upper-bound calculation with explicit prime-power coefficients
+
+Insert the explicit-formula coefficients `a_n(t)` (Gaussian localized near
+`log n≈t`, width `1/T`) into the residue sums `P_r(t)`.  The coefficient
+L2 norm is
+\[
+  \sum_n |a_n(t)|^2
+  \lesssim T^2 \sum_{n\approx e^t}\frac{\Lambda(n)^2}{n}
+  \lesssim T\log x
+\]
+(using the average `Lambda(n)^2≈log n` and window length `~e^t/T`).
+
+The additive-character large-sieve inequality for one modulus `q`, with
+`N≈x/T` integers in the support window, gives
+\[
+  \sum_{r\bmod q}|P_r(t)|^2
+  =\frac1q\sum_{h\bmod q}
+      \Bigl|\sum_n a_n(t)e(hn/q)\Bigr|^2
+  \le \Bigl(\frac{N}{q}+1\Bigr)\sum_n|a_n(t)|^2
+  \lesssim \Bigl(\frac{x}{qT}+1\Bigr)T\log x.
+\]
+However, the total fourth-moment term carries a factor
+`phi(q)^2 |sum_r P_r(s)\bar P_r(t)|^2`; Cauchy gives
+`phi(q)^2` times a product of `sum_r|P_r|^2`, yielding at best
+\[
+  \phi(q)^2 \Bigl(\frac{x}{qT}+1\Bigr)^2 T^2\log^2 x,
+\]
+whose large-`q` part is `~ phi(q)^2 T^2 log^2 x` and whose small-`q`
+part has `(x/(qT))^2`; neither matches the target `T^2 log^C(qT)`
+without cancelling the `phi(q)^2`-term against the same-character
+diagonal.  Large sieve by itself bounds the **total** fourth moment,
+not the subtracted off-diagonal difference.
+
+Regime splitting:
+- q very small (`q≤x^{2eps}`): the crude zero-counting bound
+  `phi(q)^2 T^2 log^4(qT)` is `x^{4eps}T^2...`, absorbable into `x^eps`;
+- q very large (`q≥x^{1-2eps}`): the large-sieve factor `x/q` is at most
+  `x^{2eps}`, but the `phi(q)^2` prefactor still needs diagonal
+  cancellation;
+- middle `q` (`x^{2eps}<q<x^{1-2eps}`): both losses persist.
+No proof; the missing step is a **subtracted** large-sieve inequality for
+the fourth moment.

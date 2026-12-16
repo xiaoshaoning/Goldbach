@@ -541,3 +541,5 @@ the folder to a local disk first, or run
    Tried product-phase, spectral fourth moment, torus RTF, level-aspect Kuznetsov, Weil/Katz-Laumon one by one; no AC2 proof.
 
    Tried Selberg upper-bound sieve/parity route for AC2; loses oscillation and lacks 4-prime short-window level.
+
+   Computed explicit-coefficient large-sieve bound; still loses phi² on total fourth moment, need subtracted inequality.

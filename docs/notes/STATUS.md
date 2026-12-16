@@ -856,3 +856,5 @@ AC2 KUZNETSOV/RTF ATTEMPT (latest): product congruence expanded to e(hmr/q) bili
 AC2 HISTORICAL PRODUCT METHODS (latest): product phase inner Λ linear bound loses after m-sum; spectral 4th no Kloosterman kernel; torus RTF needs nonstandard test function; level-aspect loses q^θ; Weil/Katz-Laumon finite field breaks on integer Λ weights. No proof.
 
 AC2 SELBERG SIEVE ATTEMPT (latest): upper-bound sieve not excluded by parity (upper bound), but absolute-value positive quadruple count loses oscillation; needs 4-prime short-window level q<=x^{1-eps} unavailable; GPY/Chen parity-breaking weights don't give subtracted 4th moment. No proof.
+
+AC2 LARGE-SIEVE EXPLICIT COEFFS (latest): a_n L2~Tlogx; additive large sieve sum_r|P_r|²<=(x/(qT)+1)Tlogx; total fourth term phi² product loses phi²; small q crude absorbable, middle q fails; need subtracted large-sieve fourth moment. No proof.
