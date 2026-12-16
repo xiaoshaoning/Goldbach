@@ -411,3 +411,5 @@ the folder to a local disk first, or run
    General slice Betti formula C(d-2,D) formulated/checked D=1..3; middle exponential => subexp Betti target false conditionally; TRACE(d) remains. D=4 predictions d5=0,d6=1.
 
    Bertini/local-reflection sketches; Lean SliceBetti compiled; trace-vs-Betti ratios order1 warning.
+
+   Larger trace scaling supports TRACE (normalized O(1) up to p2 d8); node-trace conjecture proposed; D4 reflection matrices open.

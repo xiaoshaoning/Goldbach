@@ -765,3 +765,73 @@ sharp up to constants.  Therefore `TRACE(d)` as stated is also in danger
 of being false; proving it requires a genuinely new cancellation
 mechanism not visible in the current lattice/cluster model.  This is a
 negative diagnostic, not a proof of failure.
+
+## Larger trace scaling (step 1): TRACE survives finite scaling
+
+`ff_trace_scaling_probe.py` computes `|S_D|/p^{D/2}` for `p=2`
+(`d=4..8`, `D<=4`) and `p=3` (`d=4..7`, `D<=3`).  The maximum normalized
+value is `1.732`; it stays `O(1)`-few independent of the binomial Betti
+number.  Examples:
+- `p=2,d=8,D=4`: `S_D=4`, normalized `1.0`, while Betti `C(6,4)=15`;
+- `p=3,d=7,D=3`: `S_D=0`, while Betti `C(5,3)=10`;
+- `p=3,d=6,D=3`: `|S_D|/3^{3/2}=1.155`, while Betti `4`.
+
+This resolves the earlier ambiguity from small ratios: the trace is
+**not** growing like the Betti scale in the tested range; normalized
+trace stays order one, supporting `TRACE(d)`.  The exponential Betti
+formula and subexponential trace target are compatible through strong
+Frobenius cancellation.
+
+## Frobenius action / node trace target (step 2)
+
+The node/cluster picture suggests `S_D` is the trace of Frobenius on the
+signed permutation module spanned by rational codimension-`D` cluster
+configurations.  If Frobenius acts by permuting exponentially many
+cluster basis vectors with few fixed points (or with sign cancellations),
+the trace can stay polynomial/subexponential while the dimension is
+`C(d-2,D)`.  This is now the main concrete conjecture to test:
+
+> **Node-trace conjecture.** For fixed `Q` and `D`, the Frobenius trace
+> on the cluster basis equals `S_D(Q)` up to sign, and the number of
+> rational signed fixed clusters (weighted by local monodromy signs) is
+> `O(q^{D/2+o(d)})`.
+
+Finite check at `D=2,d=4`: rank `C(2,2)=1` and `|S_2|=q` for
+`q=2,3,5`, consistent with a one-dimensional weight-`1` eigenvalue.
+At `d=5,6` the normalized traces stay order one while ranks grow to
+`3,4,6`, consistent with Frobenius cycling most cluster basis vectors.
+A direct proof should compute the Frobenius permutation on roots of the
+node/cluster polynomial over `F_q` and compare its signed fixed count
+with `S_D`.
+
+## Remaining structural pieces (step 3)
+
+- The `D=4,d=6` numerical count `5-4=1=C(4,4)` is verified by
+  `ff_slice_D4_count_probe.py`; explicit local reflection matrices at
+  `D=4` are still not written and remain a finite verification target.
+- Bertini/incidence irreducibility and the local rank-one reflection
+  lemma are documented proof sketches/conditions; the deterministic
+  combinatorial consequences are Lean-verified in `SliceBetti.lean`.
+- `LEAN_CLAIM_AUDIT.md` lists these analytic inputs separately from the
+  Lean-checked binomial recurrence and boundary values.
+
+## Decision for the FF direction (step 4)
+
+Because step 1 shows normalized trace staying `O(1)` while Betti grows
+exponentially, **`TRACE(d)` survives the scaling test**.  The Betti-only
+route is false, but the FF argument should now focus on proving the
+node-trace conjecture / Frobenius fixed-cluster bound rather than on
+bounding total Betti numbers.  Additional finite tests of the signed
+fixed-cluster count for small `q,d,D` are the next concrete step.
+
+## Independent fallback options (step 5)
+
+If the node-trace conjecture fails at larger `d,D`, the independent
+routes remain:
+- analytic FF routes (Sawin/AP bounds, constrained affine-box Möbius
+  cancellation, exact threshold residual 4515 fields);
+- Z-side Twin Type II sign-preserving weighted LWW/QY operator;
+- AC2/OFF-CHAR pair-correlation target;
+- Goldbach growing-shift `h=N` problem.
+These are kept documented in the corresponding project notes and are not
+affected by the slice Betti/trace calculation.
