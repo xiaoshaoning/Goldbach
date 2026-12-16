@@ -575,3 +575,5 @@ the folder to a local disk first, or run
    Imitated math-physics determinant, replica/sigma, encounter, GMC, Toeplitz methods for AC2; heuristic only, no bound.
 
    Developed nonabelian Heisenberg/Fourier framework and H3 Parseval probe; Selberg/level bound still missing.
+
+   Tried Haar/ensemble + product-form potentials (Dirichlet chars, Heisenberg/SL2/GL2(Fq), U(N)); all give total/constants, not K_off variance bound.

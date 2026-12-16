@@ -890,3 +890,5 @@ AC2 DECOMPOSITION ATTEMPT (latest): Fourier dyadic kernel -> compact support ban
 MATH PHYSICS IMITATION AC2 (latest): trace-determinant identity bookkeeping no Selberg; replica needs ensemble none; encounter graph leaves primitive four-prime core/no small parameter; random Euler/GMC heuristic only; finite abelian Fourier no nonabelian Selberg. No proof.
 
 NONABELIAN TOEPLITZ ATTEMPT (latest): Heisenberg H3 nonabelian Plancherel verified; candidates Heisenberg/Weil/GL2(Fq); nonabelian Selberg needs Haar/ensemble/product potential absent from Lambda weights; local reps no zero-pair/level bound. No AC2 proof.
+
+NONABELIAN HAAR ENSEMBLE ATTEMPT (latest): uniform Dirichlet-char Haar gives total/diagonal not variance K_off; Heisenberg/SL2/GL2(Fq) Haar Toeplitz gives representation constants not Lambda/zero kernel; U(N) Haar Toeplitz is heuristic; no product-form potential matches arithmetic correlations/variance. No proof.
