@@ -890,3 +890,62 @@ Regime splitting:
 - middle `q` (`x^{2eps}<q<x^{1-2eps}`): both losses persist.
 No proof; the missing step is a **subtracted** large-sieve inequality for
 the fourth moment.
+
+## Seven upper-bound methods tried one by one
+
+### 1. BDHT/Bombieri--Vinogradov second-moment method
+For fixed `q`, BDHT/BV are statements averaged over moduli `q<=Q`, not over
+residues for one fixed `q`.  Applying Cauchy to the fourth moment via
+second moments of prime sums in residue classes gives the total bound
+`phi(q)^2 sum_r|P_r|^2 sum_r|P_r|^2`; BDHT controls the averaged
+second moment over `q`, but after summing over `q` the `phi(q)^2` factor
+still requires the subtracted diagonal cancellation.  No proof.
+
+### 2. Conrey--Iwaniec / Young fourth-moment template
+Their proofs start from an approximate functional equation and expand
+`|L(s,chi)|^4`; diagonal/main terms are evaluated and off-diagonal terms
+are controlled by character orthogonality/large sieve.  Our object is a
+short-log-window zero-pair fourth moment, with no approximate functional
+equation of fixed Dirichlet-polynomial length; converting it back gives
+the product-phase prime-power sum.  No proof.
+
+### 3. Motohashi / Deshouillers--Iwaniec spectral method
+These diagonalize additive divisor/fourth-moment off-diagonal sums by
+expanding into Kloosterman sums and applying Kuznetsov.  Our product phase
+`e(hmr/q)` lacks the inverse `a^{-1}` needed for a Kloosterman sum;
+Poisson/Weil reciprocity changes prime variables without yielding a
+Kuznetsov kernel.  No proof.
+
+### 4. Shifted-convolution/spectral large sieve
+Blomer--Harcos--Milićević/Michel--Venkatesh-type spectral bounds require
+automorphic Fourier expansions/Kloosterman kernels; our four-prime
+product congruence with `Lambda` weights has no automorphic spectral
+expansion at level `q<=x^{1-eps}`.  No proof.
+
+### 5. Selberg / GPY / Maynard upper-bound sieve
+Upper-bound sieve (tried earlier) gives positive quadruple-count bounds
+after absolute values, losing the complex zero-pair oscillation, and
+GPY/Chen parity-breaking weights do not provide the subtracted fourth
+moment or the required four-prime short-window level.  No proof.
+
+### 6. Frame-potential / Welch linear algebra bound
+Since `K` is PSD, the trivial upper bound is
+`||K_off||_F^2 = ||K||_F^2 - sum_i |K_ii|^2 <= (tr K)^2`
+(and rank/coherence bounds give upper bounds in terms of rank/trace).
+In finite data `tr K=A_0~phi(q)T`, so `(tr K)^2~phi(q)^2T^2`, missing
+the target `T^2log^C(qT)` by `phi(q)^2`.  Welch/frame-potential bounds
+are mostly **lower** bounds on max coherence; they give no arithmetic
+upper bound at the required scale.  No proof.
+
+### 7. Function-field/geometric fourth moment
+Over `F_q[t]`, Katz--Laumon/Deligne cohomology computes the subtracted
+fourth moment for polynomial linear forms and gives square-root/Weil
+bounds (Sawin--Shusterman); the diagonal subtraction corresponds to
+removing trivial/principal cohomology and bounding primitive cohomology
+via Bézout/Weil.  This is a genuine proven analogue, but the geometric
+Frobenius trace has no integer analogue for `Lambda`-weighted product
+congruences.  No transfer to AC2 over `Z`.
+
+**Outcome.** All seven upper-bound methods fail at the same place: none
+isolates the subtracted short-window four-prime product-congruence energy
+at scale `T^2log^C(qT)`.  AC2 `K_off` remains an open target.

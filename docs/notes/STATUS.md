@@ -858,3 +858,5 @@ AC2 HISTORICAL PRODUCT METHODS (latest): product phase inner Λ linear bound los
 AC2 SELBERG SIEVE ATTEMPT (latest): upper-bound sieve not excluded by parity (upper bound), but absolute-value positive quadruple count loses oscillation; needs 4-prime short-window level q<=x^{1-eps} unavailable; GPY/Chen parity-breaking weights don't give subtracted 4th moment. No proof.
 
 AC2 LARGE-SIEVE EXPLICIT COEFFS (latest): a_n L2~Tlogx; additive large sieve sum_r|P_r|²<=(x/(qT)+1)Tlogx; total fourth term phi² product loses phi²; small q crude absorbable, middle q fails; need subtracted large-sieve fourth moment. No proof.
+
+AC2 SEVEN UPPER METHODS (latest): BDHT fixed q mismatch/phi²; CI/Young no AFE short window; Motohashi/DI no Kloosterman inverse; shifted conv no spectral kernel; Selberg positive count loses oscillation; frame bound (trK)²~phi²T²; function-field geometric works but no transfer. All fail; AC2 open.

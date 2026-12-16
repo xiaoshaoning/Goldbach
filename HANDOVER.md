@@ -543,3 +543,5 @@ the folder to a local disk first, or run
    Tried Selberg upper-bound sieve/parity route for AC2; loses oscillation and lacks 4-prime short-window level.
 
    Computed explicit-coefficient large-sieve bound; still loses phi² on total fourth moment, need subtracted inequality.
+
+   Tried seven upper-bound fourth-moment methods for AC2; all fail quantitatively; AC2 open.
