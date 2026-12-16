@@ -397,3 +397,40 @@ Consequences:
    `D` slices.
 3. The subexponential target is trivially true at `D=d-1`; the open
    regimes are intermediate `D`.
+
+
+## Duality tests and revised primary target
+
+We tested for a possible low/high-`D` duality or reciprocal symmetry.
+
+**Finite traces are not symmetric under `D <-> d-1-D`.**
+For `Q=t^d` over `F_q`:
+- `(q,d)=(3,4)`: `S_D = (-1, 0, 3, 0)` for `D=0,1,2,3`;
+- `(q,d)=(5,4)`: `S_D = (1, 0, -5, 0)`.
+Thus there is no simple equality `S_D = +- S_{d-1-D}`.
+
+**Reciprocal polynomial.**  For `c0 != 0`,
+`g(t)=c0^{-1} t^d f(1/t)` reverses the coefficient order and satisfies
+`Disc(g)=c0^{-2d+2} Disc(f)` up to a fixed factor.  This exchanges high
+and low coefficient constraints only after dividing by `c0`; the boundary
+`c0=0` is not mapped to a finite slice, so it does not define an
+isomorphism `U_D ~ U_{d-1-D}`.  Combined with translation normalization
+(`M_d ~ C x U_{d-1}`), these are the natural projective symmetries, but
+they do not yield a slice duality.
+
+**Implication for the target.**  The vanishing-cycle route via
+codimension-`D` strata is obstructed by the exponentially many
+intersections `C(d-1,D)`, and actual slice Betti numbers may also grow
+exponentially (the exact top-slice vanishing forces massive cancellation
+from any naive binomial count).  However the function-field proof only
+needs cancellation in the Frobenius trace:
+\[
+  \mathrm{TRACE}(d):\qquad
+  |S_D(Q;k)|\le q^{D/2}\,p(d)\,d^C
+  \quad\text{uniformly in }D,Q,k.
+\]
+`TRACE(d)` is strictly weaker than the subexponential Betti bound and is
+the primary target now: exponential Betti with strong Frobenius
+eigenvalue cancellation (or sign alternation across strata) would still
+suffice.  Finite probes so far show normalized traces small
+(`|S_D|/q^{D/2}` of order 1 or less), consistent with `TRACE(d)`.

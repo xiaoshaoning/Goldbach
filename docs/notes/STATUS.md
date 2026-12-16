@@ -703,3 +703,5 @@ D4 COUNT CHECK (latest): ff_slice_D4_count_probe.py: d6,D4 codim4 partitions (5,
 
 TOP SLICE D=d-1 VANISHES (latest): translation M_d=C x U_{d-1}; full sign acyclic => B(U_{d-1})=0, S_{d-1}=0. ff_high_D_vanishing_probe.py verifies S=0 for (q,d)=(3,3),(3,4),(5,3). Rules out naive binomial Betti growth; suggests low/high-D duality; intermediate D open.
 
+DUALITY/TARGET REVISION (latest): finite traces not symmetric D<->d-1-D (d4 q3 -1,0,3,0; q5 1,0,-5,0); reciprocal only birational/boundary c0=0, no slice duality. VC blocked by C(d-1,D); revised primary weaker target TRACE(d): |S_D(Q;k)|<=q^{D/2} p(d)d^C uniformly (trace cancellation, not Betti). Finite probes consistent.
+

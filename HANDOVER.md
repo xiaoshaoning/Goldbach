@@ -396,3 +396,4 @@ the folder to a local disk first, or run
    D=3 codim strata counts sum C(d-1,3); pattern C(d-1,D) warns VC false at D~d/2.
    D=4,d=6 check after symmetry: total C(5,4)=5; pattern consistent.
    Top slice D=d-1 vanishes by translation/full-space acyclicity; finite S=0 checked.
+   Duality test negative; primary target revised to trace cancellation TRACE(d).
