@@ -76,6 +76,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `lean/OAI/NumberTheory/TwoPoint/Basic.lean` | Lean 4.30 local check (Mathlib at /d/lean/mathlib4): Liouville affine dilation/ordered identities, `LiouvilleLogSaving` statement | `lake env lean` exits 0 |
 | `scripts/ac2_dirichlet_family_probe.py` | finite real-character Dirichlet family mod 8,12,24, T<=60; weighted pair-correlation F_{q,a}(x,T) | large-x max/(phi T)~1.0-1.8, max/avg~1.2-1.7 |
 | `scripts/ac2_complex_char_probe.py` | finite all-character prime moduli q=5,7,11, T=30; weighted F_{q,a}(x,T) | log x=0 max/avg up to 8.95; log x=10,100 ratio 1.2-1.8 |
+| `scripts/ac2_offdiag_q_average_probe.py` | q=5..13 offdiag K energy probe; ratios <=.162 | diagnostic |
 | `scripts/ac2_ratio_l2_probe.py` | ||A_non||2 and K Frobenius norm probe; K norm~T²log² | diagnostic |
 | `scripts/ac2_ratio_T_scaling_probe.py` | A_s nonprincipal T-scaling q5/7/11 T10..30; max/T O1, max/(T logqT)<=.44 | diagnostic |
 | `scripts/ac2_ratio_s_profile_probe.py` | ratio coefficients A_s by order; nonprincipal ~T scale | diagnostic |

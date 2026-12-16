@@ -512,3 +512,43 @@ Standard tools considered:
    parity-sensitive and not controlled by elementary divisor bounds.
 No proof of `||K_off||_F^2<<T^2 log^C(qT)` obtained; the exact prime-side
 target is now the difference of the two averaged fourth moments above.
+
+## Moduli-averaged off-diagonal energy and AC2 summation (steps 1-3)
+
+`ac2_offdiag_q_average_probe.py` computes `||K_off(q)||_F^2` for
+q=5,7,11,13 at T=30:
+- logx=10:
+  `q=5: 242 (ratio 0.0107), 7:1024 (0.0398), 11:4904 (0.1620),
+   13:4619 (0.1442)`;
+- logx=100:
+  `q=5:94.9 (0.0042), 7:792 (0.0308), 11:2997 (0.0990),
+   13:5001 (0.1561)`.
+Cumulative `sum_{q<=13} off2/(#q T^2 log^2(qT))` is `0.084`
+(logx=10) and `0.069` (logx=100).  The per-`q` ratios stay bounded
+by ~0.16.
+
+**AC2 summation check.**  From the ratio-character bound
+\[
+  \max_a |F_{q,a}|
+  \le |A_0(q)|+\sqrt{\phi(q)}\,\|A_{\rm non}\|_2
+  \le |A_0(q)|+\phi(q)\|K_{\rm off}(q)\|_F .
+\]
+Since `sum_{q<=Q} φ(q) ~ Q^2`, a uniform bound
+`||K_off(q)||_F <= T log^C(qT)` gives
+\[
+  \sum_{q\le Q}\max_a |F_{q,a}|
+  \ll Q^2 T\log^C(QT),
+\]
+which matches the AC2 target `Q^2 T x^ε` (logs absorb into `x^ε`).
+Thus the pointwise-in-q `K_off` bound already suffices; moduli averaging
+is not necessary, though a weaker averaged version could also work.
+
+**Averaged BDHT/divisor route (step 2).**  Summing `mr==ns mod q` over
+primes `q<=Q` converts the congruence to divisor weights of `mr-ns`;
+standard large-sieve/BDHT/divisor estimates can control averaged second
+moments of prime sums in AP, but the product congruence of four
+prime-power variables remains parity-sensitive.  No proof obtained.
+
+**Next decision.**  `||K_off(q)||_F^2 << T^2 log^C(qT)` (pointwise or
+averaged) is the final clean AC2 sufficient target.  If no new
+four-prime/fourth-moment estimate appears, pause AC2 and pivot.

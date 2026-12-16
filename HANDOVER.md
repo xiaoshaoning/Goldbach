@@ -525,3 +525,5 @@ the folder to a local disk first, or run
    Exact residue-class fourth-moment expansion for AC2 K_off derived; no bound.
 
    Inserted explicit-formula coefficients; averaged bounds attempted, remaining four-prime product congruence parity term.
+
+   AC2 q-averaged offdiag probe supports target; sum over q gives Q²Tlog^C; no proof.

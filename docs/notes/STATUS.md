@@ -840,3 +840,5 @@ AC2 OFFDIAG EXPLICIT EXPANSION (latest): derived exact integral formula K_ij via
 AC2 RESIDUE FOURTH MOMENT (latest): exact expansion via P_r: total phi²|Σ_r P_r(s)conj P_r(t)|² minus same-char phi Σ_{mr=ns} four-prime; no max_a. No bound yet; next insert a_n(t) and averaged BDHT/moment.
 
 AC2 EXPLICIT COEFFS/BOUNDS (latest): a_n(t) gaussian prime-power near log n≈t; offdiag 4th moment = phi²|Σ_r P_r(s)conj P_r(t)|² - phi Σ_{mr=ns} four-prime. Approaches: family L^4, BDHT/large sieve, divisor/Type I all fail on product-congruence four-prime parity term. No proof.
+
+AC2 Q-AVERAGE OFFDIAG (latest): q5..13 T30 offdiag ratios<=.162; cumulative<=.084. Uniform ||Koff||<=Tlog^C implies sum_q max_a <=Q²Tlog^C target (sum phi~Q²). Averaged BDHT product congruence parity still open. Clean final target; pause/pivot if no new estimate.
