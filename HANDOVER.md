@@ -597,3 +597,5 @@ the folder to a local disk first, or run
    Assessed purity/Tate/Kummer/Dwork twists on Z cohomology; shift weights but not rank/trace.
 
    Analyzed modifications for purity/Weil: s-D-module needed for log p/Λ, truncation unbounded, no finite Frobenius over Spec Z.
+
+   Recorded assessment: GRH and current tensor geometry not sufficient for AC2; distinct on-line pair-correlation/level-aspect gap.

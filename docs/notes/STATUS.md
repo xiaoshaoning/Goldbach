@@ -912,3 +912,5 @@ Z COHOMOLOGY LOW-CONDUCTOR CHECK (latest): C_Zq char dim phi(q)~q; exterior/divi
 PURITY TWIST ATTEMPT (latest): Tate/Kummer/Dwork twists shift weights only; C_Zq already pure weight0 chars; spectral complex unit eigenvalues under GRH but infinite/no trace; divided powers p-adic/nonuniform; rank/conductor/trace obstructions unchanged. No twist gives Weil bound.
 
 MODIFY Z COHOMOLOGY PURITY (latest): log p not finite Frobenius trace; needs s-D-module/Gauss-Manin derivative; truncation rank grows/boundary; Spec Z no global Frobenius; finite-field weight W_q rank~q; artificial finite unitary model no arithmetic trace. No modification yields purity/Weil bound.
+
+AC2 RH/TENSOR ASSESSMENT (latest): GRH theorem puts zeros on line but not spacing/pair correlation; Montgometry compact support/Lorentzian noncompact; tensor geometry H/P/J handles first-order off-line excess not second-order Hermitian on-line zero-pair, lacks uniform moduli/max_a/two-point functional. AC2 remains distinct open problem.
