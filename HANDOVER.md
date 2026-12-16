@@ -559,3 +559,5 @@ the folder to a local disk first, or run
    Invented scaling cross-fiber differential for AC2; algebraically square-zero but degree+2/Euler chi/T truncation block compression.
 
    Tried Koszul/regrading/relative/weighted operations on AC2 incidence complex; formal fixes only, analytic obstructions remain.
+
+   Attempted finite Frobenius-weight model for AC2; all five constructions fail genuinely; needs new geometric/Langlands realization over Z.

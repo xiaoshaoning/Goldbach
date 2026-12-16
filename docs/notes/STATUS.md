@@ -874,3 +874,5 @@ AC2 MOBIUS INCIDENCE ATTEMPT (latest): C_AC2 = direct sum over mr=ns tuples of t
 AC2 CROSS-FIBER DIFF ATTEMPT (latest): scaling m,n by same p preserves congruence and squares zero, but degree +2, Euler chi~X^4/q prevents acyclic compression; truncation boundary; divided powers break nilpotence; same-side transfers degree0/zero homology. No small model.
 
 AC2 KOSZUL OPERATIONS (latest): Koszul d(e_p)=1-chi(p)x_p fixes degree1 and prime powers but infinite rank/trunc boundary; Z2 regrade fixes +2 partially; relative complex boundary = analytic Λ correlation; weighted Euler trace = target; no elimination of Euler/truncation/analytic obstructions.
+
+FINITE FROBENIUS WEIGHT MODEL ATTEMPT (latest): truncated zero matrix finite but transcendental/no weight; C_Zq finite chars infinite exterior/no zero eigenvalues; Dwork p-adic not complex zeros/uniform dim; function-field geometric no transfer; U(N) heuristic. No genuine finite Frobenius-weight model; would need new Langlands/cohomology over Z.
