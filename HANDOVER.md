@@ -571,3 +571,5 @@ the folder to a local disk first, or run
    Tried Soundararajan/Young/CIS fourth/sixth moment methods for AC2; AFE/central-value mismatch blocked.
 
    Decomposed AC2 kernel/product congruence by frequency, log-window, gcd/character, q/T; all leave primitive 4-prime zero-pair core.
+
+   Imitated math-physics determinant, replica/sigma, encounter, GMC, Toeplitz methods for AC2; heuristic only, no bound.
