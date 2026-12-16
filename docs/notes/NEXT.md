@@ -3,7 +3,7 @@
 Status: function-field Goldbach is proved unconditionally asymptotically
 (q=p^E>Q0, E>=3) and the exact q>75353 p^2 threshold is conditional on the
 recorded Lemma BC boundary estimate (4515 residual fields); twin primes hold
-for q>212000 p^2. See docs/paper/ff_goldbach_note.pdf and goldbach_full.pdf.
+for q>211540 p^2. See docs/paper/ff_goldbach_note.pdf and goldbach_full.pdf.
 Z-side state in Z_PROGRAMME.md and LITERATURE_2026.md.
 
 Open items (Z side):

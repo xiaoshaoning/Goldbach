@@ -11,6 +11,7 @@ import argparse
 import pickle
 import numpy as np
 from ac2_uniform_probe import DirichletGroup
+from ac2_primitive_probe import DEFAULT_ZERO_CACHE, pair_matrix
 
 
 def main():
@@ -21,7 +22,7 @@ def main():
     ap.add_argument('--Tmax', type=float, default=110.0)
     ap.add_argument('--step', type=float, default=0.5)
     ap.add_argument('--dps', type=int, default=10)
-    ap.add_argument('--cache', default='data/ac2_zeros_cache.pkl')
+    ap.add_argument('--cache', default=DEFAULT_ZERO_CACHE)
     ap.add_argument('--xmax', type=float, default=4.0)
     ap.add_argument('--dq', type=float, default=0.025)
     args = ap.parse_args()
@@ -47,7 +48,6 @@ def main():
             M[i, :len(z)] = 1.0
         for logx in args.logxs:
             # direct E_q from full K/A_s
-            from ac2_primitive_probe import pair_matrix
             K = pair_matrix(cache[key], args.T, logx, 'sharp')
             A = np.zeros(n, dtype=complex)
             for s in range(1, n):

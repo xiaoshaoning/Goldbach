@@ -9,7 +9,7 @@ import argparse
 import pickle
 import numpy as np
 from ac2_uniform_probe import DirichletGroup
-from ac2_primitive_probe import pair_matrix
+from ac2_primitive_probe import pair_matrix, DEFAULT_ZERO_CACHE
 
 
 def main():
@@ -19,7 +19,7 @@ def main():
     ap.add_argument('--Tmax', type=float, default=110.0)
     ap.add_argument('--step', type=float, default=0.5)
     ap.add_argument('--dps', type=int, default=10)
-    ap.add_argument('--cache', default='data/ac2_zeros_cache.pkl')
+    ap.add_argument('--cache', default=DEFAULT_ZERO_CACHE)
     ap.add_argument('--npts', type=int, default=101)
     ap.add_argument('--lmin', type=float, default=5.0)
     ap.add_argument('--lmax', type=float, default=1000.0)

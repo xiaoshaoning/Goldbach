@@ -116,7 +116,7 @@ coefficient uniformity; none of Zhang/Maynard/Tao removes them.
 
 Our FF twin theorem already proves the exact fixed-gap statement (for every
 fixed nonzero h, infinitely many f with f and f+h irreducible) for
-`q>212000 p^2`; Zhang/Maynard bounded-gap methods are weaker in shape and
+`q>211540 p^2`; Zhang/Maynard bounded-gap methods are weaker in shape and
 would not improve the constant.  Their sieve distribution does not address
 the Lemma BC coprime boundary or Bagshaw's 9/10 averaged energy behind the FF
 Goldbach residual.  Tao's log averaging is an integer/log-density tool and

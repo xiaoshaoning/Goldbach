@@ -24,7 +24,8 @@ import numpy as np
 from ac2_uniform_probe import DirichletGroup
 from ac2_primitive_probe import (build_primitive_cache,
                                  compute_primitive_zeros,
-                                 char_zeros, pair_matrix)
+                                 char_zeros, pair_matrix,
+                                 DEFAULT_ZERO_CACHE)
 
 
 def cue_eigenangles(n, rng):
@@ -102,7 +103,7 @@ def main():
     ap.add_argument('--step', type=float, default=0.5)
     ap.add_argument('--dps', type=int, default=10)
     ap.add_argument('--workers', type=int, default=12)
-    ap.add_argument('--cache', default='data/ac2_zeros_cache.pkl')
+    ap.add_argument('--cache', default=DEFAULT_ZERO_CACHE)
     args = ap.parse_args()
 
     qs = args.qs

@@ -150,7 +150,7 @@ sharper fixed-characteristic cohomological estimate.
 
 - Galois action is already fully exploited in the FF proof; it supplies the
   square-root cancellation that makes the asymptotic theorem work.
-- The remaining FF gaps (exact constant 75353, twin constant 212000,
+- The remaining FF gaps (exact constant 75353, twin constant 211540,
   residual 4515 fields) are constant/range/averaging gaps at the limits of the
   current uniform cohomological estimates, not a failure to use Frobenius.
 - The most concrete Galois/cohomology project is to bound the overlap

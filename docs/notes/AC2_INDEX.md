@@ -8,6 +8,11 @@
   verification.
 - `AC2_SUBGAUSSIAN_TARGET.md` — explicit exponential-moment (SG) target and
   empirical MGF proxy.
+- `AC2_TYPE_III_QUANTITATIVE.md` — explicit-formula reduction, quantitative
+  TIII-RMS target, and tool-loss analysis.
+- `AC2_ALMOST_PERIODIC_RESONANCE.md`, `AC2_DIOPHANTINE_INPUT.md` — coherent
+  almost-periodic ceiling and the needed zero-ordinate Diophantine input.
+- `AC2_SHELL_MAXIMIZE.md` — numerical optimization of shell energies over L.
 - `AC2_AUTOCORR_TARGET.md`, `AC2_AVG_AUTOCORR.md`,
   `AC2_A_NORM_TARGET.md`, `AC2_L1_TARGET.md`,
   `AC2_SHIFT_MAX_TARGET.md`, `AC2_SHIFT_GAUSSIAN.md` — earlier sufficient
@@ -40,9 +45,9 @@
   Bernstein test, long-L averaging, frequency coincidences.
 - `AC2_LOGX_RESONANCE.md`, `AC2_RANDOM_LARGE_LOGX.md`,
   `AC2_SUP_T_PROBE.md` — wide/random large-logx and sup_T checks.
-- `AC2_ZERO_DENSITY_CHECK.md` (content in `AC2_D_ENERGY_DIAG.md`),
-  `AC2_ADDITIVE_ENERGY_PROBE.md`, `AC2_ED_RATIO` content in
-  `AC2_RMS_TARGET.md`.
+- `AC2_ADDITIVE_ENERGY_PROBE.md` (absolute additive-energy loss 41-156);
+  zero-density check content is in `AC2_D_ENERGY_DIAG.md`; E/D ratio content
+  is in `AC2_RMS_TARGET.md`.
 
 ## Earlier attempts / negative results
 - `AC2_COMPLEX_AND_OFFDIAG.md`, `AC2_COHOMOLOGY_ADDITIONS.md`,
@@ -64,6 +69,7 @@
 - Deterministic reductions Lean-verified in `lean/Goldbach/AC2RatioBound.lean`.
 - Best finite-supported target: (RMS) `E_q<<phi^2 T log^C` plus (SG)
   exponential moment / residue maximum.
-- Remaining analytic gap: maximal/local large-sieve equidistribution of
-  dense zero-pair frequency sums, equivalently the Type III character
-  correlation core; no proof yet.
+- Remaining analytic gaps: (i) Type III / RMS second-moment bound
+  `sum_{q<=Q}E_q << Q^3 T log^C`; (ii) maximal/local equidistribution of
+  dense zero-pair frequency sums plus a Diophantine/equidistribution input
+  for almost-periodic zero-ordinate linear combinations.  No proof yet.

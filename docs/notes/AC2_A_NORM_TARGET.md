@@ -37,7 +37,7 @@ Lean theorem added in `lean/Goldbach/AC2RatioBound.lean`:
 
 ## Finite scaling from cached zeros
 
-Cache `scripts/data/ac2_zeros_cache.pkl` (gitignored); actual zeros up to
+Cache `data/ac2_zeros_cache.pkl` (gitignored); actual zeros up to
 q<=53, Tmax=110.  `scripts/ac2_a_norm_summary.py` gives:
 
 T=100, q=29..53:

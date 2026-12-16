@@ -13,7 +13,8 @@ and window kinds:
   sharp: 1_{|g|<=T}
   fejer: max(0, 1-|g|/T)
   gauss: exp(-(g/T)^2)
-over T cuts and logx values.  Finite numerical diagnostic only.
+over T cuts and logx values.  The default zero cache is the repo-root
+`data/ac2_zeros_cache.pkl` (gitignored).  Finite numerical diagnostic only.
 """
 import argparse
 import math
@@ -25,6 +26,9 @@ import numpy as np
 
 from ac2_uniform_probe import (DirichletGroup, factorize,
                                find_zeros_side)
+
+DEFAULT_ZERO_CACHE = os.path.abspath(os.path.join(
+    os.path.dirname(__file__), '..', 'data', 'ac2_zeros_cache.pkl'))
 
 
 def _zero_task(args):

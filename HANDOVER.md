@@ -8,7 +8,7 @@ Snapshot commit: see `git log -1`.  Repository root: this directory (copied to
 Two halves:
 
 - **Function field (proved / assembled):** Goldbach and twin-prime theorems over
-  F_q[t] for q > 75353 p^2 (Goldbach) and q > 212000 p^2 (twin primes), modulo
+  F_q[t] for q > 75353 p^2 (Goldbach) and q > 211540 p^2 (twin primes), modulo
   only the cited theorems of Bagshaw (Thm 2.6) and Sawin-Shusterman
   (Thm 4.5, Cor 6.1).  All transfer theorems, the boundary case (BC) of Cor 6.1,
   the twin low-degree range, and FF Lemmas 1-3 are proved in
@@ -127,8 +127,8 @@ markers; the external files are not present here):
 
 - FF Goldbach threshold: q > 75353 p^2 (theta=0.5214-ish; alpha just above
   theta'/(1-theta'), delta_tilde=0.99; Cor threshold ~69.5k p^2, Bagshaw ~68.9k).
-- FF twin threshold: q > 212000 p^2 (theta=0.52336, theta'=0.47665,
-  c'=1e-7, eps=delta=(1-2c')/alpha0; Tcor=211805, Tbag=210399).
+- FF twin threshold: q > 211540 p^2 (theta=0.523366, theta'=0.476635,
+  c'=1e-6; Tcor=211534, Tbag=211255.5).
 - Li-Liu finite model `||T_N||/Lambda_N`: 210 0.815, 2310 0.764, 6006 1.018
   (settled 1.017+-0.003), 30030 0.775, 39270 0.953, 43890 0.757, 46410 0.792,
   510510 0.786-0.888 on refined grids (grid not fully converged; coarse dt=1/2
@@ -456,7 +456,7 @@ the folder to a local disk first, or run
 
    Added FF_BOUNDARY_ALTERNATIVE_IDEAS.md covering six alternative FF boundary ideas and obstructions.
 
-   Twin parameter reoptimized: threshold 211540p^2 (Tc 211530, Tb 211255); paper sync pending.
+   Twin parameter reoptimized: threshold 211540p^2 (Tc 211534, Tb 211255.5); papers synced.
 
    Added compiled Lean TwinThreshold.lean proving 211540p^2 threshold arithmetic.
 

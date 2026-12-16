@@ -5,7 +5,7 @@
 **Function field (current):** unconditional asymptotic Goldbach over F_q[t]
 for all sufficiently large odd prime powers `q=p^E`, `E>=3` (explicit crude
 `Q0~3e17`) via SS22 Thm 4.5 + Bagshaw; unconditional twin primes for
-`q > 212000 p^2` (Prop. h-twin uses Cor. 6.1 directly, not Lemma BC). The exact
+`q > 211540 p^2` (Prop. h-twin uses Cor. 6.1 directly, not Lemma BC). The exact
 Goldbach threshold `q > 75353 p^2` remains conditional on the recorded
 Lemma BC boundary estimate; the joint exact-degree + Bagshaw route leaves a
 finite residual set of 4515 fields. See `docs/paper/ff_goldbach_note.tex/pdf`
@@ -134,7 +134,7 @@ UPDATE (after reorganization):
   conditional only on the cited Bagshaw and Sawin-Shusterman theorems;
   threshold q > 75353 p^2. See docs/paper/ff_goldbach_note.pdf.
 - FF twin primes: Prop. 7.1 rewritten with the same slicing argument; threshold
-  q > 212000 p^2 (twin transfer proved in the note).
+  q > 211540 p^2 (twin transfer proved in the note).
 - Z-side tensor-geometry attempt: documented in BIG_THEOREM_TENSOR.md; the
   obstruction (m <= X^{1/2-eps}) is verified in scripts/big_steps.py.
 - Z-side inputs EH_Lambda(theta>1/2) and linear forms in mu remain open.
@@ -272,7 +272,7 @@ all primes was found and fixed).
 - **Remaining gap** (historical, now superseded by the degree-slice lemma and
   the final note): this old k-range gap was closed by the theta<->theta' trade
   and finally by degree slices; the final theorem uses Bagshaw Thm 2.6 for
-  all moduli (thresholds 75353 p^2 Goldbach, 212000 p^2 twin).
+  all moduli (thresholds 75353 p^2 Goldbach, 211540 p^2 twin).
 
 ## 3. Tensor geometry / other
 - Arithmetic tensor geometry (OpenAI batch): no purchase on Goldbach (monotonicity
@@ -771,7 +771,7 @@ ATTEMPTS (a)/(b) (latest): averaged S2/q^n O(1) in lemma_bc tests max .82, diago
 
 FF ALTERNATIVE IDEAS (latest): new note FF_BOUNDARY_ALTERNATIVE_IDEAS.md records six ideas tried (FF BV/averaged S2, Fourier monic, Vaughan coprime, L-moment, local complex/affine fibration, threshold/twin). None closes Lemma BC; averaged S2/Off remains most promising but reduces to prime-pair growing modulus.
 
-TWIN PARAMETER OPTIMIZATION (latest): optimized theta'=0.476635, theta=0.523366, c'=1e-7 yields Tc=211529.7, Tb=211255.5; twin threshold improved from 212000p^2 to 211540p^2. Paper tex/PDF still quote 212000 and need sync; script twin_param_check updated.
+TWIN PARAMETER OPTIMIZATION: optimized theta'=0.476635, theta=0.523366, c'=1e-6 yields Tc=211534, Tb=211255.5; twin threshold improved from old 212000p^2 to 211540p^2; papers/PDFs synced.
 
 LEAN TWIN THRESHOLD (latest): lean/Goldbach/TwinThreshold.lean compiled; proves rational parameter constraints, M<=84.6, (2 e M)^2<211540 and Bagshaw factor<211540 using e<2.71828; analytic Cor6.1/Prop h-twin inputs remain conditions. Audit updated.
 

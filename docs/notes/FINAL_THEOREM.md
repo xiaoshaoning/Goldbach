@@ -1,7 +1,7 @@
 SUPERSEDED DRAFT (2026-12-15; header updated 2026-12-16). Current status:
 docs/paper/ff_goldbach_note.tex (unconditional asymptotic Goldbach q>Q0,E>=3;
 conditional exact q>75353 p^2 with Lemma BC boundary gap and 4515 residual
-fields; twin primes q>212000 p^2).  FF Lemmas 1-3 are proved; boundary
+fields; twin primes q>211540 p^2).  FF Lemmas 1-3 are proved; boundary
 case of Cor. 6.1 proved by degree slices; both transfer theorems proved; only
 Bagshaw Thm 2.6 and SS Thm 4.5/Cor 6.1 are cited.  The thresholds below (6.9e4)
 predate the updated Bagshaw optimisation; use 75353 p^2.

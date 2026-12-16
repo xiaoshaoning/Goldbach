@@ -18,6 +18,7 @@ import numpy as np
 from ac2_uniform_probe import DirichletGroup
 from ac2_primitive_probe import pair_matrix
 from ac2_qgrowth_baseline import cue_eigenangles, synth_from_angles, synth_poisson
+from ac2_primitive_probe import DEFAULT_ZERO_CACHE
 
 
 def compute_S_and_max(grp, zeros, T, logx):
@@ -57,7 +58,7 @@ def main():
     ap.add_argument('--dps', type=int, default=10)
     ap.add_argument('--trials', type=int, default=1)
     ap.add_argument('--seed', type=int, default=2026)
-    ap.add_argument('--cache', default='data/ac2_zeros_cache.pkl')
+    ap.add_argument('--cache', default=DEFAULT_ZERO_CACHE)
     args = ap.parse_args()
 
     with open(args.cache, 'rb') as fh:

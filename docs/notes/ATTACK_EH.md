@@ -4,7 +4,7 @@ FINAL STATUS (2026-12-15): historical working log; the route is now proved in
 `docs/paper/ff_goldbach_note.tex` (transfer + FF Lemmas 1-3); the boundary gap
 left open at the end of this log was closed by degree slices
 (`BOUNDARY_GAP.md`, `scripts/bc_lemma_check.py`).  Threshold: Goldbach
-q > 75353 p^2, twin q > 212000 p^2.
+q > 75353 p^2, twin q > 211540 p^2.
 
 Line chosen: method 2 of `NOTES.md` §8 / the six-method sweep — the level-of-distribution
 route, transported to F_q[t].  Status: reduction and thresholds worked out; the open

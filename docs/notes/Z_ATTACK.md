@@ -63,7 +63,7 @@ Z given 1 and 2; so its status over Z equals the status of 1 and 2 (open).
 |---|---|---|---|
 | EH_Λ(θ>1/2) | Bagshaw Thm 2.6, Sawin Thm 1.9 | theorem | needs mu->character on r+s^p, etale cohomology, FM-type mu-Kloosterman |
 | linear forms in mu | SS Thm 4.5 / Cor 6.1 | theorem | needs derivative distribution + short char sums; over Z it is Chowla 2-point |
-| twisted EH_mu (dEH, shifted) | FF-dEH_mu, FF-EH_mu^h | asymptotic Goldbach theorem; exact 75353 p^2 conditional (Lemma BC gap); twin 212000 p^2 | reduces to the two rows above |
+| twisted EH_mu (dEH, shifted) | FF-dEH_mu, FF-EH_mu^h | asymptotic Goldbach theorem; exact 75353 p^2 conditional (Lemma BC gap); twin 211540 p^2 | reduces to the two rows above |
 
 
 ## 4. Could the Alpoge/theta-lift mechanism be extended to products (Lambda*mu, mu*mu)?

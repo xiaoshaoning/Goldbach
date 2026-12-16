@@ -68,7 +68,7 @@ coprime complex with subexponential Betti/cross-differential was found.
 - The exact FF Goldbach threshold `q>75353p^2` has residual 4515 fields
   (Bagshaw/SS22); this can potentially be reduced numerically but does
   not close Lemma BC.
-- The twin-prime FF result is unconditional at `q>212000p^2`; a two-form
+- The twin-prime FF result is unconditional at `q>211540p^2`; a two-form
   analogue of the boundary estimate/twin parameter slices might improve
   the twin threshold but does not directly prove Goldbach.
 

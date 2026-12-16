@@ -83,7 +83,7 @@ Reoptimizing Prop. 7.1 gives:
 - `M=84.5991`, Cor. 6.1 factor `(2 e M)^2 = 211534`;
 - Bagshaw factor at `theta=0.523366` is `211255.5`;
 - hence the twin theorem holds for `q > 211540 p^2`
-  (improving `212000 p^2`).
+  (improving the earlier constant).
 
 The Lean file `lean/Goldbach/TwinThreshold.lean` formalizes the rational
 arithmetic for this threshold (using rational bound `e<2.71828`).

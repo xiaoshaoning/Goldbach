@@ -9,7 +9,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/verify_proofs.py` | exact transfer identities in F_3[t], n=5 (F1 mu^2, F3 S1, F4 S2, F5 twin S1/S2 with h=1) | `ALL PROOF IDENTITY CHECKS PASSED` |
 | `scripts/verify_prop81.py` | steps of Prop. 8.1 (twin) in F_3[t]: parametrisation, inner sums, trivial count, exponent | `ALL PROP 8.1 CHECKS PASSED` |
 | `scripts/bc_lemma_check.py` | boundary case of Cor. 6.1: slice decomposition `S=sum_D S_D`, Cor. 6.1 shape, trivial bounds, `delta_tilde<1`, `alpha>theta'/(1-theta')` (q=3, n=5,6) | `PASS: 9 boundary examples` |
-| `scripts/twin_param_check.py` | Prop. 7.1 twin parameters: theta/theta'/alpha/eps/delta admissibility, `d0'<=(1-c')d`, thresholds `< 212000 p^2` | `ALL TWIN PARAMETER CHECKS PASSED` |
+| `scripts/twin_param_check.py` | Prop. 7.1 twin parameters: theta/theta'/alpha/eps/delta admissibility, `d0'<=(1-c')d`, thresholds `< 211540 p^2` | `ALL TWIN PARAMETER CHECKS PASSED` |
 | `scripts/ff_lem12_check.py` | FF-Lemma 1 and 2 (q=3, deg<=8), including F=T | L1 0.39606 vs 0.39610; L2 0.72470 vs 0.72481; F=T 0.79161 vs 0.79221 |
 | `scripts/qy_k_scaling_probe.py` | finite k-cutoff scaling of QY S2(K)/N plus Diag/Off ratios | K=5..40 Diag/N 130→196, Off/N 0→20 |
 | `scripts/sl2_weighted_graph_probe.py` | constrained SL2 determinant graph h=2,K=15,B=40,U=V=5,Z=3 weighted parity | 31 vertices,0 edges/cycles, ratio0.183 |

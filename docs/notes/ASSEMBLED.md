@@ -1,6 +1,6 @@
 SUPERSEDED (2026-12-15; header updated 2026-12-16). Current note:
 docs/paper/ff_goldbach_note.tex: unconditional asymptotic Goldbach; conditional
-exact q>75353 p^2 (Lemma BC gap); twin primes q>212000 p^2.  All transfer steps and FF Lemmas 1-3 are now proved in
+exact q>75353 p^2 (Lemma BC gap); twin primes q>211540 p^2.  All transfer steps and FF Lemmas 1-3 are now proved in
 the note; boundary cases handled by degree slices (BOUNDARY_GAP.md).  Old text:
 
 # Assembled chain: function-field Goldbach via diagonal EH_mu (status 2026-12-15)
