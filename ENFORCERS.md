@@ -203,3 +203,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_fourier_factor_probe.py` | Fourier factorization Kij=int e^{-2|xi|} A_i conj A_j; quadrature err ~1e-3; |xi|<=1 captures maxdev within 5%, |xi|<=2 exact | finite diagnostic pass |
 | `scripts/ac2_fourier_autocorr_probe.py` | fixed-xi C_s/E ratio q=43,47,53 T=100; max|C|/E .51-.63, max|C|/(√φE) .07-.10, ∫|C| vs actual loss 2-3 | finite diagnostic pass |
 | `scripts/ac2_fourier_ibp_probe.py` | Fourier IBP diagnostic q=43,47,53 T=100; signed/abs ratio .28-.40, derivative/abs ~60-85 | finite diagnostic pass |
+| `scripts/ac2_short_height_gaussian_probe.py` | short-height Gaussian ratio maxdev/(sqrt(2log phi) RMS) q=29..53 T=5..100; avg .9-1.3, max 1.0-2.0 | finite diagnostic pass |
