@@ -884,3 +884,5 @@ LANGLANDS FOUR METHODS (latest): RS gives four-GL1 factorization/diagonal but no
 MAZUR THEORY AC2 ATTEMPT (latest): Eisenstein ideal/Mazur-Tate organizes diagonal/constant-term/mod-p congruences and Hecke Frobenius; no archimedean zeros/pair correlation, composite growing level uniform bounds, or zero-pair Frobenius weights. Does not close AC2.
 
 CSY METHODS AC2 (latest): Soundararajan/Young/Conrey-Iwaniec-Soundararajan fourth/sixth moment templates rely on AFE shortening/central values; zero-pair kernel lacks AFE, variable height, four-prime congruence/level aspect; no proof.
+
+AC2 DECOMPOSITION ATTEMPT (latest): Fourier dyadic kernel -> compact support bands + tail e^-2K requires K~logT no uniform Montgomery; log-window dyadic pieces no AFE; gcd/principal/real split leaves primitive 4-prime core; q,T regimes leave middle; decomposition isolates same missing core.
