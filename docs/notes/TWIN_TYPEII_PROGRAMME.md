@@ -254,3 +254,32 @@ still needs either divisor switching with a shift (same deterministic
 gap) or a large-sieve/Kloosterman estimate in the modulus.  No analytic
 Type I bound obtained; only the explicit finite subspace decomposition
 and the favorable residual signed/abs ratio remain.
+
+## Entry-by-entry main-term analysis (steps 1-2)
+
+`qy_main_entry_probe.py` decomposes the fixed S contributions:
+- N=10000,K=80: `T_a=-9.36e3 (a=77), -1.97e4 (91), -1.74e4 (119)`,
+  together ~102% of total T3W; smaller entries `1001,1309,1547` have
+  positive `T_a` ~+7e2 each (about -1.5% each of `T3W`).
+- N=20000,K=160: `T_a=-2.25e4 (77), -2.16e4 (91), -2.18e4 (119)`,
+  each ~33% of `T3W`; smaller entries `1001,1309,1547` are positive
+  ~1-2e3 (about -2% each), `17017` negligible.
+- The three dominant entries `77=7*11, 91=7*13, 119=7*17` have the
+  same sign (negative) and large constructive cross terms
+  (`crossQ ~4.5e7` each); there is no pairwise cancellation among them.
+  The smaller entries have opposite signs but are order 2-5% of T3W.
+
+Thus the main term is essentially the sum of three explicit fixed-a
+shifted divisor sums, all same sign; `T3W_main/N` decreases only slowly
+(N=10000,K=160: -3.8N; N=20000,K=160: -3.3N) in this finite model and
+does not show a clear `o(N)` decay.
+
+## Shifted divisor switching attempt (step 2)
+
+Expanding `A(ar)` and `U_K(ar+h)` and solving `d|ar`, `k|(ar+h)`
+imposes congruence conditions on `r` modulo `lcm(d,k)` (or a divisor
+thereof).  The modulus `lcm(d,k)` can be as large as `N*K=N^{1+θ'}`,
+and the shift `h` prevents a pure multiplicative convolution.  The
+resulting error is a shifted exponential/Kloosterman sum with growing
+modulus; no Type I bound from divisor bounds alone.  This matches the
+existing minor-arc/Kloosterman obstruction.
