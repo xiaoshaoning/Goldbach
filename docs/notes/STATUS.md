@@ -878,3 +878,5 @@ AC2 KOSZUL OPERATIONS (latest): Koszul d(e_p)=1-chi(p)x_p fixes degree1 and prim
 FINITE FROBENIUS WEIGHT MODEL ATTEMPT (latest): truncated zero matrix finite but transcendental/no weight; C_Zq finite chars infinite exterior/no zero eigenvalues; Dwork p-adic not complex zeros/uniform dim; function-field geometric no transfer; U(N) heuristic. No genuine finite Frobenius-weight model; would need new Langlands/cohomology over Z.
 
 LANGLANDS COUNTERPART AC2 (latest): identified GL2 principal series Ind(chi_i,chi_j), Rankin-Selberg four GL1 factor; counterpart = Kuznetsov/relative trace formula GL2, Kloosterman/torus geometric side; zeros analytic not finite Frobenius; over Q no finite Frobenius-weight cohomology; would need new Langlands/geometric realization.
+
+LANGLANDS FOUR METHODS (latest): RS gives four-GL1 factorization/diagonal but no short-window bound; Kuznetsov lacks Kloosterman kernel/no level aspect; torus RTF test function mismatch/two pairs; Katz-Sarnak random matrix predictions only. All fail; AC2 open.

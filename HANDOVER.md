@@ -563,3 +563,5 @@ the folder to a local disk first, or run
    Attempted finite Frobenius-weight model for AC2; all five constructions fail genuinely; needs new geometric/Langlands realization over Z.
 
    Identified Langlands counterpart of AC2 zero-pair kernel: GL2 principal-series Kuznetsov/relative trace formula + Rankin-Selberg factorization.
+
+   Tried four Langlands/spectral methods (RS, Kuznetsov, torus RTF, Katz-Sarnak) for AC2; all fail.
