@@ -613,3 +613,5 @@ the folder to a local disk first, or run
    Added primitive-conductor cached/windowed AC2 probe; Q=20 T=100 and T=200 q<=11 runs confirm decreasing offdiag with T.
 
    Ran q=19,23,29,31 T=100 actual vs Poisson/CUE baseline; actual sharp offdiag tracks generic q^2/T random growth, no extra arithmetic cancellation.
+
+   Extended qgrowth probe with cached zeros/moments; q<=43 T=100 dense logx shows direct max/(phiT) stable O(1) below random baselines while Koff/Anon grows generically.

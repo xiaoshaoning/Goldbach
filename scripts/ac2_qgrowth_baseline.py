@@ -15,6 +15,8 @@ Finite numerical diagnostic only; no proof.
 """
 import argparse
 import math
+import os
+import pickle
 import time
 
 import numpy as np
@@ -61,16 +63,28 @@ def eval_stats(grp, zeros_q, T, logx, kind):
     Fvals = []
     for a in grp.units:
         vals = np.array([grp.tables[i][a] for i in range(n)])
-        Fvals.append(float(np.real(np.vdot(vals, K @ vals))))
-    mx = max(Fvals)
-    avg = sum(Fvals) / len(Fvals)
+        Fvals.append(complex(np.vdot(vals, K @ vals)))
+    Fc = np.array(Fvals, dtype=complex)
+    mag = np.abs(Fc)
+    mx = float(np.max(mag))
+    avgc = complex(np.mean(Fc))
+    avg = abs(avgc)
+    mean2 = float(np.mean(mag ** 2))
+    mean4 = float(np.mean(mag ** 4))
+    rms = math.sqrt(mean2) if mean2 > 0 else 0.0
+    dev2 = float(np.mean(np.abs(Fc - avgc) ** 2))
     off2 = float(np.sum(np.abs(K) ** 2) - np.sum(np.abs(np.diag(K)) ** 2))
     denom = T * T * (math.log(grp.q * T) ** 2) if grp.q * T > 1 else 1.0
+    scale = n * T
     return {
         'maxF': mx,
         'avg': avg,
-        'max_over_phiT': mx / (n * T),
+        'max_over_phiT': mx / scale,
         'max_over_avg': mx / avg if avg else 0.0,
+        'max_over_rms': mx / rms if rms else 0.0,
+        'mean2_over_phiT2': mean2 / (scale * scale) if scale else 0.0,
+        'mean4_over_phiT4': mean4 / (scale ** 4) if scale else 0.0,
+        'anon_over_phiT2': dev2 / (n * T * T) if n * T * T else 0.0,
         'off_ratio': off2 / denom,
         'off2': off2,
     }
@@ -88,55 +102,95 @@ def main():
     ap.add_argument('--step', type=float, default=0.5)
     ap.add_argument('--dps', type=int, default=10)
     ap.add_argument('--workers', type=int, default=12)
+    ap.add_argument('--cache', default='data/ac2_zeros_cache.pkl')
     args = ap.parse_args()
 
     qs = args.qs
     groups = {q: DirichletGroup(q) for q in qs}
-    prim_tables, char_prim = build_primitive_cache(groups)
-    print(f"# qs={qs}: total chars={sum(len(g.keys) for g in groups.values())}, "
-          f"unique primitive chars={len(prim_tables)}", flush=True)
-    t0 = time.time()
-    prim_zeros = compute_primitive_zeros(prim_tables, args.Tmax,
-                                         args.step, args.dps, args.workers)
-    print(f"# actual zero time={time.time()-t0:.1f}s", flush=True)
+
+    cache = {}
+    if args.cache and os.path.exists(args.cache):
+        try:
+            with open(args.cache, 'rb') as fh:
+                cache = pickle.load(fh)
+        except Exception:
+            cache = {}
+    actual_zeros = {}
+    missing = []
+    for q in qs:
+        key = (q, float(args.Tmax), float(args.step), int(args.dps))
+        if key in cache and len(cache[key]) == len(groups[q].keys):
+            actual_zeros[q] = cache[key]
+        else:
+            missing.append(q)
+    if missing:
+        print(f"# computing actual zeros for missing qs={missing} (Tmax={args.Tmax})", flush=True)
+        missing_groups = {q: groups[q] for q in missing}
+        prim_tables, char_prim = build_primitive_cache(missing_groups)
+        print(f"# unique primitive chars for missing qs={len(prim_tables)}", flush=True)
+        t0 = time.time()
+        prim_zeros = compute_primitive_zeros(prim_tables, args.Tmax,
+                                             args.step, args.dps, args.workers)
+        print(f"# actual zero time={time.time()-t0:.1f}s", flush=True)
+        for q in missing:
+            actual_zeros[q] = char_zeros(groups[q], char_prim[q], prim_zeros)
+            key = (q, float(args.Tmax), float(args.step), int(args.dps))
+            cache[key] = actual_zeros[q]
+        if args.cache:
+            os.makedirs(os.path.dirname(args.cache) or '.', exist_ok=True)
+            with open(args.cache, 'wb') as fh:
+                pickle.dump(cache, fh)
+            print(f"# saved zero cache to {args.cache}", flush=True)
 
     rng = np.random.default_rng(args.seed)
-    actual_zeros = {q: char_zeros(groups[q], char_prim[q], prim_zeros)
-                    for q in qs}
+    # Generate synthetic zero sets once per q/model/trial and reuse over windows/logx.
+    synthetic = {}
+    for q in qs:
+        grp = groups[q]
+        zlist = actual_zeros[q]
+        counts = [len(zs) for zs in zlist]
+        pooled = np.sort(np.concatenate([np.array(zs) for zs in zlist]))
+        synthetic[q] = {}
+        for model in ['poisson', 'cue']:
+            trials_list = []
+            for tr in range(args.trials):
+                syn = []
+                for i in range(len(grp.keys)):
+                    ni = counts[i]
+                    if model == 'poisson':
+                        zs = synth_poisson(ni, pooled, rng)
+                    else:
+                        zs = synth_from_angles(cue_eigenangles(ni, rng), pooled)
+                    syn.append(list(zs))
+                trials_list.append(syn)
+            synthetic[q][model] = trials_list
 
     for kind in args.windows:
         for logx in args.logxs:
             print(f"\n=== window={kind} logx={logx:g} T={args.T:g} ===")
-            print("q  model   max/(phi*T)  max/avg    offdiag_ratio")
+            print("q  model   max/(phiT)  max/avg  max/RMS  avgF2/(phiT)^2  avgF4/(phiT)^4  Anon/(phiT^2)  offdiag")
             for q in qs:
                 grp = groups[q]
                 st = eval_stats(grp, actual_zeros[q], args.T, logx, kind)
-                print(f"{q:2d} actual {st['max_over_phiT']:12.5f} "
-                      f"{st['max_over_avg']:9.3f} {st['off_ratio']:14.5f}")
-                nchars = len(grp.keys)
-                counts = [len(zs) for zs in actual_zeros[q]]
-                pooled = np.sort(np.concatenate(
-                    [np.array(zs) for zs in actual_zeros[q]]))
-                # baselines
+                print(f"{q:2d} actual {st['max_over_phiT']:11.4f} "
+                      f"{st['max_over_avg']:8.3f} {st['max_over_rms']:8.3f} "
+                      f"{st['mean2_over_phiT2']:15.4f} "
+                      f"{st['mean4_over_phiT4']:15.4f} "
+                      f"{st['anon_over_phiT2']:13.4f} "
+                      f"{st['off_ratio']:8.4f}", flush=True)
                 for model in ['poisson', 'cue']:
-                    vals = []
-                    for tr in range(args.trials):
-                        syn = []
-                        for i in range(nchars):
-                            ni = counts[i]
-                            if model == 'poisson':
-                                zs = synth_poisson(ni, pooled, rng)
-                            else:
-                                zs = synth_from_angles(cue_eigenangles(ni, rng),
-                                                       pooled)
-                            syn.append(list(zs))
-                        vals.append(eval_stats(grp, syn, args.T, logx, kind))
+                    vals = [eval_stats(grp, syn, args.T, logx, kind)
+                            for syn in synthetic[q][model]]
                     mean = {k: sum(v[k] for v in vals) / len(vals)
                             for k in vals[0]}
                     print(f"{q:2d} {model:6s} "
-                          f"{mean['max_over_phiT']:12.5f} "
-                          f"{mean['max_over_avg']:9.3f} "
-                          f"{mean['off_ratio']:14.5f}")
+                          f"{mean['max_over_phiT']:11.4f} "
+                          f"{mean['max_over_avg']:8.3f} "
+                          f"{mean['max_over_rms']:8.3f} "
+                          f"{mean['mean2_over_phiT2']:15.4f} "
+                          f"{mean['mean4_over_phiT4']:15.4f} "
+                          f"{mean['anon_over_phiT2']:13.4f} "
+                          f"{mean['off_ratio']:8.4f}", flush=True)
     print("\nAC2 QGROWTH BASELINE COMPLETED (finite diagnostic; no proof)")
 
 

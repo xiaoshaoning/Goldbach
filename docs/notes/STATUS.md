@@ -928,3 +928,5 @@ AC2 UNIFORM PROBE (latest): implemented scripts/ac2_uniform_probe.py; ran q<=12 
 AC2 PRIMITIVE CACHE (latest): scripts/ac2_primitive_probe.py; ran q<=20,T<=100 (80 primitive chars) and q<=11,T<=200 (26 primitive). Sharp T100 sum_max/(Q^2T)~0.41-0.43; offdiag q19 .633->.091; q11 T100->200 .0247->.0117; Fejer/Gauss reduce boundary excursions but T25 max/avg ~1.8-2.2. Finite diagnostic only.
 
 AC2 QGROWTH CUE BASELINE (latest): q=19,23,29,31 T=100 actual sharp offdiag .091->.204 (logx10), .145->.267 (logx100), tracking Poisson/CUE random baselines (.13-.28); implies uniform ||Koff||^2 target requires genuine cross-character cancellation beyond GRH/generic pair correlation. No proof.
+
+AC2 MOMENTS Q43 LOGX (latest): cached zero probe q=29,31,37,41,43 T=100 dense logx; actual max/(phiT) 1.64-1.88 (below CUE/Poisson 2.0-2.34), F2/(phiT)^2~1.22-1.27, F4~1.65-1.82, Gaussian-like max/RMS 1.4-1.7; direct max stable, Koff norm target demoted as too strong. Finite diagnostic only.
