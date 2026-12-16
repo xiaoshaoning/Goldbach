@@ -341,3 +341,41 @@ band truncation.
 Therefore the needed next refinement is a **smoothed/dyadic K cutoff**
 (LWW Prop 4.6 style) rather than a different W model.  The W expansion
 itself is already exact for the chosen bands.
+
+## Smoothed/tent K cutoff test (steps 1-4)
+
+`qy_smooth_k_probe.py` replaces the sharp `K` cutoff by
+`w(x)=1 (x<=1/2), 2(1-x) (1/2<x<1), 0 (x>=1)` at `x=k/K`:
+- N=40000:
+  - K=80: `T3W/N=-2.279`, `main/N=-2.278`, `QrRem/N=139.8`;
+  - K=160: `-1.501`, `-1.350`, `401.1`;
+  - K=320: `-2.940`, `-2.747`, `227.1`.
+- N=80000:
+  - K=80: `-0.839`, `-0.862`, `122.0`;
+  - K=160: `-0.004`, `0.119`, `447.3`;
+  - K=320: `-1.423`, `-1.268`, `318.0`.
+- N=160000:
+  - K=80: `+0.549`, `+0.507`, `128.3`;
+  - K=160: `+1.538`, `+1.618`, `480.3`;
+  - K=320: `+0.062`, `+0.159`, `414.5`.
+
+Residual signed/abs remains `<5e-5` throughout.  Smoothing damped the
+sign oscillation at N=40-80k for some K, but at N=160k the main/N values
+turn positive again; the K-dependence and N-oscillation persist.  Thus
+the oscillation is not solely a sharp-cutoff artifact; it also reflects
+the fixed finite-band W/P1-P2 model and its truncation as N grows.
+A true analytic/operator test must either use the full band weight
+(all primes in the relevant ranges) or work at the level of the
+analytic LWW inequality rather than this finite spectral model.
+
+## Steps 2-4 status
+
+- Step 2 (dyadic block LWW Prop 4.6): the smoothed test does not yet
+  give a stable block inequality; the residual signed cancellation is
+  strong, but its low-rank block still needs an analytic row-sum/operator
+  estimate or a Kloosterman input.
+- Step 3 (residual analytic bound): unchanged; shifted congruence modulus
+  `lcm(d,k)` up to `N K` remains the obstruction.
+- Step 4 (pivot): if this finite model is not refined to full bands or
+  replaced by a direct analytic inequality, pivot back to minor-arc
+  twisted-`mu` exponential sums / AC2 `C2^strong`.

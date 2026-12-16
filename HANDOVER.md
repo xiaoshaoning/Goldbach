@@ -491,3 +491,5 @@ the folder to a local disk first, or run
    N=160k QY main/N oscillates with K; simplified model not asymptotically decaying; need actual W smoothing.
 
    Confirmed QY probes use actual finite-band W; oscillation from sharp K cutoff.
+
+   Smoothed K cutoff test: oscillation persists N160k; finite-band model insufficient; pivot/reformulate.

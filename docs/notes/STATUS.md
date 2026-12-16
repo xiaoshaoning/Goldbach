@@ -806,3 +806,5 @@ QY LARGE-N SCALING (latest): N40k/80k; T3W/N and main/N decrease strongly for fi
 QY N=160K CHECK (latest): main/N not decaying monotonically: +1.08,+1.47,-0.85,-2.69 for K80/160/320/640; earlier decrease was boundary fluctuation. True W smoothing needed. Residual s/a <5e-5 still.
 
 QY W-EQUIVALENCE (latest): lww_qy_weight_probe confirms qy probes already use exact W(N)=Σ c_a for bands; N160k K-oscillation is sharp K cutoff/finite band artifact, not missing W. Next test smoothed/dyadic K cutoff.
+
+QY SMOOTH K (latest): tent cutoff N40k/80k/160k; main/N still K-dependent and sign-oscillates at N160k (+0.5,+1.6,+0.16 for K80/160/320); residual s/a<5e-5. Not solely sharp cutoff; fixed finite bands/truncation issue. Pivot to minor-arc/AC2 unless full-band model.
