@@ -896,3 +896,5 @@ NONABELIAN HAAR ENSEMBLE ATTEMPT (latest): uniform Dirichlet-char Haar gives tot
 NONABELIAN HOMOLOGY ENSEMBLE (latest): finite-group Q cohomology degree0 only; modular/Hochschild torsion congruences; equivariant orbit decomposition; Deligne-Lusztig genuine weights only finite field local GL2(Fq); automorphic/Shimura cohomology no zeros/short window. No K_off bound.
 
 COHOMOLOGY FIVE TOOLS TRIED (latest): Q finite group H^>0=0; Fp H1 Heisenberg dim2 residue labels; equivariant orbits gcd/divisors; Deligne-Lusztig local GL2(Fq) weights only; Shimura no zeros/short window. All no K_off bound.
+
+MATROID THEORY AC2 (latest): discrete log linearizes mr=ns to rank1 congruence matroid; incidence Boolean/divisor Betti huge; finite-field Orlik-Solomon gives trivial Frobenius weights, no Λ/zero kernel; KL/Chow/Bergman organize strata only. No AC2 bound.

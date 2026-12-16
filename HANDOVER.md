@@ -581,3 +581,5 @@ the folder to a local disk first, or run
    Checked group/Hochschild/equivariant/Deligne-Lusztig/automorphic cohomology for nonabelian AC2 ensemble; no zero-pair bound.
 
    Tried five cohomology tools for nonabelian AC2 ensemble one by one; no zero-pair bound.
+
+   Considered matroid/Orlik-Solomon theory for AC2; rank1 linear congruence/incidence bookkeeping only, no zero-pair bound.
