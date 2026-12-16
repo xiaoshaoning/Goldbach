@@ -591,3 +591,5 @@ the folder to a local disk first, or run
    Identified primitive AC2 core as Type III bilinear prime sum; surveyed weapons, none closes it.
 
    Attempted imitating FF geometric Type III bound over Z via F_q congruence; prime weight function has degree/rank ~q, no low-conductor bound.
+
+   Checked Z cohomology for low-conductor Frobenius/sheaf; rank grows q/T/infinite, no low-conductor trace.

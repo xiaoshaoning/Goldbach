@@ -906,3 +906,5 @@ RMT HYBRIDS AC2 (latest): with random multiplicative, CFKRS factors, BDHT/BV, Mo
 TYPE III WEAPONS AC2 (latest): primitive core symmetric Type III bilinear sum; Vaughan/BV/BFI need smooth/Kloosterman/missing side; Green-Tao additive linear primes not multiplicative congruence; GPY averaged only; decoupling flat bilinear; no weapon; function-field only.
 
 IMITATE FF GEOMETRIC TYPE III (latest): congruence over F_q is quadric and Weil applies unweighted; prime weight W_q(a) arbitrary function on F_q, interpolation degree/heaf rank ~q -> Weil bound q^{3/2} useless; composite ring; no low-conductor Frobenius sheaf; Katz-Laumon preserves rank. No bound.
+
+Z COHOMOLOGY LOW-CONDUCTOR CHECK (latest): C_Zq char dim phi(q)~q; exterior/divided powers infinite; local complex mu not Lambda/coprime bulk; spectral zero dim~phi*Tlog; no low-conductor trace for W_q; rank at least ~q; no function-field imitation.
