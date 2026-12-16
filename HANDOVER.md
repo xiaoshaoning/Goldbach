@@ -535,3 +535,5 @@ the folder to a local disk first, or run
    Tried spectral 4th moment, dispersion/Kloosterman, Montgomery repulsion one by one; quantitative obstructions recorded.
 
    Tried seven AC2 internal-structure methods; all leave same parity-sensitive four-prime moment.
+
+   Attempted automorphic/Kuznetsov relative trace formula for AC2 product congruence; mismatch product phase vs Kloosterman and level-aspect bounds missing.

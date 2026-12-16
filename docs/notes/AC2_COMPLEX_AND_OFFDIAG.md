@@ -716,3 +716,39 @@ off-diagonal fourth moment / four-prime product-congruence estimate.
 Principal/real/conductor splitting is quantitatively insufficient;
 moduli averaging and q,T splitting do not remove the parity-sensitive
 product term.  AC2 remains paused.
+
+## Automorphic/Kuznetsov relative-trace-formula attempt
+
+Trying to identify `||K_off||_F^2` with a GL2 Kuznetsov/Petersson formula:
+the product congruence in the residue expansion
+\[
+  \sum_{m r\equiv n s\ (q)} a_m(s)\bar a_n(s)a_r(t)\bar a_s(t)
+\]
+can be expanded by additive characters:
+\[
+  1_{mr\equiv ns(q)}=\frac1q\sum_{h\bmod q}
+     e\bigl(h(mr-ns)/q\bigr).
+\]
+This produces four-variable prime-power sums of the shape
+\[
+  \sum_{m,r}\Lambda(m)\Lambda(r)\,e(h m r/q)\cdots,
+\]
+i.e. **product-phase bilinear sums**.  A Kuznetsov/Petersson formula is
+normally built from Kloosterman sums
+`sum_{a mod q*} e((m a+n a^{-1})/q)`, which contain an inverse `a^{-1}`;
+the product phase `e(h m r/q)` has no `a^{-1}` and does not match a
+Kloosterman sum directly.  Converting it would require a Poisson/modular
+reciprocity step (Weil representation), which transforms the prime sums
+into dual sums with changed variables and still leaves an averaged
+product congruence; no clean relative trace formula results.
+
+If one insisted on a GL2 relative trace formula (e.g. torus periods,
+Waldspurger/Gross--Zagier type), the test function would need to encode
+the short log window and arithmetic `Lambda` weights, and the spectral
+side would involve automorphic forms of level `~q`.  Uniform spectral
+bounds in the level aspect `q<=x^{1-eps}` with the required short-window
+test function are not available (Petersson/Kuznetsov level-aspect losses
+are the same BDHT/q-power obstructions encountered earlier).
+Thus the automorphic representation route does not currently give the
+`T^2 log^C(qT)` bound; it identifies the missing object as a level-aspect
+relative trace formula/spectral moment theorem.

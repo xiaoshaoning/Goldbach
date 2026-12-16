@@ -850,3 +850,5 @@ AC2 THREE CLOSING ROUTES (latest): (1) subtracted family fourth moment loses T/p
 AC2 HISTORICAL 3 METHODS (latest): spectral 4th moment gives total not subtracted short-window; dispersion lacks bilinear variable; Montgomery compact-support needs K~A log x, error depends K no uniform form-factor. No proof; all three quantitative failures.
 
 AC2 INTERNAL METHODS (latest): 7 ideas tried: q-average, principal/real split (K00~5 tiny; real partial, complex dominates), conductor (prime q all primitive), conjugation, prime-power short window, q/T regimes (unit count loses phi²), moments over q. All leave same parity four-prime moment; AC2 paused.
+
+AC2 KUZNETSOV/RTF ATTEMPT (latest): product congruence expanded to e(hmr/q) bilinear product-phase sums, not Kloosterman a+a^-1; would need reciprocity/Weil transform; relative trace formula requires level-aspect spectral bound with short window, unavailable. No proof.
