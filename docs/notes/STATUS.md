@@ -826,3 +826,5 @@ AC2 HISTORICAL TOOLS (latest): MV/Gallagher needs zero gap delta control/max con
 AC2 TECHNIQUES MIXED (latest): BV/EH max_a lacks bilinear structure; Montgomery kernel noncompact support; Katz-Sarnak family only; MV+zero-gap bound scales T^3 log² huge. All leave same gap; finite AC2 paused.
 
 AC2 RATIO-CHAR DECOMPOSITION (latest): F_a=Σ_s χ_s(a)A_s; A0=avg, variation nonprincipal; finite max/avg1.2-1.8, sqrtphi||A||2 bound 2-3x loose. A_s is family average over characters i between χ_i and χ_iχ_s; target bound A_s via orthogonality/family L-functions; no proof yet.
+
+AC2 RATIO PROFILE (latest): A0~phi*T; nonprincipal |A_s|~O(T log^C) finite (max60 at q11 T30). If |A_s|<<T log^C, Parseval gives max_a<=phi T log^C -> C2strong! Target: uniform ratio-family coefficient bound; explicit formula gives twisted congruence prime-pair sum.

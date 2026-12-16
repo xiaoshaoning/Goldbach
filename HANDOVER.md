@@ -511,3 +511,5 @@ the folder to a local disk first, or run
    Tried BV/EH, Montgomery, Katz-Sarnak, mixed MV+zero-gap for AC2; none closes max_a/zero-repulsion.
 
    Ratio-character decomposition of AC2 F_a computed; A_s family coefficient target formulated.
+
+   Ratio-coefficient profile: nonprincipal A_s apparent O(T) scale; sufficient bound |A_s|<<T log^C would close C2strong via Parseval.

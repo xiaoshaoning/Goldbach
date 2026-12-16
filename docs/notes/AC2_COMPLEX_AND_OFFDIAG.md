@@ -240,3 +240,36 @@ uniform bound on `A_s` using the family over `i`.  Candidate tools:
 No new proof yet, but this reduces the `max_a` problem to bounding the
 ratio-character family coefficients `A_s`, with the exact finite Fourier
 inequality `max <= sqrt(phi)||A||2` as a structural starting point.
+
+## Ratio-coefficient profile and a sharper target
+
+`ac2_ratio_s_profile_probe.py` prints `|A_s|` by character order:
+- q=5: A0=67.6/63.1; nonprincipal |A_s|<=14.1/5.8;
+- q=7: A0=143.6/136.9; nonprincipal |A_s|<=32.9/32.9;
+- q=11: A0=265.7/234.1; nonprincipal |A_s|<=60.5/49.5.
+The principal `A_0 = avg_a F_{q,a}` scales like `~phi(q)T`, whereas
+the nonprincipal `|A_s|` are much smaller, of order `T` (times a
+log/poly factor; here <=2T for q=11,T=30).  If one could prove
+\[
+  |A_s| \ll T \log^C(qT) \qquad(s\ne0),
+\]
+then Parseval/Cauchy would give
+\[
+  \max_a |F_{q,a}|
+  \le \sqrt{\phi(q)}\,\|A\|_2
+  \ll \sqrt{\phi}\,\sqrt{\phi}\,T\log^C
+  = \phi(q)T\log^C(qT),
+\]
+which is exactly the `C2^strong` scale (polynomial log losses are
+absorbed in `x^\epsilon`).  Thus a **uniform bound on ratio-character
+family coefficients** `A_s` of size `O(T log^C(qT))` would close the
+AC2 maximal estimate!
+
+How could `A_s` be bounded?  By character orthogonality, summing over
+`i` in `A_s` converts products `chi_i(m)chi_i psi(n)` into a congruence
+condition `mn==1 mod q` weighted by `psi(n)`; using explicit formula for
+each `L(s,chi_i)` turns `A_s` into a twisted prime-pair/short-window
+sum over congruence classes mod q.  This is again parity-sensitive, but
+the target is now an **average over all characters/entire ratio family**,
+not an individual `max_a`, and the finite data suggest the required
+`O(T log^C)` scale is plausible.
