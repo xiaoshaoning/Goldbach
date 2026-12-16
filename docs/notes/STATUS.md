@@ -701,3 +701,5 @@ CODIM-D STRATUM COUNT (latest): D=3 counts: (4) d-3, (3,2) (d-3)(d-4), (2,2,2) C
 
 D4 COUNT CHECK (latest): ff_slice_D4_count_probe.py: d6,D4 codim4 partitions (5,1)=2,(4,2)=2,(3,3)=2/2=1 total5=C(5,4). Equal root symmetry divides counts; C(d-1,D) consistent D=1..4.
 
+TOP SLICE D=d-1 VANISHES (latest): translation M_d=C x U_{d-1}; full sign acyclic => B(U_{d-1})=0, S_{d-1}=0. ff_high_D_vanishing_probe.py verifies S=0 for (q,d)=(3,3),(3,4),(5,3). Rules out naive binomial Betti growth; suggests low/high-D duality; intermediate D open.
+

@@ -368,3 +368,32 @@ Total: `2+2+1=5 = C(5,4)`, matching the `C(d-1,D)` pattern
 root symmetries must be divided out when counting stratum intersections.
 The general `C(d-1,D)` count remains conjectural, but the `D=1..4` checks
 are consistent.
+
+
+## Exact vanishing at the top slice D=d-1
+
+Translation `t -> t+s` identifies the full monic degree-`d` coefficient
+space
+\[
+  M_d \cong \mathbb C \times U_{d-1},
+\]
+where `U_{d-1}` fixes the top coefficient `c_{d-1}` and the sign Kummer
+local system is trivial along the translation factor.  Since `M_d` with
+the sign local system is acyclic (full braid probe), `U_{d-1}` has zero
+cohomology:
+\[
+  B(U_{d-1},L_\chi)=0 .
+\]
+Equivalently the finite trace
+`S_{d-1}(Q)=sum_{h monic deg d-1} mu(Q-h)` vanishes for all `Q`.
+`scripts/ff_high_D_vanishing_probe.py` verifies `S_{d-1}=0` for
+`(q,d)=(3,3),(3,4),(5,3)`.
+
+Consequences:
+1. The slice Betti numbers cannot simply follow the binomial sum
+   `sum_{j<=D} C(d-1,j)`; there is massive cancellation by `D=d-1`.
+2. The top slice provides an exact (zero) endpoint for any induction or
+   duality argument, and suggests a symmetry/duality between low and high
+   `D` slices.
+3. The subexponential target is trivially true at `D=d-1`; the open
+   regimes are intermediate `D`.
