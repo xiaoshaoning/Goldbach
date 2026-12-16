@@ -663,3 +663,5 @@ the folder to a local disk first, or run
    Identified scaling failure of all l1/l2/A_s/S sufficient targets in q>>T^2; direct max random scaling sqrt(log phi/T) remains plausible.
 
    Short-height Gaussian-extreme probe supports direct max ratio ~1 up to q/T~10.
+
+   Identified correct RMS target E_q<<phi^2 T log^C plus Gaussian max; finite scaling stable.

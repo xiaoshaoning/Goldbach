@@ -978,3 +978,5 @@ AC2 FOURIER IBP (latest): signed/abs xi-cancellation factor .28-.40, but derivat
 AC2 SUFFICIENT TARGET LIMITS (latest): random scaling shows E/Eq~phi/T, S_norm~sqrt(phi)/T, A_s~sqrt(phi T), D_s~phi T: all l1/l2/A_s/S targets fail asymptotically for q>>>T^2; direct max Gaussian-extreme prediction sqrt(log phi/T)<<1 fits data ~3-8 constant. Need direct maximal/TypeIII, not sufficient intermediate targets.
 
 AC2 SHORT HEIGHT GAUSSIAN (latest): direct max Gaussian ratio maxdev/(sqrt(2log phi)RMS) avg .9-1.3 max<=2.0 down to T=5; direct max remains plausible while l1/l2 intermediate targets fail q>>T². Finite diagnostic only.
+
+AC2 RMS TARGET (latest): correct second-moment scale E_q << phi^2 T log^C (observed E/(phi^2T) 3.3-5.2 avg), plus Gaussian max maxdev<<sqrt(log phi)RMS x^eps; gives AC2 in short-height T>=x^eps. Replaces too-strong E<<phi T^2. Finite diagnostic only.
