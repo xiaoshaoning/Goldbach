@@ -1012,3 +1012,5 @@ AC2 PROOF ARCHITECTURE (latest): consolidated deterministic reductions, RMS+MAX 
 AC2 FOURIER L2 BOUND (latest): positive int w |C_s|² bound is 44-86x E, too lossy; signed xi cancellation essential. Finite diagnostic only.
 
 AC2 BERNSTEIN SHELL (latest): local window bound max/(b*local)<=3.01 supported; short-L average ~10x Ddiag and spikes up to235x Ddiag; long-L equidistribution needed. Finite diagnostic only.
+
+AC2 SUP T PROBE (latest): cumulative max over T'<=100 attained at T'=100 in all q=43,47,53 logx25/100; no intermediate-T excursion. Finite diagnostic only.

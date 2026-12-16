@@ -697,3 +697,5 @@ the folder to a local disk first, or run
    Negative result: positive L2-in-xi bound loses factor 44-86.
 
    Local Bernstein shell probe; promising local bound but short-L coherence huge.
+
+   Sup_T probe: cumulative maximum attained at largest T in tested cases.

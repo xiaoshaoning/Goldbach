@@ -221,3 +221,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `docs/notes/AC2_PROOF_ARCHITECTURE.md` | consolidated proven reductions, finite evidence, remaining R1-R3 targets | documentation pass |
 | `scripts/ac2_fourier_l2_bound_probe.py` | positive L2-in-xi E bound q=43,47,53 T=100; bound/E 44-86, too lossy | finite diagnostic pass |
 | `scripts/ac2_bernstein_shell_probe.py` | local Bernstein test q=43 T=100; max/(b*local)<=3.01, but avg L<=20 ~10x Ddiag, max/Ddiag up to235 | finite diagnostic pass |
+| `scripts/ac2_sup_T_probe.py` | T' cumulative max q=43,47,53 T=100; cumulative max attained at T'=100 in all cases | finite diagnostic pass |
