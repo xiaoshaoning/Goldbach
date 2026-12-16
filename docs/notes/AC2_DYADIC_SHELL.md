@@ -54,3 +54,25 @@ Thus the relative interference is <=~10% in every dyadic shell (averaged
 over q=43,47,53); the tail shells have tiny absolute size.  A per-shell
 zero-count bound for Ddiag plus a shellwise interference estimate would
 prove D_q << phi^2 T log^C.
+
+## Dense-logx warning: shell-diagonal dominance is asymptotic in L=log x
+
+Running the shell probe over logx={5,10,15,25,40,60,100,150,200}
+(q=43,47,53, T=100) shows large shellwise `D_shell/Ddiag` at small/moderate
+L:
+- logx=5: shell (0.5,1] has D_shell/(phi^2T)=11.76 vs Ddiag=0.472
+  (ratio 23.9); shell (0,0.5] ratio 3.7; (1,2] ratio 3.6;
+- logx=15: shell (1,2] has ratio 4.9, (0,0.5] 3.1;
+- logx=10: ratios 0.6-0.8 (negative total interference);
+- logx=25: ratios <=0.10;
+- logx=100,150,200: ratios mostly <=0.08 (except tiny tail shells).
+
+Reason: `D_q=|sum_shell K_shell|^2`; `Ddiag` is the sum of zero-pair
+diagonal terms, not the sum of shell `|K_shell|^2`.  At small L, all
+phases e^{iL(gamma-delta)} within a shell are coherent, so shell norms
+exceed full D after cross-shell cancellation; at large L they oscillate
+and shell norms approach the diagonal value.  Since L=log x -> infinity
+as x -> infinity, the shell-diagonal comparison is an asymptotic
+large-L statement (one may absorb any fixed x0=e^{L0} into x^eps), but it
+does not hold uniformly from L=0 and cannot be used at small logx without
+an oscillatory shell estimate.

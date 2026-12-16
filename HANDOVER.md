@@ -685,3 +685,5 @@ the folder to a local disk first, or run
    Dyadic distance shells show D≈Ddiag per shell and geometric decay.
 
    Shellwise Dcross <=10% Ddiag per shell.
+
+   Dense logx shell probe: small-L shell norms can be >>D; asymptotic only at large L.

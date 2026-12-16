@@ -1000,3 +1000,5 @@ AC2 DISTANCE DECOMP (latest): d<=2 captures 76-89% D, 55-99% E; d<=4 93-99% D, 6
 AC2 DYADIC SHELL (latest): D≈Ddiag shell-by-shell, geometric decay ~4/doubling; near d<=2 ~80%; dyadic proof structure with per-shell Ddiag zero-count bound and tiny cross interference. Finite diagnostic only.
 
 AC2 DYADIC DCROSS (latest): shellwise |Dcross|/Ddiag <=0.096 logx25, <=0.044 logx100 for d<=32; signs alternate; per-shell zero-count Ddiag + interference bound would prove D target. Finite diagnostic only.
+
+AC2 SHELL LOGX WARNING (latest): shell diagonal dominance only at large L=logx; at logx5/15 shell D/Ddiag up to24/4.9 from intra-shell coherence and cross-shell cancellation; L>=25 ratios <=0.1 (mostly). Asymptotic in large x but needs oscillatory shell estimate. Finite diagnostic only.
