@@ -894,3 +894,5 @@ NONABELIAN TOEPLITZ ATTEMPT (latest): Heisenberg H3 nonabelian Plancherel verifi
 NONABELIAN HAAR ENSEMBLE ATTEMPT (latest): uniform Dirichlet-char Haar gives total/diagonal not variance K_off; Heisenberg/SL2/GL2(Fq) Haar Toeplitz gives representation constants not Lambda/zero kernel; U(N) Haar Toeplitz is heuristic; no product-form potential matches arithmetic correlations/variance. No proof.
 
 NONABELIAN HOMOLOGY ENSEMBLE (latest): finite-group Q cohomology degree0 only; modular/Hochschild torsion congruences; equivariant orbit decomposition; Deligne-Lusztig genuine weights only finite field local GL2(Fq); automorphic/Shimura cohomology no zeros/short window. No K_off bound.
+
+COHOMOLOGY FIVE TOOLS TRIED (latest): Q finite group H^>0=0; Fp H1 Heisenberg dim2 residue labels; equivariant orbits gcd/divisors; Deligne-Lusztig local GL2(Fq) weights only; Shimura no zeros/short window. All no K_off bound.

@@ -93,3 +93,59 @@ block/representation structure, but it does not produce the missing
 deterministic bound on `||K_off||_F^2`; the only genuine
 Frobenius-weight cohomology is finite-field/étale, not the Q-side
 analytic zero-pair object.
+
+## 1. Finite group cohomology over Q/C — tried
+
+For a finite group `G` and `Q`-module `M`, `H^n(G,M)=0` for `n>0`
+(semisimplicity of `Q[G]`).  In the Heisenberg `H_3` ensemble, this
+means the rational cohomology is just invariants (`H^0`); the nonabelian
+Plancherel decomposition is a degree-0 representation identity.  It
+cannot see `K_off` variance or zero-pair eigenvalues.  No bound.
+
+## 2. Modular/Hochschild cohomology — tried
+
+Over `F_p` with `p | |G|`, group cohomology is nonzero.  For `H_p`, the
+abelianization is `F_p^2`, so `H^1(H_p;F_p)=Hom(H_p,F_p)` has dimension
+2; these classes carry additive residue/Gauss labels, not archimedean
+zero data.  Higher Hochschild cohomology of the group algebra is
+similarly modular/torsion bookkeeping; it does not produce a
+Frobenius-weight bound for the zero-pair kernel and depends on the
+characteristic dividing `q`.
+
+## 3. Equivariant cohomology — tried
+
+For the determinant/product congruence under the torus or `SL_2(Z/q)`,
+orbit decomposition reduces to gcd/divisor labels (common primes).  The
+equivariant `H^0` invariants organize the principal/diagonal terms; over
+`Q`, higher cohomology of finite stabilizers vanishes, and the orbit
+counts are divisor sums.  The primitive four-prime orbit remains
+uncontrolled; no analytic `Lambda` weighting/zero-pair estimate.
+
+## 4. Deligne--Lusztig/étale cohomology — tried
+
+For `GL_2(F_q)`, irreducible representations occur in
+`H_c^*(X(w);Q_l)` of Deligne--Lusztig varieties with Frobenius eigenvalues
+of weights `q^{w/2}`; this is genuine nonabelian Frobenius-weight
+cohomology locally.  However it models local finite-field `GL_2(F_q)`
+reps, not global Dirichlet L-zero ordinates `1/2+i gamma`, and the
+`Lambda`-weighted product congruence is not a `GL_2(F_q)`-equivariant
+class function.  No transfer to integer AC2; no bound.
+
+## 5. Automorphic/Shimura cohomology — tried
+
+`GL_2` Hecke eigenclasses in Shimura cohomology/Eisenstein boundary
+cohomology organize the global automorphic counterpart and the
+constant-term/diagonal subtraction.  But zeros of automorphic
+L-functions are analytic spectral data, not cohomology eigenvalues; the
+short-log-window zero-pair kernel and uniform level-aspect
+`q<=x^{1-eps}` test function are absent.  No bound.
+
+## Outcome
+
+Across all five cohomology tools, exact algebraic decomposition exists
+(degree-0 invariants, modular classes, orbit/gcd strata, local
+Deligne--Lusztig Frobenius weights, Shimura Hecke classes), but none
+touches the deterministic subtracted zero-pair fourth moment at the
+required `q,T` uniformity.  The only genuine Frobenius-weight cohomology
+is finite-field/local; the analytic zero-pair kernel over `Q` remains
+outside.

@@ -579,3 +579,5 @@ the folder to a local disk first, or run
    Tried Haar/ensemble + product-form potentials (Dirichlet chars, Heisenberg/SL2/GL2(Fq), U(N)); all give total/constants, not K_off variance bound.
 
    Checked group/Hochschild/equivariant/Deligne-Lusztig/automorphic cohomology for nonabelian AC2 ensemble; no zero-pair bound.
+
+   Tried five cohomology tools for nonabelian AC2 ensemble one by one; no zero-pair bound.
