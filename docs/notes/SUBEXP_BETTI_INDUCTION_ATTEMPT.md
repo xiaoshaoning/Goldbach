@@ -605,3 +605,27 @@ representation model on the fiber cohom vector space, not yet the
 geometric `p_3` Gauss-Manin representation.  The next genuine test is to
 compute the `p_3` monodromy directly (or its invariants) using the
 codimension-3 exceptional strata and Picard-Lefschetz transformations.
+
+
+## Direct `p_3` monodromy test at `d=4`
+
+At `d=4`, `D=3=d-1` is the top slice, so `U_3` has zero cohomology.
+The projection `p_3: U_3 -> A^1` has generic fiber `U_2` with
+`h_c^2=C(2,2)=1`, `h_c^3=0`, and there is exactly
+`C(d-1,3)=C(3,3)=1` codimension-3 exceptional value.  Thus the local
+system on the base has a single puncture with scalar monodromy `lambda`
+on the one-dimensional `H_c^2`.
+
+If `lambda=1`, the middle-extension sheaf extends as a constant rank-one
+sheaf across the puncture, producing nonzero compact-support cohomology
+on `A^1`; this contradicts the vanishing of `H_c^*(U_3,L)`.  Hence
+`lambda != 1`, and the actual `p_3` monodromy on `H_c^2(U_2,L)` has
+**0 invariants**.
+
+The corrected `p_2`-Burau model predicted `dim W^{B_m}=1` for `d=4`.
+This discrepancy confirms explicitly that the `p_2` braid monodromy
+(varying `c_1`) is **not** the geometric `p_3` Gauss-Manin monodromy
+(varying `c_2`).  The next calculation must construct the `p_3`
+vanishing-cycle/Picard-Lefschetz action directly (even at `d=4` it is a
+nontrivial scalar), not infer it from the `p_2` Burau representation.
+`ff_p3_monodromy_d4_probe.py` records the arithmetic/logical check.

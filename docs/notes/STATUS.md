@@ -715,3 +715,5 @@ ACTUAL U2 BETTI + PURE GASSNER (latest): ff_actual_R_betti_probe.py h_c2(U2)=C(d
 
 CORRECTED EXTERIOR MODEL (latest): ff_corrected_exterior_probe.py W=Lambda2(V) + inv line if d odd matches actual h_c2(U2) d3..8; W^{B_m} dim1 both parities. Caveat: V is p2 c1 monodromy, actual p3 c2 Gauss-Manin different; next compute p3 monodromy via codim3 strata.
 
+P3 D4 MONODROMY TEST (latest): d4,D3 top slice; p3 fiber h_c2=1, one codim3 exceptional; top-slice vanishing forces scalar lambda!=1 => actual p3 invariants0. p2 Burau corrected model predicted1 => explicit proof p2 and p3 monodromies differ; need direct p3 Picard-Lefschetz.
+

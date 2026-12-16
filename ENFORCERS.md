@@ -97,6 +97,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ff_coprime_uabs_probe.py` | finite Coprime-UABS ratios for all Q,k,D in F3[t] deg<=4 and F5[t] deg<=3 | F3 max ratios 1.33-1.73; F5 2.24-3.20; no finite counterexample |
 | `scripts/ff_braid_sign_betti_probe.py` | Orlik–Solomon sign-isotypic Betti for full braid config d=2..5; Hilbert dims correct, all sign Betti 0 | finite diagnostic |
 | `scripts/ff_actual_R_betti_probe.py` | actual U2 Betti h_c2=C(d-2,2)+1_{d odd}, h_c3=1_{d odd}, d=3..8 | formulas pass |
+| `scripts/ff_p3_monodromy_d4_probe.py` | d=4 p3 monodromy: unique exceptional value, scalar lambda!=1 => invariants0 | logic/arithmetic pass |
 | `scripts/ff_corrected_exterior_probe.py` | corrected W=Lambda2(+line) dimensions and B_m invariants, d=3..8 | invW always1 |
 | `scripts/ff_gassner_pure_probe.py` | pure-braid Gassner t=-1 invariants for V and Lambda^2, m=3..6 | pure inv dim 1 |
 | `scripts/ff_burau_exterior_probe.py` | exterior powers of reduced Burau t=-1 invariants pattern (n-k even ->1) | checked n<=6,k<=3 |
