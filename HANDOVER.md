@@ -449,3 +449,5 @@ the folder to a local disk first, or run
    D3,d7 resolved rank4 via order4 char (x-2)(x+2)(x²-2x+8); old formula fails there too.
 
    D3,d8 p3 and D4,d8 p3 traces computed; order/rank unresolved, normalized traces O1.
+
+   Tried four historical routes (stationary phase, averaging, Dwork slopes, Katz monodromy); none closes weighted trace bound.

@@ -764,3 +764,5 @@ D3 D7 N6-N7 (latest): p2 seq 2,-4,-40,48,352,704,-1664; no order1-3 recurrence, 
 D3 D7 N8-N9 RESOLUTION (latest): sequence through n9 satisfies order4 recurrence char (x-2)(x+2)(x^2-2x+8), weights all1 => rank4 not C(5,3)=10. Old Betti formula fails at D3,d7 too; no simple formula. Eigen magnitudes <=q^{3/2}, normalized traces O1. D4 d8/d4 matrices open.
 
 D3/D4 D8 TRACES (latest): D3 d8 p3 -6,-6,135,1494,-7236 (order>=3); D4 d8 p3 9,117,-243,19521 (order unresolved); normalized O1. Rank table no simple formula; D4 matrices open; fallback unchanged.
+
+HISTORICAL ROUTES 1-4 (latest): Fourier/stationary phase critical strata exponential; averaged large sieve plausible but no new input; Newton slopes mixed for p3, uniform p5/p7 no split; Katz reflection decomposes but no Frobenius phases. None gives uniform weighted trace bound.

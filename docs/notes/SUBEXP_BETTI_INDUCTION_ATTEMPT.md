@@ -1656,3 +1656,59 @@ and `D=4,d=7`.
 
 **Steps 3-5.**  Geometric `D=4` matrices remain open; `TRACE` scaling
 survives all new traces (`O(1)` normalized); fallback routes unchanged.
+
+## Historical routes tried one by one
+
+### 1. Deligne--Laumon Fourier transform / stationary phase
+Fourier-transforming the low-coefficient slice replaces `mu(Q-h)` by
+additive-character sums of `chi_2(Disc)` with phase `a*h`.  Stationary
+phase localizes to solutions of `grad Disc = -a`.  For generic high
+coefficients:
+- the discriminant has degree `O(d)` in each variable; the critical
+  locus has Bezout bound `d^{O(D)}`, and its codimension-stratum count is
+  `C(d-1,D)` (exponential at middle `D`);
+- without cancellation across critical points, stationary phase gives
+  the same binomial/Betti-scale loss as before.
+No new bound obtained.  To improve, one would need phase cancellation
+among the critical strata, exactly the unresolved `TRACE` step.
+
+### 2. Averaged spectral / large-sieve / Kuznetsov route
+History (Kloosterman--Kuznetsov, Barban--Davenport--Halberstam) suggests
+pointwise bounds at exponentially large rank are rare; averaging over
+moduli/parameters is the standard mechanism.  In our notation the
+original FF target is already averaged over `k`:
+`S2 = sum_{deg k=e} |T_F(k)|^2 = D + Off`.  The diagonal is controlled;
+`Off` remains the open term.  The historical hint supports targeting an
+**averaged trace bound** over `k` (and possibly `Q`) rather than a
+pointwise uniform `|S_D(Q;k)|` for every `Q,k`; however no new spectral
+decomposition or Kuznetsov identity in the function-field slice has been
+established, so this route remains open and likely requires the full
+`k`-sum/large-sieve machinery already documented in `ANALYTIC_CANCELLATION`.
+
+### 3. Dwork / Newton-slope splitting
+`ff_newton_slope_probe.py` computes p-adic Newton polygons of the known
+good-prime characteristic polynomials:
+- `p=3,d=5,D=2`: coefficient valuations `[3,1,0,0]`, slopes
+  `[-2,-1,0]` (mixed slopes);
+- `p=5,d=6,D=3`: valuations `[4,inf,2,inf,0]`, a single slope `[-1]`;
+- `p=7,d=5,D=2 random`: all valuations `0`, single slope `[0]`.
+Thus slope splitting can separate weight pieces in the `p=3` example,
+but for `p=5` and `p=7` there is no nontrivial slope decomposition.
+This does not give a uniform Dwork weight-filtration proof; a genuine
+Dwork lift/unit-root calculation would be needed.
+
+### 4. Katz monodromy / reflection decomposition
+The node signed-permutation monodromy computations (`d=5,6`) give finite
+signed reflection groups with horizontal invariants `0`; the natural
+permutation space decomposes into trivial + standard pieces, and sign
+flips kill the constant line.  However these are geometric monodromy
+statements on the fiber, not Frobenius phase bounds over `F_q`.
+Katz-type decomposition would require identifying the exact Frobenius
+twists on each irreducible local system and proving their character sums
+cancel; not achieved.
+
+**Summary of the four historical routes:** none yet gives the uniform
+weighted trace bound.  Stationary phase reduces to critical-stratum phase
+cancellation; averaging is plausible but needs a new function-field
+large-sieve/Kuznetsov input; Dwork slope splitting is nonuniform; Katz
+monodromy supplies structure but not Frobenius phases.

@@ -109,6 +109,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ff_trace_D3_d7_p2_n6.c` | C p=2 F64 D3,d7 trace S3=704 | run |
 | `scripts/ff_trace_D3_d7_p2_n8.c` | C p=2 F256 D3,d7 trace -7424 | run |
 | `scripts/ff_trace_D3_d8_p3_n1..5.c` | C p=3 F3..F243 D3,d8 traces -6,-6,135,1494,-7236 | run |
+| `scripts/ff_newton_slope_probe.py` | p-adic Newton polygons of known slice char polys | diagnostic |
 | `scripts/ff_trace_D4_d8_p3_n1..4.c` | C p=3 F3..F81 D4,d8 traces 9,117,-243,19521 | run |
 | `scripts/ff_trace_D3_d7_p2_n9.c` | C p=2 F512 D3,d7 trace -2560 | run |
 | `scripts/ff_trace_D3_d7_p2_n7.c` | C p=2 F128 D3,d7 trace S3=-1664 | run |
