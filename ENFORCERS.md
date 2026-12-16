@@ -107,6 +107,8 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ff_trace_D4_d6_p5_n2.c` | C p=5 F25 d=6 D=4 S4=625 | run |
 | `scripts/ff_trace_D4_d7_p3_n1..4.c` | C p=3 F3..F81 d=7 D=4 traces all 0 | run |
 | `scripts/ff_trace_D3_d7_p2_n6.c` | C p=2 F64 D3,d7 trace S3=704 | run |
+| `scripts/ff_trace_D3_d7_p2_n8.c` | C p=2 F256 D3,d7 trace -7424 | run |
+| `scripts/ff_trace_D3_d7_p2_n9.c` | C p=2 F512 D3,d7 trace -2560 | run |
 | `scripts/ff_trace_D3_d7_p2_n7.c` | C p=2 F128 D3,d7 trace S3=-1664 | run |
 | `scripts/ff_trace_D4_d7_p2_n7.c` | OpenMP C p=2 F128 D4,d7 trace S7=0 | run |
 | `scripts/ff_trace_D4_d7_p5_n1.c` | C p=5 F5 D4,d7 trace -25 | run |

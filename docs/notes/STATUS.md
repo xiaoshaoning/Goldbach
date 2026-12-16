@@ -760,3 +760,5 @@ D4 D7 N7 RESOLUTION (latest): p2 sequence 0,0,192,0,0,-12288,0 satisfies S_n=-64
 STEPS 1-5 (latest): D3,d7 p2 traces 2,-4,-40,48,352; D4,d8 p3 traces 9,117 normalized O1. Betti formula C(d-2,D) nonuniform; D4 ranks 0,1,3 fit C(d-4,2) on 3 pts; need more terms. Lean SliceBetti marked conditional/obsolete for actual Betti. Normalized traces still O1; fallback unchanged.
 
 D3 D7 N6-N7 (latest): p2 seq 2,-4,-40,48,352,704,-1664; no order1-3 recurrence, order>=4; D4 d8 still 9,117; Betti formula unresolved; normalized traces O1; D4 matrices open; fallback unchanged.
+
+D3 D7 N8-N9 RESOLUTION (latest): sequence through n9 satisfies order4 recurrence char (x-2)(x+2)(x^2-2x+8), weights all1 => rank4 not C(5,3)=10. Old Betti formula fails at D3,d7 too; no simple formula. Eigen magnitudes <=q^{3/2}, normalized traces O1. D4 d8/d4 matrices open.

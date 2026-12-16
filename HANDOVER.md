@@ -445,3 +445,5 @@ the folder to a local disk first, or run
    More traces: D3,d7 p2 2,-4,-40,48,352; D4,d8 p3 9,117; Betti formula revised/nonuniform; Lean audit updated.
 
    D3,d7 p2 n6,n7 computed; recurrence order >=4; Betti formula remains unresolved.
+
+   D3,d7 resolved rank4 via order4 char (x-2)(x+2)(x²-2x+8); old formula fails there too.

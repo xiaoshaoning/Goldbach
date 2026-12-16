@@ -1581,3 +1581,49 @@ unclear.
 **Step 5 (fallback).**  Fallback routes unchanged: analytic FF
 (Sawin/AP, affine-box Mu cancellation, residual 4515 fields), Z-side
 Twin Type II, AC2/OFF-CHAR, growing-shift Goldbach.
+
+## D=3,d=7 recurrence resolved: rank 4, not 10 (steps 1-5)
+
+C OpenMP probes `ff_trace_D3_d7_p2_n8.c`, `_n9.c` completed the
+generic `Q=t^7+t^6`, `D=3`, `p=2` sequence through `n=9`:
+\[
+  2,\ -4,\ -40,\ 48,\ 352,\ 704,\ -1664,\ -7424,\ -2560.
+\]
+It satisfies the order-4 recurrence
+\[
+  S_n=2S_{n-1}-4S_{n-2}-8S_{n-3}+32S_{n-4},
+\]
+with characteristic polynomial
+\[
+  x^4-2x^3+4x^2+8x-32=(x-2)(x+2)(x^2-2x+8).
+\]
+The eigenvalues are `2, -2, 1 +- i sqrt(7)`, each with multiplicity 1
+(solving the four-term linear system gives weights all 1), so the total
+rank is **4**, not the old prediction `C(5,3)=10`.  Magnitudes are
+`2,2, sqrt(8)=2.828 = q^{3/2}`; normalized traces stay bounded.
+
+Thus the old formula `C(d-2,D)` also fails at `D=3,d=7`
+(`d=6` rank 4, `d=7` rank 4).  The Betti/rank pattern is genuinely
+nonuniform beyond primitive cases, and no simple old binomial formula
+survives.
+
+## Steps 2-5 status
+
+**Step 2 (`D=4,d=8`).**  Still only `S_4=9,117` for `n=1,2`; a degree-8
+C probe with distinct-degree `k=4` is required for `n>=3`.
+
+**Step 3 (corrected formula).**  Rank table now:
+- `D=2`: `d=4->1, d=5->3`;
+- `D=3`: `d=6->4, d=7->4`;
+- `D=4`: `d=5->0, d=6->1, d=7->3`.
+No clean `C(d-2,D)` or `C(d-4,2)` formula explains all; a new
+cohom-degree/stratum formula is needed.
+
+**Step 4 (`TRACE`).**  All recurrence eigenvalues satisfy weight
+`<=q^{D/2}` and normalized traces are `O(1)` (`D=3,d=7,p=2` sequence
+bounded).  The weighted trace scaling survives even though the rank
+formula does not.
+
+**Step 5 (fallback).**  Fallback routes unchanged: analytic FF
+(Sawin/AP, affine-box Mu cancellation, residual 4515 fields), Z-side
+Twin Type II, AC2/OFF-CHAR, growing-shift Goldbach.
