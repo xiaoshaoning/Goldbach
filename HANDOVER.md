@@ -615,3 +615,5 @@ the folder to a local disk first, or run
    Ran q=19,23,29,31 T=100 actual vs Poisson/CUE baseline; actual sharp offdiag tracks generic q^2/T random growth, no extra arithmetic cancellation.
 
    Extended qgrowth probe with cached zeros/moments; q<=43 T=100 dense logx shows direct max/(phiT) stable O(1) below random baselines while Koff/Anon grows generically.
+
+   Added ac2_moment_analysis.py: cached q<=43 moments show Gaussian-extreme fluctuations; fourth-moment envelope has phi^{1/4} loss.

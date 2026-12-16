@@ -74,3 +74,29 @@ values; it is not the large-x regime and is excluded below.
    - A viable analytic route should prove a fourth-moment/maximal inequality
      or a direct bound on `max_a |F_{q,a}|` using the ratio-character
      expansion, not a q-uniform Frobenius norm of K_off.
+
+## Fluctuation / extreme-value analysis (cached zeros)
+
+Added `scripts/ac2_moment_analysis.py` (reads `data/ac2_zeros_cache.pkl`)
+to analyze `F_a`, fluctuation `F_a-A0`, kurtosis, and fourth-moment
+extreme envelope over the cached q=29..43, T=100, logx grid.
+
+Summary over q=29..43 and logx in {10..200}:
+- mean `avg/(phi*T)` ~0.94-1.15;
+- fluctuation `maxdev/(phi*T)` ~0.24-0.78;
+- `maxdev/RMS` ~1.85-3.32 (avg ~2.3), and
+  `maxdev/(sqrt(2 log phi)*RMS)` averages ~0.90: the maximum fluctuation
+  tracks a Gaussian extreme over ~phi residues;
+- kurtosis `mean|F-A0|^4/RMS^4` averages 2.75 (range ~2.0-5.1, with
+  spikes at the worst logx), close to Gaussian order;
+- simple fourth-moment envelope
+  `phi^{1/4} (mean|F|^4)^{1/4} / (phi*T)` is ~2.4-3.1, only ~1.7x the
+  actual max here but has an asymptotic `phi^{1/4}` loss, so it cannot
+  by itself give the uniform `q<=x^{1-eps}` bound;
+- raw `F2/(phi*T)^2` remains ~0.93-1.38.
+
+Consequence: the data strongly support a Gaussian-extreme picture for the
+residue fluctuation (max ~ sqrt(log phi) * RMS around an O(phi*T) mean),
+not a coherent worst-case sum. A proof needs a high-moment/exponential-tail
+bound or arithmetic cancellation across residues/characters; a single
+fourth-moment bound loses `phi^{1/4}` and is insufficient for uniform q.
