@@ -547,3 +547,5 @@ the folder to a local disk first, or run
    Tried seven upper-bound fourth-moment methods for AC2; all fail quantitatively; AC2 open.
 
    Tried eight historical families for AC2 four-prime product congruence; all fail quantitatively.
+
+   Applied Z cohomology/correspondence to AC2; captures tensor-square character/Frobenius algebra but lacks zero spectral complex/divided powers/Weil bound.

@@ -210,3 +210,61 @@ clean algebraic language (twisted incidence/Mellin cohomology) in which the
 abelian character side and its obstructions can be stated, but all missing
 inputs are analytic/cohomological rank/purity/additive-convolution statements
 that the model does not provide.
+
+## 10. Applying the correspondence to AC2 off-diagonal energy
+
+The AC2 off-diagonal kernel `K_{ij}` and ratio coefficients
+`A_s=sum_i K_{i,i+s}` have a natural algebraic interpretation in the
+twisted exterior/cyclotomic model
+`C_{Z,q}=Lambda^*(V) tensor Q[G_q]^dual`:
+
+- the character index `i` is the character coefficient `chi_i`;
+- the ratio index `s` is the tensor-square twist `chi_i^{-1} chi_{i+s}`;
+- `K_{ij}` is a Hermitian pairing between the zero-sum factors of `chi_i`
+  and `chi_j`, while `C_{Z,q}` supplies the algebraic character product and
+  the fixed-q Frobenius twist
+  `T_{p,chi_i} tensor T_{p,chi_j}` with character `chi_i^{-1}chi_j`;
+- the crosscut `rho_{s,chi}` recovers the Dirichlet Euler product
+  `1/L(s,chi)` for each twisted factor;
+- the tensor square `Lambda^*(V) tensor Lambda^*(V)` formally represents
+  character-pair products `L(s,chi_i)L(s,chi_j)` and their local factors.
+
+What the correspondence captures:
+1. the finite abelian Fourier/ratio-character decomposition
+   `F_a=sum_s chi_s(a)A_s`;
+2. the algebraic character product `chi_i^{-1}chi_j` and fixed-q cyclotomic
+   Frobenius;
+3. the local Euler-factor bookkeeping `prod_p(1-chi(p)e_p) -> 1/L(s,chi)`.
+
+What it does **not** capture, even after tensor-square extension:
+1. **Zero spectral variable / pair correlation.** `C_{Z,q}` is a
+   multiplicative exterior/Mellin object with no differential whose
+   eigenvalues are the imaginary zero ordinates `gamma`.  The kernel
+   `K_{ij}` involves additive phases `e^{iL(gamma-gamma')}` and the
+   Lorentzian factor `4/(4+(gamma-gamma')^2)`; these require a spectral
+   complex/Frobenius over the zeros, not just Euler factors.
+2. **Prime powers / Lambda weights.** The exterior generator `T_p`
+   satisfies `T_p^2=0`; it only sees squarefree prime support.  The
+   explicit-formula coefficients contain `Lambda(p^k)`/higher valuations,
+   requiring the divided-power/symmetric sector noted in Sections 2--3,
+   which is not built and has infinite rank.
+3. **Subtracted fourth-moment bound.** Even the tensor-square model has no
+   Hodge/purity/Weil weight estimate for the product zero kernel; its
+   crosscut is one-sided/Mellin, whereas AC2 needs the Hermitian
+   off-diagonal Gram energy `||K_off||_F^2`.
+4. **Growing conductor and max_a.** `C_{Z,q}` is fixed-q and has dimension
+   growing with `phi(q)`; the direct sum over `q<=x^{1-eps}` is uncompressed,
+   and `max_a` is an l^infinity Fourier condition not controlled by the
+   model.
+
+Consequently, our cohomology/correspondence gives the clean algebraic
+identification
+`AC2 ratio coefficients = tensor-square twisted exterior traces`
+and explains why the fixed-q cyclotomic Frobenius is already absorbed, but
+it does **not** supply the missing fourth-moment/zero-pair estimate.  To use
+it analytically one would need to add:
+- a divided-power symmetric sector for prime powers/Lambda weights;
+- a spectral zero complex with Frobenius operator whose eigenvalues are
+  `e^{iL gamma}` and whose pair correlation/HD weights are bounded;
+- a uniform growing-q compression/small-model theorem.
+None of these exists in the current correspondence.
