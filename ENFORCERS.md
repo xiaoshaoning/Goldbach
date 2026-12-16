@@ -201,3 +201,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_shift_window_probe.py` | sharp/Fejer/Gauss A_s pointwise scan q=43,47,53 T=100 dense logx; sharp max|A_s|/(Tlog)<=0.781 | finite diagnostic pass |
 | `scripts/ac2_gram_psd_probe.py` | verified K Hermitian PSD (Herm err ~1e-16), full rank eff ~55-60%, trace/(phiT)~1.1 | finite diagnostic pass |
 | `scripts/ac2_fourier_factor_probe.py` | Fourier factorization Kij=int e^{-2|xi|} A_i conj A_j; quadrature err ~1e-3; |xi|<=1 captures maxdev within 5%, |xi|<=2 exact | finite diagnostic pass |
+| `scripts/ac2_fourier_autocorr_probe.py` | fixed-xi C_s/E ratio q=43,47,53 T=100; max|C|/E .51-.63, max|C|/(√φE) .07-.10, ∫|C| vs actual loss 2-3 | finite diagnostic pass |

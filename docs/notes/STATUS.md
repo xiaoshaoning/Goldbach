@@ -970,3 +970,5 @@ AC2 SHIFT WINDOW (latest): sharp/Fejer/Gauss A_s pointwise scan q=43,47,53 T=100
 AC2 GRAM PSD (latest): K Hermitian PSD via positive Lorentzian kernel, eff rank ~55-60%, trace/(phiT)~1.1; positivity alone insufficient (loses phi). Finite diagnostic only.
 
 AC2 FOURIER FACTOR (latest): Kij=int e^{-2|xi|} A_i(xi) conj A_j(xi), A_i single-character zero sum; quadrature matches direct K, |xi|<=1-2 captures maxdev/E. Weight no 2pi. Finite diagnostic only.
+
+AC2 FOURIER AUTOCORR (latest): fixed-xi C_s/E .51-.63, C/(sqrt phi E) .07-.10; weighted abs integral vs A_s loss factor2-3; need xi oscillation/large sieve. Finite diagnostic only.
