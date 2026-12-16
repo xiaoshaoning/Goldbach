@@ -531,3 +531,5 @@ the folder to a local disk first, or run
    Added compiled Lean AC2RatioBound.lean formalizing ratio-character Cauchy bound.
 
    Tried three closing routes for AC2 offdiag target; all blocked quantitatively.
+
+   Tried spectral 4th moment, dispersion/Kloosterman, Montgomery repulsion one by one; quantitative obstructions recorded.

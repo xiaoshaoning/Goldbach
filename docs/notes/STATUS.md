@@ -846,3 +846,5 @@ AC2 Q-AVERAGE OFFDIAG (latest): q5..13 T30 offdiag ratios<=.162; cumulative<=.08
 LEAN AC2 RATIO BOUND (latest): AC2RatioBound.lean compiled; proves finite complex Cauchy and normSq(F_non)<=N² Σ_{s≠0}Σ_i normSq(K i cycShift s i), formalizing max_a<=phi*||Koff|| deterministic part. Audit updated.
 
 AC2 THREE CLOSING ROUTES (latest): (1) subtracted family fourth moment loses T/phi; (2) dispersion lacks bilinear variable; (3) unit-interval zero count gives offdiag <=phi²T²log⁴, missing by phi². All fail; AC2 target paused/open.
+
+AC2 HISTORICAL 3 METHODS (latest): spectral 4th moment gives total not subtracted short-window; dispersion lacks bilinear variable; Montgomery compact-support needs K~A log x, error depends K no uniform form-factor. No proof; all three quantitative failures.

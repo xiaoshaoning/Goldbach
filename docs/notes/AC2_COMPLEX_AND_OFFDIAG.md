@@ -609,3 +609,47 @@ family orthogonality) is essential; no unconditional proof exists.
 places: subtracted complete-family fourth moments lose `T`/`phi` factors,
 dispersion lacks a bilinear variable, and zero-pair repulsion is far too
 crude by `phi(q)^2`.  The AC2 target remains open and is paused.
+
+## Historical methods tried one by one (spectral fourth moment, dispersion, Montgomery)
+
+### 1. Spectral/Kuznetsov fourth moment of Dirichlet L-functions
+Using the approximate functional equation for the complete family
+`{L(s,chi): chi mod q}` gives asymptotic total fourth moments of size
+`~phi(q)^2 log^C q` (for large q) with power-saving errors (Conrey,
+Soundararajan, Young).  But:
+- our object is a **short log-window zero-pair fourth moment** with
+  `T`-dependence, not the standard central L-value fourth moment;
+- subtracting the same-character diagonal requires shifted/mixed moments
+  (Ratios-conjecture type);
+- the known asymptotic constants/errors are for q large and t fixed or
+  averaged; they do not give a uniform bound in `q<=Q<=x^{1-eps}` and
+  `T<=x`.
+No proof of the subtracted bound obtained.
+
+### 2. Dispersion / Kloosterman for `mr==ns mod q`
+Writing the congruence indicator via additive characters/Kloosterman sums
+gives a four-variable sum with `Lambda(m)Lambda(n)Lambda(r)Lambda(s)`.
+Dispersion (Linnik/BFI/Fouvry--Iwaniec) needs an independent bilinear
+separation of variables and a smooth coefficient on one side; here both
+pairs are short-window prime-power sums, and the multiplicative
+congruence couples all four variables.  A Kloosterman expansion produces
+moduli up to `q` but the resulting sum is again a four-prime correlation;
+standard Kuznetsov/DFI bounds do not control it.  No proof.
+
+### 3. Montgomery/random-matrix zero repulsion
+Montgomery's form factor theorem (under GRH) applies to a compactly
+supported Fourier test function.  Our kernel has Fourier transform
+`e^{-2|xi|}`.  Truncating to `|xi|<=K` gives a compact-support kernel
+with approximation error
+`|w(u)-w_K(u)| = O(e^{-2K})`, so to make the error `<=x^{-A}` one needs
+`K>=A log x/2`.  Montgomery's theorem's error terms depend on `K` (and on
+`T`, `q`), and no uniform form-factor estimate at such growing `K` for all
+`q<=x^{1-eps}` is known.  Random-matrix/GUE predictions and
+Katz--Sarnak function-field families give heuristics/exact family
+analogues but not the fixed-modulus integer theorem.  No proof.
+
+**Outcome.** All three historical methods fail at the same quantitative
+points: total fourth moments do not isolate the subtracted window,
+dispersion lacks a bilinear variable, and Montgomery's compact-support
+theorem cannot be made uniform with the exponentially small Fourier tail
+required by the Lorentzian kernel.
