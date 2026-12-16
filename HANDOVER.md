@@ -589,3 +589,5 @@ the folder to a local disk first, or run
    Tried six RMT hybrids for AC2; normalization improved, proof still absent.
 
    Identified primitive AC2 core as Type III bilinear prime sum; surveyed weapons, none closes it.
+
+   Attempted imitating FF geometric Type III bound over Z via F_q congruence; prime weight function has degree/rank ~q, no low-conductor bound.
