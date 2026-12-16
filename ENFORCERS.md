@@ -241,3 +241,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_local_bernstein_longL.py` | q53 shells 1-2 and 2-4 large-L centers; Bernstein <=0.524/0.256, localavg/Ddiag .935-1.086 | finite diagnostic pass |
 | `lean/Goldbach/AC2RatioBound.lean` | added `ac2_conditional_pointwise_bound` (RMS+MGF+parameter -> per-a normSq <= (NTX)^2) | lake env lean exits 0 |
 | `scripts/ac2_almost_periodic_probe.py` | coherent almost-periodic ceiling q43 T100; Dcoh/Ddiag 65-235; finite-L scans cannot rule out huge-L alignments | finite diagnostic pass |
+| `docs/notes/AC2_DIOPHANTINE_INPUT.md` | records Diophantine/equidistribution input needed to control almost-periodic shell coherence; x^eps room insufficient without it | documentation pass |
