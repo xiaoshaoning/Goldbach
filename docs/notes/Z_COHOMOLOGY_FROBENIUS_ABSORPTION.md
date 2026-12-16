@@ -175,3 +175,38 @@ not supply:
 - Even where absorption succeeds, it is at the level of algebraic bookkeeping;
   the small-model/purity/uniformity and signed two-point estimates remain the
   missing analytic inputs.
+
+## 9. What more the absorbed model gives, and gap scorecard
+
+For fixed q, the twisted exterior model C_{Z,q} gives:
+1. an exact twisted Euler-product/crosscut identity
+       prod_p (1 - chi(p) e_p)  ->  1/L(s,chi)
+   and hence a cohomological bookkeeping model for Dirichlet characters and
+   their local Frobenius eigenvalues chi(p)p^{-s};
+2. an exact operator formulation of prime-adic Euler factors and the
+   Cartier/grading relation D T_{p,chi} = p T_{p,chi} D;
+3. a representation of the character-log-derivative objects (L'/L) as the
+   logarithmic derivative of the twisted product, so the Li--Liu P_N sum over
+   odd characters mod N can be written in this language;
+4. a precise algebraic formulation of the obstructions: max_a is an
+   l^infinity Fourier coefficient on the abelian group G_q, growing moduli
+   require an uncompressed direct sum/product over q, and additive convolutions
+   are outside the Mellin/exterior crosscut.
+
+It does NOT give any new analytic estimate:
+
+| Gap | Does C_{Z,q} help? | What is still missing |
+|---|---|---|
+| FF exact threshold / Lemma BC | No (different characteristic-p/Frobenius mechanism) | coprime-restricted Lambda*mu bound / S2 offdiagonal |
+| FF twin threshold | No | SS22 two-form modulus-degree range |
+| AC2 / EH_Lambda(theta>1/2) | Only fixed-q algebraic bookkeeping, already implied by Dirichlet character theory/GRH | pair correlation across zeros and characters; max_a/offdiag; uniformity q<=x^theta; growing compositum |
+| Twisted EH_mu | No | additive convolution Lambda(n)mu(N-n), not multiplicative/Mellin; signed two-point cancellation; growing modulus/shift |
+| Twin Type II T3W | No | weighted LWW QY/operator moment or minor-arc Kloosterman; additive determinant |
+| Goldbach growing shift h=N | No | backward/growing shift and additive correlation |
+| Li-Liu spectral R/S | No norm bound gained | cancellation between P_N,D_N,K_N; rank/HS analysis; R fails numerically, S implies prime pairs |
+
+Thus the absorbed fixed-q Frobenius closes no existing gap. It supplies a
+clean algebraic language (twisted incidence/Mellin cohomology) in which the
+abelian character side and its obstructions can be stated, but all missing
+inputs are analytic/cohomological rank/purity/additive-convolution statements
+that the model does not provide.
