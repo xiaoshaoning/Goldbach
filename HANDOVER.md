@@ -513,3 +513,5 @@ the folder to a local disk first, or run
    Ratio-character decomposition of AC2 F_a computed; A_s family coefficient target formulated.
 
    Ratio-coefficient profile: nonprincipal A_s apparent O(T) scale; sufficient bound |A_s|<<T log^C would close C2strong via Parseval.
+
+   A_s T-scaling supports O(T log^C); family explicit-formula reduction to AP prime-pair.

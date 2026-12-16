@@ -273,3 +273,29 @@ sum over congruence classes mod q.  This is again parity-sensitive, but
 the target is now an **average over all characters/entire ratio family**,
 not an individual `max_a`, and the finite data suggest the required
 `O(T log^C)` scale is plausible.
+
+## T-scaling of ratio coefficients and analytic reduction
+
+`ac2_ratio_T_scaling_probe.py` computes `max_{s!=0}|A_s|` for
+`q=5,7,11` at `T=10,20,30` (logx=10):
+- q=5: max_non `2.15, 3.95, 14.13`; max_non/T `0.22, 0.20, 0.47`;
+- q=7: `4.98, 17.99, 15.27`; ratios `0.50, 0.90, 0.51`;
+- q=11: `17.53, 47.12, 60.55`; ratios `1.75, 2.36, 2.02`.
+The ratio `max_non/(T log(qT))` is `0.04-0.44` across these cases, so
+finite scaling is consistent with `max_{s!=0}|A_s| = O(T log^C(qT))`
+with a small C (even C=1 in this range).
+
+**Analytic reduction of `A_s`.**  `A_s=sum_i K_{i,i+s}` sums over a
+complete family of character pairs `(chi_i, chi_i chi_s)`.  Inserting
+the explicit formula for each `L(s,chi_i)` and using character
+orthogonality over `i` converts the double zero-pair sum into a sum
+over prime powers `m,n` satisfying the congruence
+`mn == 1 mod q` (with the twist `chi_s(n)` and smooth weights in
+`log(m/n)`).  In other words, `A_s` is a **complete-character-family
+averaged short-window prime-pair correlation in a fixed congruence
+class**; the target `|A_s| << T log^C(qT)` is a parity-sensitive
+prime-pair statement in AP, but now averaged over the full character
+family rather than controlled for a single `a`.
+
+No proof of the `A_s` bound was obtained; the finite T-scaling supports
+the size, and the exact family reduction identifies the analytic target.

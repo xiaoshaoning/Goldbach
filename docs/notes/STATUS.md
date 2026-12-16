@@ -828,3 +828,5 @@ AC2 TECHNIQUES MIXED (latest): BV/EH max_a lacks bilinear structure; Montgomery 
 AC2 RATIO-CHAR DECOMPOSITION (latest): F_a=Σ_s χ_s(a)A_s; A0=avg, variation nonprincipal; finite max/avg1.2-1.8, sqrtphi||A||2 bound 2-3x loose. A_s is family average over characters i between χ_i and χ_iχ_s; target bound A_s via orthogonality/family L-functions; no proof yet.
 
 AC2 RATIO PROFILE (latest): A0~phi*T; nonprincipal |A_s|~O(T log^C) finite (max60 at q11 T30). If |A_s|<<T log^C, Parseval gives max_a<=phi T log^C -> C2strong! Target: uniform ratio-family coefficient bound; explicit formula gives twisted congruence prime-pair sum.
+
+AC2 RATIO T-SCALING (latest): max nonprincipal |A_s|/T O1 (q11 up to2.36), /(T log(qT))<=0.44; supports O(T log^C). Explicit formula reduces A_s to complete-family averaged short-window prime-pair in AP congruence mn=1 mod q; parity-sensitive, no proof.
