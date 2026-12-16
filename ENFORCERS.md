@@ -1,0 +1,78 @@
+# Numerical enforcers
+
+Run every script from the repository root, e.g. `python scripts/verify_paper.py`.
+Scripts live in `scripts/`; notes often refer to them by bare filename.
+
+| script | enforces | output |
+|---|---|---|
+| `scripts/verify_paper.py` | master runner for `docs/paper/ff_goldbach_note.tex`: A Lambda identity, B FF-Lemmas 1-2, C FF-Lemma 3 partial sum, D F_3 exceptions, E FF orthogonality | `ALL CHECKS PASSED` (0.39606 vs 0.39610; 0.72470 vs 0.72481) |
+| `scripts/verify_proofs.py` | exact transfer identities in F_3[t], n=5 (F1 mu^2, F3 S1, F4 S2, F5 twin S1/S2 with h=1) | `ALL PROOF IDENTITY CHECKS PASSED` |
+| `scripts/verify_prop81.py` | steps of Prop. 8.1 (twin) in F_3[t]: parametrisation, inner sums, trivial count, exponent | `ALL PROP 8.1 CHECKS PASSED` |
+| `scripts/bc_lemma_check.py` | boundary case of Cor. 6.1: slice decomposition `S=sum_D S_D`, Cor. 6.1 shape, trivial bounds, `delta_tilde<1`, `alpha>theta'/(1-theta')` (q=3, n=5,6) | `PASS: 9 boundary examples` |
+| `scripts/twin_param_check.py` | Prop. 7.1 twin parameters: theta/theta'/alpha/eps/delta admissibility, `d0'<=(1-c')d`, thresholds `< 212000 p^2` | `ALL TWIN PARAMETER CHECKS PASSED` |
+| `scripts/ff_lem12_check.py` | FF-Lemma 1 and 2 (q=3, deg<=8), including F=T | L1 0.39606 vs 0.39610; L2 0.72470 vs 0.72481; F=T 0.79161 vs 0.79221 |
+| `scripts/qy_k_scaling_probe.py` | finite k-cutoff scaling of QY S2(K)/N plus Diag/Off ratios | K=5..40 Diag/N 130→196, Off/N 0→20 |
+| `scripts/sl2_weighted_graph_probe.py` | constrained SL2 determinant graph h=2,K=15,B=40,U=V=5,Z=3 weighted parity | 31 vertices,0 edges/cycles, ratio0.183 |
+| `scripts/sl2_determinant_graph_probe.py` | finite SL2 determinant-h matrix graph under elementary moves, box B=12 | 226 vertices,1 component,cycle rank143,boundary43% |
+| `scripts/twin_typeii_homology_probe.py` | tensor incidence chain model [d]⊗[m] for determinant tuples; verifies parity trace = T3W and boundary test | mismatch0, ranks even88/odd82, boundary preserved0/512 |
+| `scripts/qy_matrix_operator_probe.py` | finite sign-preserving QY matrix M=GG^T over band divisors; norms/eigenvalues K=10..80 N=5000 | PSD, spectral radius 1.6e6→1.4e7, no negative modes |
+| `scripts/qy_r_cauchy_probe.py` | finite sign-preserving r-Cauchy G(r), Qr_signed/abs and T3W^2/(R Qr) at N=10000 | QrSigned/Abs 0.026–0.072, ratio T3W²/(R Qr) 0.06–0.15 |
+| `scripts/qy_offdiag_cancel_probe.py` | signed vs absolute offdiagonal QY at N=2000..16000 K=N^.4 | Signed/Abs=1.0000 (no cancellation), OffAbs/N~K/4 |
+| `scripts/twisted_mu_exp_probe.py` | finite twisted μ exponential sums max_a/rms over primes q=5..37 at Y=5000 | max/sqrtY 0.42–1.48, far below sqrt(qY) |
+| `scripts/t3w_dft_spectrum_probe.py` | exact FFT correlation DFT spectrum of T3W at N=4000,K=40 | direct=FFT=2201.50, spectral abs=47430, T3W/specabs=.046, low-freq energy tiny |
+| `scripts/t3w_perk_cancellation_probe.py` | per-k vs across-k cancellation in T3W at N=6000, Kmax=160 | sum_t/sum|t_k| small (≤0.12), sum|t_k|/sum_a~0.3 |
+| `scripts/t3w_scaling_probe.py` | signed T3W(N,N^theta) scaling N=1000..8000 for theta=0.4,0.48 | signed/N bounded/oscillatory, abs/N 4.8→13.1, Signed/Abs<=0.12 (near0 at N8000 θ.48) |
+| `scripts/t3w_signed_truncation_probe.py` | direct signed T3W(N,K) vs absolute/full-k at N=4000 | Signed/Abs ~0.0016→0.13, /N grows 0→1.51 |
+| `scripts/ac2_zero_probe.py` | finite q=1 Lorentzian pair-correlation sum from first 250 zeta zeros, cutoffs T=20..200 | F/T 0.05→1.12, F/(N logT)~0.33→0.54 |
+| `scripts/z_goldbach_shift_probe.py` | FFT probe of k=1 growing-shift C(N)=Σ Λ(n)μ(N-n) up to 2e5 | rms(C)/√N ~3.0 across blocks; mean|C|/N decays ~N^-1/2 |
+| `scripts/lww_qy_weight_probe.py` | finite cofactor grouping H_a(r),F_a(r) and weighted Cauchy ratios | 21 band a, 423 (a,r), max ratio0.8505<=1 |
+| `scripts/lww_wn_embed_probe.py` | W on N=km-h with bands above Z=3; R_Z on d,ell; exact divisor expansion | mismatch4e-12, W(N)!=0 2381/9980, ratio0.303 |
+| `scripts/lww_typeiii_divisor_embed.py` | embed W(m)=Σ c_q into Type II determinant sum; compare direct vs expanded, report max k*q | mismatch=0, expanded_terms=4911, max kq=9945 |
+| `scripts/lww_divisor_expansion_check.py` | verify LWW W(n)=sum_{d|n} c_d divisor expansion for bands P1=[5,7],P2=[11,13,17,19]; truncation error R=1,2 | mismatches=0, avg errors 0.1741/0.0028 |
+| `scripts/lww_structured_recovery_probe.py` | exact residue-average m_W/Wbar over P=385, variance and T3 weighted ratios | mean(Wbar)=1, var~15, weighted ratios table |
+| `scripts/lww_w_recovery_probe.py` | finite LWW W rho-scan recovery probe on Type II determinant sum T3 at N=20000, K=50 | meanW, T3*W/T3, error/T3 table across rho |
+| `scripts/s2_weight_bookkeeping.py` | S2 log-weight math: constant cumulative bound loses one log (N L^{1-A}), decaying t^-delta removes loss; small finite twin probe | symbolic plus N=50000 probe |
+| `scripts/log_exponent_optimize.py` | compare transfer A* (>~2.5-3) with current fixed-form log exponents (Hughes 0.5/1, OpenAI c=delta/(6WA) tiny) | exponent shortfall table |
+| `scripts/transfer_remainder_check.py` | Z transfer remainder/log-loss bookkeeping: `sum τ_3^2/φ` growth/fitted exponent, truncation tails, minimal finite `A*`, Goldbach/twin singular-series factors | fitted exponent 5.78 (safe C1=6), A*=4, min factors 1.0000 |
+| `scripts/big_steps.py` | tensor-geometry attempt at Goldbach over Z, 8 steps (steps 1-7 asserted, step 8 OPEN) | `Checkable-step failures: 0`; step 5 verifies the `m<=X^{1/2-eps}` obstruction |
+| `scripts/probe.py` | Li-Liu residual scale: 905 Goldbach pairs at N=30030, `Lambda_30030=0.432310239587548`, max ratio 0.2848 for N<=60000 | writes `data/probe_results.csv` |
+| `scripts/a2_probe.py` | extended probe to N<=1e7 sampled + primorial-heavy (max 0.187) | see `docs/notes/NOTES.md` |
+| `scripts/split_check.py` | identity (2.1); no unit self-negative for even N; `P_N=D_N+P_N^off` numerically | see `docs/notes/NOTES.md` sect. 6 |
+| `scripts/gram_z.py` | real Z-side Gram matrix via Hurwitz zeta; harmonic spectrum, effective rank ~0.53 log N | see `docs/notes/NOTES.md` sect. 7 |
+| `scripts/a1_ops.py` | finite-model operator norms P,D,K,T (Nystrom) | `||T||/Lambda_N = 0.81, 0.76, 0.99-1.00, 0.78` |
+| `scripts/ff_gram.py`, `ff_classmass.py`, `ff_probe.py` | FF dictionary: class-mass identity, annulus Gram | see `docs/notes/FF_GRAM.md` |
+| `scripts/znchars.py` | character group of (Z/N)^* for squarefree even N, odd characters | helper for `split_check`, `gram_z` |
+| `scripts/smallff.py` | monic polynomial mu/Lambda/phi tables over F_p[t] (p=3,5) | helper for `ff_aoki_check`, `ff_universality` |
+| `scripts/ff_aoki_check.py` | function-field analogue of Aoki's fixed-endpoint construction (F_3[t]): divisor identity `sum mu(k) deg k = -Lambda(m)`, `C_1 = n C_0`, `C_0(F;1)=0`, absolute-sum table and boundary second-moment/component tables | identity checks PASS; tables printed |
+| `scripts/ff_universality.py` | boundary second moment and uncentered part across p=3,5 and multiple monic F | B/q^n, U/q^n O(1) table |
+| `scripts/lemma_bc_probe.py` | Lemma BC gap diagnostics: counterexample, mu(kz) vs mu(z), exact prime-power recursion W(k)=sum A(k prod P^r), high-degree tail, direct linear-form slices and parameter-factor check | diagnostic printout |
+| `scripts/lemma_bc_scaling.py` | scaling of restricted W(k) vs unrestricted A(k) across p=3,5 and multiple F; boundary slice/series decomposition | rms/q^d and c_eff tables |
+| `scripts/lemma_bc_second_moment.py` | diagonal/off-diagonal decomposition of S2=sum_k W(k)^2 at boundary degree for p=3,5 | S2, diag, off normalized tables |
+| `scripts/lemma_bc_offdiag_probe.py` | off-diagonal grouping by mu(k) sign and deg gcd(F-x1,F-x2) | per-modulus and gcd-degree contribution tables |
+| `scripts/lemma_bc_offdiag_spectral.py` | S2/D vs random-sign null, singular-mode participation ratio and effective rank | spectral/null diagnostic table |
+| `scripts/lemma_bc_verify.py` | exhaustive all-F small cases, sampled larger p/n, exponent scan for S2<=n^C D | finite verification tables |
+| `scripts/discriminant_weil_probe.py` | Stickelberger identity and Weil/GX bound ratios for affine-box mu sums | mismatch count and bound-ratio table |
+| `scripts/cohomology_newton_probe.py` | Newton-polytope normalized volumes of Disc(Q-h) and D=1 hyperelliptic cohomology comparison | Newton/Betti constant tables |
+| `scripts/betti_variance_probe.py` | Newton base growth and exhaustive moments of S(Q) over monic Q | Newton/variance diagnostic tables |
+| `scripts/spectrum_monodromy_probe.py` | additive Fourier spectrum of S(Q) and factorization-type vs S_d frequencies | Fourier/monodromy diagnostic tables |
+| `scripts/uabs_probe.py` | exhaustive/randomized UABS search, weak-inequality checks, D/d and omega(k) outlier classification | ratio tables |
+| `scripts/uabs_symmetry_probe.py` | tests translation/scaling/reciprocal symmetries for UABS architecture | symmetry check printout |
+| `scripts/tadic_character_probe.py` | Plancherel probe of t-adic character coefficients and residue sums | RMS/max diagnostics |
+| `scripts/pgroup_transform_probe.py` | U_L group structure, log test and scalar-line reciprocal identity | finite group/identity printout |
+| `scripts/homology_incidence_probe.py` | order-complex Euler characteristic = mu(f), Betti ranks for open divisor intervals and small h-boxes | Euler/Betti printout |
+| `scripts/z_homology_probe.py` | integer parallel: reduced Euler characteristic Δ(P_n)=μ(n) n=2..500 and prime-suspension μ(pn)=-μ(n) checks (0 mismatches) | `mismatches=0` and chain counts |
+| `scripts/affine_divisor_probe.py` | verifies affine-fibration/divisor-cutoff recursion for D>=d/2 | identity checks |
+| `scripts/ss_parameter_scan.py` | SS22 Thm4.5 q-condition vs middle-range coverage parameter scan | coverage/failure table |
+| `lean/OAI/NumberTheory/TwoPoint/Basic.lean` | Lean 4.30 local check (Mathlib at /d/lean/mathlib4): Liouville affine dilation/ordered identities, `LiouvilleLogSaving` statement | `lake env lean` exits 0 |
+| `scripts/ac2_dirichlet_family_probe.py` | finite real-character Dirichlet family mod 8,12,24, T<=60; weighted pair-correlation F_{q,a}(x,T) | large-x max/(phi T)~1.0-1.8, max/avg~1.2-1.7 |
+| `scripts/ac2_complex_char_probe.py` | finite all-character prime moduli q=5,7,11, T=30; weighted F_{q,a}(x,T) | log x=0 max/avg up to 8.95; log x=10,100 ratio 1.2-1.8 |
+| `scripts/ac2_complex_logx_scan.py` | finite q=11,T=30 scan over 104 log x values | only log x=0 has ratio 8.95; sampled log x>=2 ratio 1.2-1.8 up to 1000 |
+| `scripts/twin_circle_rational_probe.py` | finite rational Fourier probe of F_K,G=A*W at N=3000,K=40,h=2 | major q<=20 max|Fhat|=0.273 l1; minor random q rms|Fhat|=143.1 |
+| `scripts/numeric_utils.py` | shared integer sieve helper (`sieve_mu_lam_spf`, `sieve_mu`) used by finite probes | helper module (no standalone test) |
+| `scripts/lww_finite_model.py` | shared finite LWW/Type-II model `build_FG` used by `t3w_dft_spectrum_probe` and `twin_circle_rational_probe` | helper module (no standalone test) |
+| `scripts/ff_boundary_test.py` | boundary-case Cor. 6.1 diagnostic over F_3[t] | random/sample boundary sums vs q^d |
+| `scripts/fine6006.py` | fine-grid finite-model norm probe at N=6006 (T,dt configurable) | prints ||P||,||T||/Lambda_N |
+| `scripts/settle6006.py` | accurate K-tail finite-model probe at N=6006 | ratio ~1.017 +/-0.003 on default grid |
+| `lean/Goldbach/Deterministic.lean` | Lean 4.36/Mathlib abstract incidence model: `S2=Σ_{x,y}w_xw_yK`, `S2=D+OffPair`, sign orthogonality, random-sign expectation, `(AB-star)⇒S2≤C D` | `lake env lean` exits 0 |
+| `lean/Goldbach/PaperSkeleton.lean` | Lean 4.36 transfer positivity, QY parameterization, determinant gcd split, exact-degree factor 112 | `lake env lean` exits 0 |
+| `lean/Goldbach/Arguments.lean` | Lean 4.36 Goldbach/twin conditional chains, rational exponent saving, machine-checked residual counts 4515 | `lake env lean` exits 0 |

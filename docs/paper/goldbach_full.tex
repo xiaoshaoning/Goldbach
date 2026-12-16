@@ -1,0 +1,706 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Fqt}{\mathbb{F}_q[t]}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\ph}{\varphi}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\title{Goldbach and Twin Primes over $\Fqt$ and $\Z$:\\
+Theorems, Remaining Gaps, Numerical Enforcers, and Lean Verification}
+\author{Shaoning Xiao\\[2pt]\small\texttt{xiaoshaoning@foxmail.com}}
+\date{2026-12-16}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We collect the current state of the Goldbach/twin-prime programme in one
+place. Over $\Fqt$ we present the unconditional asymptotic Goldbach theorem
+for all sufficiently large odd prime powers $q=p^E$ with $E\ge3$ (from the
+multi-linear-forms theorem of Sawin--Shusterman and Bagshaw's averaged
+level of distribution), the unconditional twin-prime theorem for
+$q>212000\,p^2$, and the exact-threshold Goldbach claim $q>75353\,p^2$
+with its recorded boundary-estimate gap and finite residual set. Over $\Z$
+we state the conditional reduction of binary Goldbach and twin primes to
+GRH, the averaged pair-correlation hypothesis AC2 for $\mathrm{EH}_\Lambda$,
+and the twisted $\mathrm{EH}_\mu$ / Twin Type II estimate, and we record
+the obstructions (OFF-CHAR; short-window $\Lambda\times\Lambda$ pair
+correlation in AP; minor arcs; tensor/cohomology limitations). We close
+with the numerical enforcers and the exact scope of the Lean~4
+formalization, which verifies the deterministic incidence/second-moment
+identities, the QY fraction parameterization, the determinant gcd split,
+rational threshold arithmetic, and the final positivity step of the
+transfer.
+\end{abstract}
+
+\tableofcontents
+
+\section{Status overview}
+
+This paper records both proved statements and open gaps. Table~\ref{tab:status}
+summarizes the logical status. No unconditional binary Goldbach or twin-prime
+theorem over $\Z$ is claimed.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{p{6.0cm}p{7.6cm}}
+\toprule
+Statement & Status \\
+\midrule
+FF Goldbach asymptotic: all odd prime powers $q=p^E>Q_0$ ($E\ge3$) &
+Proved unconditionally from Bagshaw and Sawin--Shusterman \\
+FF twin primes: $q>212000\,p^2$ &
+Proved from Bagshaw, Sawin--Shusterman Cor.~6.1, and twin transfer \\
+FF Goldbach exact threshold $q>75353\,p^2$ &
+Conditional on repair of Lemma BC / boundary second moment; finite residual $4515$ fields remain even after exact-degree + Bagshaw optimization \\
+$\Z$ binary Goldbach and twin primes &
+Conditional on GRH + AC2 ($\mathrm{EH}_\Lambda$) + twisted $\mathrm{EH}_\mu$ \\
+AC2 / OFF-CHAR &
+Open; equivalent at a fixed residue to short-window $\Lambda\times\Lambda$ pair correlation in AP \\
+Twin Type II / $T_3W$ &
+Open; weighted LWW QY operator moment or minor-arc Kloosterman says missing \\
+Lean formalization &
+Deterministic algebraic/combinatorial lemmas and rationality checks verified; analytic theorems not formalized \\
+\bottomrule
+\end{tabular}
+\caption{Logical status of the main statements.}\label{tab:status}
+\end{table}
+
+\section{Function-field side}
+
+\subsection{Definitions}
+
+Let $p$ be an odd prime, $q=p^e$, and let $\Lam$ be the von Mangoldt function
+of $\Fqt$: $\Lam(f)=\deg P$ if $f$ is a power of a monic irreducible $P$, and
+$0$ otherwise. For monic $F\in\M_n$ put
+\[
+  \tilde r(F)=\sum_{\substack{x\in\Fqt\ \mathrm{monic}\\ \deg x<n}}
+      \Lam(x)\Lam(F-x),\qquad
+  X=\sum_{\deg x<n}\Lam(x)=\frac{q^n-1}{q-1}.
+\]
+The singular series and sieve factor are
+\[
+  \mathfrak S(F):=\prod_{P\nmid F}\frac{1-2|P|^{-1}}{(1-|P|^{-1})^2}
+  \prod_{P\mid F}\frac{1}{1-|P|^{-1}},
+  \qquad
+  \mathcal A(F):=\prod_{P\nmid F}\Bigl(1-\frac{1}{|P|(|P|-1)}\Bigr).
+\]
+
+\begin{definition}[FF-EH$(\theta)$]
+For fixed $\theta\in(0,1)$ we say FF-EH$(\theta)$ holds if for some
+$\delta=\delta(\theta,q)>0$, all $n$, and all $R\le\theta n$,
+\[
+  \sum_{\deg z<R}\max_{(a,z)=1}
+  \abs{\sum_{\substack{x\in\M_n\\ x\equiv a\ (z)}}\Lam(x)-\frac{q^n}{\ph(z)}}
+  \ll_\theta q^{\,n-R\delta}.
+\]
+\end{definition}
+
+\begin{definition}[FF-dEH$_\mu(\theta')$]
+For fixed $\theta'\in(0,1)$ we say FF-dEH$_\mu(\theta')$ holds if for every
+$A>0$, all $n$, and every monic $F$ of degree $n$,
+\[
+  \sum_{\substack{\deg k\le\theta'n\\ (k,F)=1}}
+  \abs{\sum_{\substack{\deg x<n\\ x\equiv F\ (k)}}\Lam(x)\mu(F-x)
+       -\frac{1}{\ph(k)}\sum_{\deg x<n}\Lam(x)\mu(F-x)}
+  \ll_A \frac{q^n}{n^A}.
+\]
+\end{definition}
+
+\begin{definition}[FF-EH$^h_\mu(\theta')$]
+For a fixed nonzero monic $h$, replace $\mu(F-x)$ by $\mu(x+h)$ and the
+condition $(k,F)=1$ by $(k,hF)=1$ in the preceding definition.
+\end{definition}
+
+\subsection{Transfer theorems}
+
+The function-field Huang--Li and Murty--Vatwani transfers reduce Goldbach
+and twin primes to combinations of FF-EH and FF-dEH$_\mu$.
+
+\begin{theorem}[Goldbach transfer]\label{thm:ff-transfer}
+Let $\theta\in(0,1)$, $A>0$, and assume FF-EH$(\theta)$ and
+FF-dEH$_\mu(1-\theta)$. Then for every monic $F\in\Fqt$ of degree $n$,
+\[
+  \tilde r(F)\ge \mathfrak S(F)(1-\mathcal A(F))X+O_A(q^n n^{-A}).
+\]
+In particular, $\tilde r(F)>0$ for all sufficiently large $n$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Since $F$ is monic of degree $n$ and $\deg x<n$, $F-x$ is monic of degree
+$n$. Prime powers in $F-x$ contribute $O(n^2q^{n/2})$. Using
+$\Lam(f)=-\sum_{d\mid f}\mu(d)\deg d$ and splitting at $\deg d\le\theta n$
+gives $\tilde r(F)=S_1+S_2$.
+For $S_1$ expand $\mu^2(F-x)=\sum_{b^2\mid F-x}\mu(b)$; truncate
+$\deg b\le B_0=\lceil c(A+4)\log n\rceil$, discard $(bd,F)>1$, and extract
+the main term $X/\ph([b^2,d])$. Grouping by $z=[b^2,d]$ and applying
+Cauchy--Schwarz plus FF-EH$(\theta)$ controls the error by
+$o(q^n n^{-A})$. The main coefficient is evaluated as
+$\mathfrak S(F)+O_A(n^{-A})$ by the Euler-product lemmas FF-Lemmas~1--3.
+For $S_2$, where $\deg d>\theta n$, fix $j=\deg x$, write
+$k=(F-x)/d$ of degree $<j-\theta n$, use FF-dEH$_\mu(1-\theta)$ at scale
+$j$, and sum over $j$; the resulting $S_2$ equals
+$-\mathfrak S(F)T_F+O_A(q^n n^{-A})$ with
+$T_F=\sum_{\deg x<n}\Lam(x)\mu(F-x)$. Bounding $T_F$ via
+$\mu^2(F-x)$ and FF-EH$(\theta)$ gives
+$|T_F|\le X\mathcal A(F)+o(q^n)$. Adding the steps yields the displayed
+inequality. Full details are in \texttt{ff\_goldbach\_note.tex}. The only
+unresolved point in this proof is Lemma BC in the degenerate case
+$(k,z) e1$ described below; the asymptotic replacement is
+Theorem~\ref{thm:ff-asym}.
+\end{proof}
+
+\begin{theorem}[Twin transfer]\label{thm:ff-twin-transfer}
+Let $\theta,\theta'\in(0,1)$ with $\theta+\theta'>1$, let $h e0$ be fixed
+monic, and assume FF-EH$(\theta)$ and FF-EH$^h_\mu(\theta')$. Then
+\[
+  \tilde r_h(n):=\sum_{\deg f<n}\Lam(f)\Lam(f+h)
+  \ge \mathfrak S_q(h)(1-\mathcal A(h))X+O_A(q^n n^{-A}),
+\]
+with $\mathfrak S_q(h)$ and $\mathcal A(h)$ defined by replacing $F$ with
+$h$ in the local products. Hence for large $n$ there are infinitely many
+$f$ with both $f$ and $f+h$ irreducible.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+The proof repeats the preceding decomposition with $F$ replaced by $-h$
+and $\mu(F-x)$ by $\mu(x+h)$. The only difference in $S_2$ is that the
+$\mu$-sum is supplied directly by FF-EH$^h_\mu(\theta')$, uniformly for
+fixed $h$; no coprime-restricted $\mu(kz)$ factorization is used. Thus
+the Lemma BC erratum does not affect this transfer.
+\end{proof}
+
+\subsection{Arithmetic inputs and thresholds}
+
+\begin{theorem}[Sawin--Shusterman, Thm.~4.5 and Cor.~6.1]\label{thm:SS22}
+For fixed number of forms $n_{\rm forms}$ and parameter bounds
+$0<\epsilon,\delta<1$, the linear-forms estimates for
+$\Lam(a_i+gM_i)\prod_j\mu(a_j+gM_j)$ hold uniformly in $g\in\M_d$
+provided $d\ge\max(\epsilon m_i,\delta k_j)$ and the associated rational
+functions are distinct, under an explicit lower bound
+$q>(p\,C\,e/m_0)^{2/(1-2\beta)}$ with $m_0$ determined by
+$\epsilon,\delta$ and $n_{\rm forms}$.
+\end{theorem}
+
+\begin{theorem}[Bagshaw, Thm.~2.6]\label{thm:bagshaw-full}
+Let $\theta<\tfrac12+\tfrac1{38}$ and
+\[
+  q>p^2e^2\Bigl(\frac{10-\theta}{10-19\theta}\Bigr)^2.
+\]
+Then FF-EH$(\theta)$ holds with some $\delta(\theta,q)>0$.
+\end{theorem}
+
+\paragraph{Exact thresholds.}
+Optimizing the transfer parameters gives:
+\begin{itemize}
+\item Goldbach: $\theta=0.5214$, $\theta'=0.4786$,
+  threshold $q>75353\,p^2$;
+\item twin primes: $\theta=0.52336$, $\theta'=0.47665$,
+  threshold $q>212000\,p^2$ (the Cor.~6.1 constant is $211805$, the
+  Bagshaw factor is $210399$).
+\end{itemize}
+The twin threshold follows from Proposition~h-twin in
+\texttt{ff\_goldbach\_note.tex}, which applies Cor.~6.1 directly and
+supplies FF-EH$^h_\mu(\theta')$; it does not use Lemma BC.
+
+\paragraph{Asymptotic repair.}
+Because of the Lemma BC gap for Goldbach, the exact threshold
+$q>75353\,p^2$ is not currently proved as stated. The following
+unconditional asymptotic version is proved in
+\texttt{FF\_SS22\_ASYMPTOTIC\_PROOF.md}: fix
+$\theta'=0.4788$, $\epsilon=\delta=0.02$, $\beta=0.01$. Then
+\[
+  2\delta\le 1-2\theta'-\eta_0,\qquad
+  2\delta\ge \frac{4\epsilon\theta'}{1-\epsilon},
+\]
+with $\eta_0=0.0024>0$. For $m_0=\min\{\epsilon/(\epsilon+2),
+\epsilon\delta/(\epsilon+\delta)\}\approx0.009901$, SS22 requires
+\[
+  q>(2pe/m_0)^{2/(1-2\beta)},\qquad e=\exp(1).
+\]
+This holds for all odd prime powers $q=p^E>Q_0$ with $E\ge3$ for an
+absolute $Q_0$ (worst case $E=3$, $p\sim 6.75\times10^5$,
+$Q_0\sim 3.1\times10^{17}$; the crude non-optimized estimate
+$6\times10^{17}$ is also recorded). The proof replaces the faulty
+single-$\mu$ boundary step by the multi-$\mu$ SS22 Theorem~4.5 after
+slicing $S_D(k)$ and separating short and long divisors; the middle
+$r,s$ range is empty by the two displayed inequalities. This yields
+FF-dEH$_\mu(\theta')$ for all sufficiently large $n$, hence, combined
+with Bagshaw's FF-EH$(1-\theta')$, the asymptotic FF Goldbach theorem.
+
+\begin{theorem}[Unconditional FF asymptotic]\label{thm:ff-asym}
+There is an absolute constant $Q_0$ such that for every odd prime power
+$q=p^E>Q_0$ with $E\ge3$, every monic $F\in\Fqt$ of sufficiently large
+degree is the sum of two monic irreducible polynomials.
+\end{theorem}
+
+\begin{remark}[Lemma BC erratum and residual fields]
+For $x\equiv F\pmod k$ and $F-x=kz$, the identity
+$\mu(F-x)=\mu(k)\mu(z)$ fails when $(k,z)>1$; the unrestricted sum over
+$z$ in Lemma BC is not the coprime-restricted monic-$x$ sum $T_F(k)$.
+Over $\F_3[t]$ with $F=t^2+1$, $k=t+1$, one has $T_F(k)=0$ while
+$\sum_{z\in\M_1}\Lam(F-kz)\mu(z)=-1$. The remaining boundary target is the
+second-moment estimate $S_2\le n^C D$ (or a uniform pointwise
+$(AB^\star)$ bound); see \S\ref{sec:boundary}.
+\end{remark}
+
+Even combining the exact-degree product theorem with Bagshaw's
+$q$-condition at the optimal $\theta=0.522515$ leaves a finite residual
+set of $4515$ fields below $q>75353\,p^2$:
+\begin{itemize}
+\item $E=3$: $4497$ primes $75353<p<127277$;
+\item $E=4$: $13$ primes $277\le p\le353$;
+\item $E=5$: $p\in\{43,47\}$;
+\item $E=6$: $p=17$;
+\item $E=8$: $p=7$;
+\item $E=9$: $p=5$.
+\end{itemize}
+(In the earlier notes $359$ was listed at the top of the $E=4$ interval;
+the condition $p^2\le127276$ gives $p\le356$, so the last residual prime is
+$353$.) Closing these fields requires improving the averaged-energy
+exponent $9/10$ in Bagshaw Theorem~2.4 to below $\sim0.8898$ and the
+$q$-factor to $\le101$, or a fixed-$q$ asymptotic argument; no such
+improvement is currently available.
+
+\subsection{The boundary second-moment gap}
+\label{sec:boundary}
+
+The Goldbach proof gap can be isolated without reference to the flawed
+single-$\mu$ identity. For fixed $F$ and degree $e$, define
+\[
+  W(k):=\sum_{z\in\M_{n-e}}\Lam(F-kz)\mu(z),\qquad
+  S_2(F,e):=\sum_{\deg k=e}W(k)^2.
+\]
+For squarefree $k$ and $(k,F)=1$, the expansion of the $\Lam$ divisor sum
+gives the exact decomposition
+\[
+  S_2(F,e)=D(F,e)+\operatorname{Off}(F,e),
+\]
+where the diagonal term
+\[
+  D(F,e)=\sum_x w_x^2\,\#\{k:\deg k=e,\ k\mid F-x\}
+\]
+satisfies $D(F,e)\ll q^{n+o(n)}$ unconditionally, while
+$\operatorname{Off}$ is an ordered off-diagonal pair sum. The missing
+estimate is
+\[
+  \operatorname{Off}(F,e)\ll q^{n+o(n)}
+  \quad\text{(equivalently }S_2(F,e)\le n^C D(F,e)\text{)}.
+\]
+A sufficient pointwise hypothesis is
+\[
+  (AB^\star)(C):\qquad N_e(F)\,W(k)^2\le n^C D(F,e)\quad
+  \text{for every }k,
+\]
+where $N_e(F)$ is the number of admissible moduli; summing this inequality
+over $k$ gives $S_2(F,e)\le n^C D(F,e)$ by Cauchy--Schwarz. This is the
+deterministic content formalized in Lean (see
+\texttt{lean/Goldbach/Deterministic.lean}). Numerically,
+\texttt{lemma\_bc\_verify.py} checks exhaustive small cases with no
+counterexample and $S_2/D$ exponents consistent with $C\approx1$--$2$;
+these finite probes are diagnostic only and cannot prove uniformity in
+$q$ or growing modulus.
+
+\subsection{FF twin-prime proof and parameters}
+
+For fixed monic $h$, FF-EH$^h_\mu(\theta')$ is proved by applying SS22
+Cor.~6.1 to $\Lam(a+kg)\mu(a+h+kg)$ with both forms of equal degree.
+With $\theta'=\alpha_0/(1+\alpha_0)$, choosing $\alpha$ slightly above
+$\alpha_0$ and $\tilde\epsilon,\tilde\delta$ slightly below
+$1/\alpha_0$ yields the threshold $q>212000\,p^2$. This proof uses the
+linear-forms estimate directly, not the problematic $\mu(kz)$ identity.
+
+\section{Integer side: conditional theorem and gaps}
+
+\subsection{Conditional assembly}
+
+Over $\Z$, the current reduction has two independent analytic inputs.
+\begin{definition}[EH$_\Lambda(\theta)$]
+For $\theta\in(0,1)$,
+\[
+  \sum_{q\le x^\theta}\max_{(a,q)=1}
+  \abs{\psi(x;q,a)-\frac{x}{\ph(q)}}\ll_A\frac{x}{(\log x)^A}
+\]
+for every $A>0$.
+\end{definition}
+
+\begin{definition}[Twisted EH$_\mu$]
+For $\theta'\in(0,1)$ and a fixed shift $h$ (or $h=N$ in Goldbach),
+\[
+  \sum_{\substack{k\le N^{\theta'}\\ (k,h)=1}}\max_a
+  \abs{\sum_{\substack{n\le N\\ n\equiv N\ (k)}}\Lam(n)\mu(N-n)
+       -\frac1{\ph(k)}\sum_{n\le N}\Lam(n)\mu(N-n)}
+  \ll_A \frac{N}{(\log N)^A},
+\]
+with the twin version obtained by replacing $\mu(N-n)$ by
+$\mu(n+h)$ and restricting to residues $a\bmod k$.
+\end{definition}
+
+\begin{theorem}[Conditional Z theorem]\label{thm:z-cond}
+Assume GRH, AC2 (defined in \S\ref{sec:ac2}), and twisted EH$_\mu$ for
+some $\theta>1/2$, $\theta'>1-\theta$ (with the fixed-shift twin version
+for twin primes). Then binary Goldbach holds for all sufficiently large
+even integers, and twin primes hold for all sufficiently large pairs with
+the corresponding fixed shift. This is conditional and not an
+unconditional theorem over $\Z$.
+\end{theorem}
+
+\begin{proof}[Reduction outline]
+KLM show under GRH that AC2 implies EH$_\Lambda(\theta)$ for every
+$\theta<1$; then the diagonal Huang--Li/Cantarini transfer with
+twisted EH$_\mu$ gives Goldbach. The twin transfer is the Murty--Vatwani
+analogue with the fixed-shift twisted bound. ALp\"oge--Furman finite
+compression and the Farey large sieve provide diagonal/rank information
+but not the required off-diagonal and maximal bounds.
+\end{proof}
+
+\subsection{AC2 and the OFF-CHAR obstruction}\label{sec:ac2}
+
+Let $F_q(x,T;a)$ be the KLM pair-correlation functional for Dirichlet
+L-functions mod $q$, summed over characters with weights $\bar\chi(a)$,
+and with vertical cutoff $|\gamma|\le T$. Define
+\[
+  \text{(AC2)}\qquad
+  \sum_{q\le Q}\max_{(a,q)=1}\sup_{T'\le T}F_q(x,T';a)
+  \ll Q^2 T x^\epsilon
+\]
+uniformly for $1\le Q\le x^{1-\epsilon}$ and $x^\epsilon\le T<x$.
+KLM prove GRH + AC2 $\Rightarrow$ EH$_\Lambda(\theta)$ for every
+$\theta<1$. Pointwise Conjecture~2 of KLM is stronger:
+$F_q(x,T;a)\ll\ph(q)T x^\epsilon$ uniformly in $q\le x^{1-\epsilon}$.
+
+Expanding in characters,
+\[
+  F_q(x,T;a)=D_q+O_q(x,T;a),
+\]
+where the diagonal character average satisfies
+\[
+  \frac1{\ph(q)}\sum_{a\bmod q}F_q(x,T;a)=\sum_\chi K(\chi,\chi)
+  =D_q\ll \ph(q)T\log(qT).
+\]
+The remaining required input is
+\[
+  \text{(OFF-CHAR)}\qquad
+  \max_a\abs{O_q(x,T;a)}\ll\ph(q)T x^\epsilon
+\]
+uniformly in $q\le x^{1-\epsilon}$, $x^\epsilon\le T<x$, with sharp
+cutoff $T$. Montgomery--Vaughan/large-sieve methods control the
+diagonal/average over residues; extracting $\max_a$ loses $\ph(q)$ or
+$\sqrt{\ph(q)}$. Dualizing with the explicit formula, OFF-CHAR at fixed
+$a$ is equivalent to short logarithmic-window $\Lam\times\Lam$ pair
+correlation in arithmetic progressions:
+\[
+  \sum_{\substack{n,m\equiv a\ (q)\\ 0<|\log(n/m)|\le 2/T}}
+  \Lam(n)\Lam(m),
+\]
+which is beyond current methods (and is precisely the obstruction to
+lowering KLM's threshold $T\ge x/\ph(q)$).
+
+\paragraph{Sharp cutoff.}
+Smoothing the sharp cutoff $|\gamma|\le T$ on a boundary strip of width
+$H$ has trivial error $F_q(E_H)\ll H(\ph(q)\log(qT))^2$. The AC2 target
+thus requires $H\le T x^\epsilon/(\ph(q)\log^2(qT))$, which is
+exponentially small at the low-$T$ end $T\sim x^\epsilon$,
+$q\sim x^{1-4\epsilon}$. Two-boundary averaging leaves at best the same
+quadratic boundary term; dyadic smoothing is harmless only at large $T$.
+Pointwise Davenport for $F_K$ on the Z side loses a power when integrated
+against the dual weight, so it does not close the minor arcs.
+
+\paragraph{Finite diagnostics.}
+All finite probes are diagnostic only. Table~\ref{tab:ac2} records the
+main AC2 observations.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{7.2cm}}
+\toprule
+Probe & Observation \\
+\midrule
+\texttt{ac2\_zero\_probe.py} &
+$q=1$ zeros; $F/T$ grows slowly from $0.05$ to $1.12$ for $T=20,\dots,200$. \\
+\texttt{ac2\_dirichlet\_family\_probe.py} &
+Real chars mod $8,12,24$, $T\le60$: at $x=1$, $\max_a/(\ph T)$ up to $22.7$;
+with $\log x=10,100$, $\max_a/(\ph T)\approx1.0$--$1.8$ and
+$\max_a/\mathrm{avg}_a\approx1.2$--$1.7$. \\
+\texttt{ac2\_complex\_char\_probe.py} &
+All chars mod $5,7,11$, $T=30$: $\log x=0$ gives $\max_a/\mathrm{avg}_a$
+up to $8.95$; $\log x=10,100$ gives $1.2$--$1.8$. \\
+\texttt{ac2\_complex\_logx\_scan.py} &
+104 values of $\log x$ for $q=11,T=30$: only $\log x=0$ has ratio $8.95$;
+all sampled $\log x\ge2$ have ratio $1.2$--$1.8$, no spike up to $1000$. \\
+\bottomrule
+\end{tabular}
+\caption{Finite AC2 diagnostics (no proof).}\label{tab:ac2}
+\end{table}
+
+\subsection{Twin Type II and the minor-arc gap}
+
+For fixed $h$, the twin Type II sum is
+\[
+  T_3W=\sum_{k\le K,m}\mu(m)\log m\,A(km-h)W(km-h),
+  \qquad K=N^{\theta'},
+\]
+with $A(N)=\sum_{\substack{d\ell=N,\ d>U,\ \ell>V\\\mathrm{rough}}}
+\mu(d)c_V(\ell)$ and $W$ the LWW band-divisor weight expanded as
+$W(n)=\sum_{a\mid n}c_a$. The required bound is
+$T_3W\ll_A N/L^A$ for every fixed $A>0$, uniformly in $K=N^{\theta'}$.
+
+Writing the determinant constraint $km-d\ell=h$, a common divisor
+$g=\gcd(k,d)$ must divide $h$; this splits the problem into finitely many
+primitive coefficient pairs $(k_1,d_1)$ and leaves a fixed-shift linear
+form problem, but the growing coefficient ranges $k\le K$ still obstruct
+the LWW operator estimates. The exact QY fraction equality
+\[
+  \frac{D+h}{k}=\frac{D'+h}{k'}\iff k'(D+h)=k(D'+h)
+\]
+parameterizes by $t$ after dividing by $\gcd(D+h,D'+h)$, but the
+resulting weighted operator moment with summed $k,k'\le N^{\theta'}$ and
+M\"obius signs is not proved.
+
+Circle-method analysis:
+\begin{itemize}
+\item On major arcs $\alpha=a/q+\beta$ with $q\le L^{A0}$, GRH AP bounds
+  for $\mu$ give, after summing over $k\le K$ and $m\le N/k$,
+  \[
+    |F_K(\alpha)|\ll qK^{1/2}\sqrt N\log^2N
+    =qN^{1/2+\theta'/2}\log^2N,
+  \]
+  a power saving since $\theta'<1/2$; alternatively Davenport's uniform
+  bound summed over $k$ gives $N\log K\log N/L^B$ with no $K$ loss.
+\item On minor arcs, the pointwise Davenport bound integrated against
+  the dual weight loses a power via $L^1$, while Cauchy--Schwarz/L$^2$
+  gives only the expected $N\sqrt{\log N}$ scale (finite probe:
+  $\norm{F}_2=187.8$, $\norm{G}_2=440.6$ at $N=3000$, direct
+  $T_3W\approx502.5$, while $\frac1M\sum|\hat F\hat G^*|=31415$).
+  Closing minor arcs requires two-point cancellation in the product
+  structure, the original Type II obstruction.
+\end{itemize}
+Finite probe \texttt{twin\_circle\_rational\_probe.py} at $N=3000$,
+$K=40$: reduced rationals $q\le20$ have
+$\max|\hat F|=1893.8$ ($0.273\,\ell^1(F)$);
+random reduced $q\in(20,500]$ have $\mathrm{rms}|\hat F|=143.1$,
+$\mathrm{rms}|\hat F\hat G^*|=7.0\times10^4$, still $\sim100\times$
+larger than the direct $T_3W$.
+
+\subsection{Other attempted routes and why they stop}
+
+\begin{itemize}
+\item \textbf{Tensor geometry / ERH:} tensor height/divisibility
+  parameters capture local p-adic and archimedean size but only give
+  one-sided bounds at resolution $m\le X^{1/2-\epsilon}$, no two-point
+  signed functional, and no family-uniform inequality over $q\le Q$.
+  Five proposed repairs: two-point tensor functional and improved
+  multiplicity resolution fail structurally; family uniformity fails;
+  sharp cutoff smoothing works only in the large-$T$ regime; the
+  rank--trace inequality gives a lower, not upper, HS bound.
+\item \textbf{Alp\"oge--Furman finite compression / Farey large sieve:}
+  gives rank lower bounds, simple/on-line zero proportions, and
+  diagonal character averages; AC2 needs an upper HS/maximal bound with
+  off-diagonal characters and sharp height cutoff. Weighted Farey large
+  sieve (Remark~7.2) has smooth modulus weights $(1-q/Q)^2$, not sharp
+  $q\le Q$ plus $\max_a$.
+\item \textbf{Cohomology / exterior homology / $D$-Cartier:} the divisor
+  order complex has reduced Euler characteristic $\mu(n)$ and exterior
+  homology models $\prod_p(1-e_p)=\sum\mu(m)[m]$ and prime suspension,
+  with $D T_p=p T_p D$. It lacks a pure finite-conductor sheaf with
+  Frobenius weight controlled in growing modulus/shift, and no additive
+  convolution operation coupling prime factorization with $n+m=N$.
+\item \textbf{OpenAI/Hughes/LWW two-point methods:} give fixed-form
+  sub-polynomial-shift/modulus savings; the dependency bounds cap
+  $\log h$ and $\log k$ far below the growing-modulus range $k\le
+  N^{\theta'}$ and cannot handle the backward orientation $\mu(N-p)$ or
+  the coefficient summation over all $k\le N^{\theta'}$.
+\end{itemize}
+
+\section{Numerical enforcers and reproducibility}
+
+All enforcers listed in \texttt{ENFORCERS.md} pass and all scripts pass
+\texttt{pyflakes}. The original baseline enforcers are
+\begin{verbatim}
+python scripts/verify_paper.py
+python scripts/verify_proofs.py
+python scripts/verify_prop81.py
+python scripts/bc_lemma_check.py
+python scripts/ff_lem12_check.py
+python scripts/twin_param_check.py
+python scripts/big_steps.py
+\end{verbatim}
+The repository also contains finite diagnostic probes for every new
+direction (AC2, twisted Möbius exponential sums, QY matrices and
+operator norms, SL$_2$ determinant graphs, tensor/cohomology incidence
+models, and circle-method rational frequencies). These probes are
+explicitly not proofs; they test scaling, cancellation ratios, and
+arithmetic identities.
+
+\section{Lean~4 verification}\label{sec:lean}
+
+The Lean formalization is intentionally scoped to deterministic algebraic
+and combinatorial statements; the analytic theorems (SS22, Bagshaw,
+Bagshaw's Kloosterman estimates, KLM, GRH, and the twisted
+$\mu$ estimates) are not formalized.
+
+\subsection{Incidence and second-moment identities}
+
+\texttt{lean/Goldbach/Deterministic.lean} defines an abstract finite
+incidence model: $\alpha$ is the set of summands/polynomials, $\kappa$
+the set of moduli, $W(k)=\sum_{x:k\mid x}w_x$, and
+$S_2=\sum_k W(k)^2$. It proves:
+\begin{itemize}
+\item \texttt{S2\_eq\_pair\_sum}: expansion
+  $S_2=\sum_{x,y}w_xw_yK(x,y)$;
+\item \texttt{S2\_eq\_D\_add\_OffPair}: exact diagonal/off-diagonal
+  decomposition $S_2=D+\mathrm{OffPair}$;
+\item \texttt{sum\_signed\_S2\_eq\_card\_mul\_D}: random-sign expectation
+  identity $\mathbb E_\varepsilon S_2(\varepsilon_xw_x)=D$;
+\item \texttt{S2\_le\_of\_pointwise}: the deterministic implication that
+  if $|K|W(k)^2\le C D$ for every $k$, then $S_2\le C D$.
+\end{itemize}
+These correspond to the algebraic core of the boundary estimate
+\S\ref{sec:boundary}; the analytic estimate $\mathrm{Off}\ll q^{n+o(n)}$
+remains open.
+
+\subsection{Transfer, QY, determinant, and rational arithmetic}
+
+\texttt{lean/Goldbach/PaperSkeleton.lean} proves:
+\begin{itemize}
+\item \texttt{positivity\_of\_transfer}: if
+  $r\ge S(1-A)X+E$ with $S,X>0$, $A<1$, and $|E|\le S(1-A)X/2$, then
+  $r>0$; this is the final positivity step of both transfer theorems;
+\item \texttt{qy\_fraction\_parameterization}: for positive $A,B$ and
+  $k'A=kB$, writing $A=gA_1$, $B=gB_1$, $g=\gcd(A,B)$, there is $t$
+  with $k=tA_1$, $k'=tB_1$; this formalizes the exact QY fraction
+  equality;
+\item \texttt{gcd\_dvd\_shift\_of\_det}: from $km=d\ell+h$ one has
+  $\gcd(k,d)\mid h$, the determinant gcd split;
+\item \texttt{exact\_degree\_factor\_112}: exact rational identity
+  $4(1+9/19)/(1-2\cdot9/19)=112$.
+\end{itemize}
+
+\texttt{lean/Goldbach/Arguments.lean} verifies the complete deterministic
+argument chains:
+\begin{itemize}
+\item definitions of \texttt{GoldbachRep} and \texttt{TwinRep};
+\item \texttt{transfer\_positivity};
+\item \texttt{goldbach\_of\_positive\_weighted\_sum} and
+  \texttt{twin\_of\_positive\_weighted\_sum}: a positive weighted sum
+  whose positive weights are supported on prime sums (respectively twin
+  pairs) forces an actual representation;
+\item \texttt{goldbach\_from\_transfer} and
+  \texttt{twin\_from\_transfer}: combined chains from the transfer
+  inequality and error bound to the final existence statement;
+\item \texttt{qy\_fraction\_parameterization},
+  \texttt{determinant\_gcd\_split}, \texttt{exact\_degree\_factor\_112},
+  and \texttt{major\_arc\_exponent\_saving} (the rational exponent
+  saving $5/19$ at $\theta'=9/19$);
+\item \texttt{residual\_prime\_counts} and
+  \texttt{residual\_total\_4515}: machine-checked prime counts in the
+  residual intervals ($4497+13+2+1+1+1=4515$).
+\end{itemize}
+
+\paragraph{Compilation.}
+With Lean 4.36 and the Mathlib pinned in \texttt{D:/Lean/verify}:
+\begin{verbatim}
+cd /d/Lean/verify
+lake env lean D:/math/Goldbach/lean/Goldbach/Deterministic.lean
+lake env lean D:/math/Goldbach/lean/Goldbach/PaperSkeleton.lean
+lake env lean D:/math/Goldbach/lean/Goldbach/Arguments.lean
+\end{verbatim}
+All three files compile with exit code 0. The remote-URL notices printed
+by Lake are non-fatal dependency configuration warnings.
+
+\paragraph{Division of labor: conditions versus arguments.}
+Every deterministic argument step, algebraic identity, finite prime-count
+computation, rational inequality, and final inference from a transfer
+inequality to a Goldbach/twin representation in this paper is formalized
+in Lean. The analytic conditions themselves -- GRH, AC2/$\mathrm{EH}_\Lambda$,
+twisted $\mathrm{EH}_\mu$, the Bagshaw and Sawin--Shusterman estimates, and the
+arithmetic estimates inside the transfer proofs -- remain explicit
+hypotheses; they are not proven in Lean and are not represented as
+vacuously true axioms. In particular, Lean does not prove the analytic
+conditions or the unconditional Z theorems, but it checks that once
+those conditions supply the stated inequalities, the conclusions follow
+by verified reasoning.
+
+\section{Remaining gaps: concise list}
+
+\begin{enumerate}
+\item \textbf{FF exact threshold.} Repair Lemma BC / prove the boundary
+  estimate $S_2\le n^C D$ for coprime-restricted sums, or handle the
+  finite residual set of $4515$ fields below $q>75353\,p^2$ by a
+  sharper Bagshaw/SS22 energy estimate or a fixed-$q$ asymptotic
+  argument. FF asymptotic theorem for all sufficiently large $q=p^E$
+  ($E\ge3$) is proved, and FF twin primes $q>212000\,p^2$ do not use
+  Lemma BC.
+\item \textbf{AC2 / EH$_\Lambda$.} Prove OFF-CHAR uniformly in
+  $q\le x^{1-\epsilon}$, $a\bmod q$, and sharp $x^\epsilon\le T<x$;
+  equivalently control short logarithmic-window $\Lam\times\Lam$ pair
+  correlation in AP beyond Montgomery--Vaughan/large sieve.
+\item \textbf{Twisted EH$_\mu$ / Twin Type II.} Prove
+  $T_3W\ll_A N/L^A$ for $K=N^{\theta'}$, either by a weighted LWW
+  QY/operator moment theorem with summed $k,k'\le K$, or by a
+  spectral/Kloosterman shifted-convolution bound on
+  $km-d\ell=h$; major arcs are accessible, minor arcs remain open.
+\item \textbf{Goldbach growing shift.} For Goldbach, twisted EH$_\mu$
+  requires shift $h=N$ (not fixed) and coefficient uniformity
+  $k\le N^{\theta'}$, including quantitative control of
+  $C(N)=\sum_{n<N}\Lam(n)\mu(N-n)$.
+\item \textbf{Geometric formalization.} No pure finite-conductor trace
+  sheaf/absolute cohomology for integer $\mu$ with growing conductor, no
+  determinant-preserving small-model differential, and no signed
+  two-point tensor functional; tensor/exterior/D-Cartier models verify
+  bookkeeping but do not supply the missing analytic saving.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{Bender14} A.~O. Bender, Representing an element in $\mathbb F_q[t]$
+as the sum of two irreducibles, \emph{Mathematika} 60 (2014), 166--182.
+\bibitem{SS22} W.~Sawin and M.~Shusterman, On the Chowla and twin primes
+conjectures over $\mathbb F_q[T]$, \emph{Ann.\ of Math.} 196 (2022),
+457--506; arXiv:1808.04001.
+\bibitem{Bag18} C.~Bagshaw, Bilinear Kloosterman sums in function fields
+and the distribution of irreducible polynomials, arXiv:2401.10399 (2024).
+\bibitem{HL21} J.-J. Huang and H.~Li, On the connection between the
+Goldbach conjecture and the Elliott--Halberstam conjecture, Springer Proc.\
+Math.\ Stat.\ 347 (2021), 323--346; arXiv:2005.03811.
+\bibitem{Cant26} M.~Cantarini, Averages of the diagonal
+Elliott--Halberstam problem twisted by the Möbius function,
+arXiv:2607.09110 (2026).
+\bibitem{MV17} M.~R. Murty and A.~Vatwani, Twin primes and the parity
+problem, \emph{J.\ Number Theory} 180 (2017), 643--659.
+\bibitem{KLM26} N.~Kandhil, A.~Languasco, and P.~Moree, Pair correlation
+of zeros of Dirichlet L-functions and the Elliott--Halberstam conjecture,
+\emph{Math.\ Ann.} (2026); arXiv:2607.14515.
+\bibitem{LiLiu26} Y.~Li and J.~Liu, A spectral approach to binary Goldbach
+(the Li--Liu reduction; see companion notes and references therein), 2026.
+\bibitem{AF26} L.~Alp\"oge and A.~Furman, Finite compression of Weil's
+Hermitian form and simple zeros (2026), arXiv:2608.13637v2.
+\bibitem{OpenAI26} OpenAI, Two-point correlations of Liouville and
+Möbius functions (2026); see the project literature notes.
+\bibitem{LWW26} Lu--Wang--Wu, Shifted primes and Möbius functions (2026),
+arXiv:2610.20242v2.
+\bibitem{Hughes26} Hughes, Quantitative fixed-form Möbius--prime
+estimates (2026), arXiv:2612.15815v1.
+\end{thebibliography}
+
+\end{document}

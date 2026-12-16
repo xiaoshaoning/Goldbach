@@ -1,0 +1,96 @@
+# Programme to attack the Twin Type II analytic gap
+
+Target:
+    T3W = sum_{k<=K,m} mu(m)log m A(km-h)W(km-h) <<_A N/L^A
+    (K=N^{theta'}, fixed h, any fixed A>0 or any negative log saving),
+equivalently the sign-preserving determinant/QY term
+    sum_{km-d*ell=h,k<=K} mu(m)log m mu(d)c_V(ell)W(d*ell).
+
+We initiate two complementary analytic tracks plus finite diagnostics.
+
+## Track A: Circle method / spectral Kloosterman on the determinant
+
+Start from the exact equation km-d*ell=h and write the indicator via
+additive characters mod q/continuous θ:
+    T3W = int e(-h theta)
+       [sum_{k<=K,m} mu(m)log m e(theta k m)]
+       [sum_{d,ell} mu(d)c_V(ell)W(d*ell) e(-theta d*ell)] dtheta.
+Both brackets are bilinear product exponential sums with Mobius weights.
+
+Tasks:
+1. **Major arcs theta=a/q, q small polylog:**
+   - Reduce e(a k m/q) modulo q; use
+     m≡m_0 mod q/gcd(k,q) and character/AP decomposition.
+   - Apply GRH/pointwise twisted-Mobius AP bounds (we have
+     |sum mu(m)psi(m) in AP mod q| << sqrt(x)log^3, uniform q<=x^{O(1)})
+     or BV for mu to evaluate/save on major arcs.
+2. **Minor arcs:**
+   - Need new bilinear cancellation for sum_{k,m} mu(m)logm e(theta k m)
+     and sum_{d,ell} mu(d)cV(ell)W(d*ell)e(-theta d*ell).
+   - Classical tools: Vaughan identity/Type I-II, van der Corput, Weil
+     bounds for complete rational sums, large sieve in k/m.
+   - At rational theta=h_f/k_f with large k_f, the phase is additive in
+     product km; after fixing k, a linear exponential sum in m with
+     Mobius weight at frequency theta*k/Q. Diophantine approximation and
+     a bound for Mobius exponential sums at rational frequencies with
+     growing denominator are required; this is the main new analytic
+     input (Mobius in exponential sums beyond fixed/small denominators).
+3. **Boundary/cutoff k<=K:**
+   - Dyadic split K0<=k<=2K0; include cutoff in coefficient.
+   - Avoid termwise summing K pairs: keep k as variable in the
+     bilinear/Kloosterman estimate.
+
+## Track B: Weighted LWW QY/operator adaptation
+
+Use LWW Prop4.2 structure with:
+- LWW product variables mn ↔ our product D=d*ell or km,
+- LWW band denominators a,b ↔ our summed denominators k,k'<=K,
+- shift 2 ↔ fixed h.
+
+Tasks:
+1. State and attempt weighted operator moment estimate (Prop4.6 analogue)
+   for the coefficient ranges k,k'<=K with bounded coefficients 1_{k<=K}.
+2. Replace LWW prime-tuple/primitive-vector congruence structure by:
+   - dyadic k blocks,
+   - large-sieve/moment operator in k,k',
+   - the Mobius signs on factor variables d,m.
+3. First test: Prop4.6 analogue for dyadic denominator blocks; see whether
+   row-sum/position estimates can tolerate a coefficient block of size K
+   or whether they require polynomial-loss factors.
+
+## Track C: Modular-symbol/Eisenstein boundary + tensor local bookkeeping
+
+- Modular-symbol/Eisenstein cohomology models the determinant-preserving
+  SL2 moves and the large truncation boundary (finite graph probes:
+  43% boundary in unconstrained box; constrained rough box disconnected).
+- Tensor/adelic local labels handle primes dividing k,k',h,d,ell and
+  roughness/gcd with major-arc modulus k_f (gcd splitting already solved).
+- Need a boundary estimate for the sharp cutoff k<=K, and a signed/bilinear
+  functional to couple the Mobius parity; currently missing.
+
+## Track D: Finite diagnostics (already started)
+
+- t3w_signed_truncation_probe / scaling: strong mu cancellation
+  (Signed/Abs down to ~5e-5 at N=8000,theta=.48).
+- qy_r_cauchy_probe: QrSigned/QrAbs ~0.03-0.07, sign preservation works.
+- qy_matrix_operator_probe: M=GG^T PSD large norm, so simple matrix norm
+  insufficient.
+- t3w_perk_cancellation_probe: cancellation occurs both within and across k.
+- sl2 determinant graphs: unconstrained cycles/boundary; constrained graph
+  disconnected.
+Next diagnostics: finite Fourier/Kloosterman sums for the circle-method
+brackets at small q and dyadic k; measure major/minor arc contributions
+and test diophantine-frequency decay.
+
+## Immediate feasibility checks
+
+1. Does GRH/BV for mu in AP give enough control on major arcs q polylog to
+   leave a genuine minor-arc cancellation problem? Estimate exponent.
+2. Does the minor-arc exponential sum over mu at frequency theta k (with k
+   variable up to K) have any known bound beyond trivial? Check
+   classical estimates for Σ mu(n)e(α n) (rational/irrational α, GRH).
+3. Can the LWW operator moment bound be extended to arbitrary bounded
+   coefficient sequence on k<=K by a large-sieve/Cauchy argument, or does
+   it inherently lose K?
+
+This programme initiates the needed analytic directions; no proof yet.

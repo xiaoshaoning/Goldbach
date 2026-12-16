@@ -1,0 +1,1066 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Fqt}{\mathbb{F}_q[t]}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\pp}[1]{\left|#1\right|}
+\newcommand{\ph}{\varphi}
+
+\title{Goldbach and twin prime theorems over $\Fqt$:\\
+unconditional asymptotics, conditional exact thresholds, and a boundary erratum}
+\author{Shaoning Xiao\\[2pt]
+\small\texttt{xiaoshaoning@foxmail.com}}
+\date{2026-12-16}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $p$ be an odd prime and $q=p^e$. We assemble and audit the
+function-field Goldbach and twin-prime route via a diagonal
+M\"obius-twisted Elliott--Halberstam bound. The unconditional results are:
+Goldbach for all sufficiently large odd prime powers $q=p^E$ with $E\ge3$
+(for a finite threshold $Q_0$, crudely of size $3\times10^{17}$) via the
+multi-linear-forms theorem of Sawin--Shusterman, and twin primes for
+$q>212000\,p^2$. The exact Goldbach threshold $q>75353\,p^2$ is proved
+modulo a recorded boundary hypothesis for the coprime-restricted
+$\Lambda\times\mu$ sum (erratum to Lemma~BC); even with the exact-degree
+product theorem and Bagshaw's $q$-condition, a finite residual set of
+$4515$ fields remains. We explain the gap, the asymptotic repair, and
+the precise scope of the unconditional twin-prime theorem, together with
+the numerical checks of the auxiliary Euler-product lemmas.
+\end{abstract}
+
+\section{Introduction and main theorem}
+
+Let $q=p^e$ with $p$ an odd prime. For a monic $F\in\Fqt$ of degree $n$ write
+\[
+  \tilde r(F)\;=\;\sum_{\substack{x\in\Fqt \text{ monic}\\ \deg x<n}}
+      \Lambda(x)\,\Lambda(F-x),
+\]
+where $\Lambda$ is the von Mangoldt function of $\Fqt$: $\Lambda(f)=\deg P$ if
+$f$ is a power of a monic irreducible $P$, and $\Lambda(f)=0$ otherwise. Put
+\[
+  X:=\sum_{\deg x<n}\Lambda(x)=\frac{q^n-1}{q-1},
+\]
+and let
+\[
+  \mathfrak S(F):=\prod_{P\nmid F}\frac{1-2|P|^{-1}}{(1-|P|^{-1})^2}\prod_{P\mid F}\frac{1}{1-|P|^{-1}},
+\qquad
+  \mathcal A(F):=\prod_{P\nmid F}\Bigl(1-\frac{1}{|P|(|P|-1)}\Bigr)
+\]
+run over monic irreducibles $P$, with $|P|=q^{\deg P}$.
+
+\begin{theorem}[Conditional exact-threshold Goldbach]\label{thm:main}
+Let $p$ be an odd prime and $q=p^e$ with
+\[
+  q>75353\,p^2.
+\]
+Assume the coprime-restricted boundary estimate of Remark~\ref{rem:bc-gap}
+(equivalently, assume Lemma~\ref{lem:BC} is replaced by a valid
+coprime-restricted bound). Then there is $n_0(q)$ such that every monic
+$F\in\Fqt$ of degree $n\ge n_0(q)$ can be written as $F=f+g$ with
+$f,g\in\Fqt$ monic and irreducible.
+\end{theorem}
+
+\begin{theorem}[Unconditional asymptotic Goldbach]\label{thm:asym}
+There is an absolute constant $Q_0$ such that for every odd prime power
+$q=p^E>Q_0$ with $E\ge3$, every monic $F\in\Fqt$ of degree $n\ge n_0(q)$
+is the sum of two monic irreducible polynomials.
+\end{theorem}
+
+The proof uses the transfer theorem (Theorem~\ref{thm:transfer}),
+Bagshaw's averaged level of distribution (Theorem~\ref{thm:bagshaw}),
+and the diagonal twisted bound FF-dEH$_\mu(\theta')$. In the exact
+threshold range $q>75353\,p^2$, the proof of FF-dEH$_\mu$ has the
+coprime-restriction gap recorded in Remark~\ref{rem:bc-gap}; replacing
+the faulty single-$\mu$ step by Sawin--Shusterman Theorem~4.5 repairs
+FF-dEH$_\mu$ for all sufficiently large $q$ and gives
+Theorem~\ref{thm:asym}, but leaves the finite exceptional set below
+$Q_0$ open. For comparison, Bender \cite{Bender14} proved Goldbach for
+$q\gg n$, and Sawin--Shusterman \cite{SS22} proved the
+Hardy--Littlewood asymptotic and Goldbach for $q>685090\,p^2$.
+
+The proof has three parts:
+\begin{enumerate}
+\item a transfer theorem (Theorem~\ref{thm:transfer}): $\mathrm{FF\text{-}EH}(\theta)
+  +\mathrm{FF\text{-}dEH}_\mu(1-\theta)$ implies Goldbach over $\Fqt$;
+\item a bound for $\mathrm{FF\text{-}dEH}_\mu(\theta')$, built from the
+  Sawin--Shusterman linear-forms bound: conditional at the exact
+  threshold because of the boundary gap, unconditional asymptotically
+  (Theorem~\ref{thm:asym});
+\item Bagshaw's averaged level of distribution (Theorem~\ref{thm:bagshaw}) supplies
+  $\mathrm{FF\text{-}EH}(\theta)$ for $\theta<\tfrac12+\tfrac1{38}$.
+\end{enumerate}
+Optimising the parameters formally gives $q>75353\,p^2$; the exact
+threshold is conditional on Remark~\ref{rem:bc-gap}.
+
+\section{Notation and conventions}
+
+For monic $m$: $\ph(m)=|(\Fqt/m\Fqt)^\times|$; $\M_m$ is the set of monic
+polynomials of degree $m$; $\mu$ is the M\"obius function of $\Fqt$. We use the two
+exact identities
+\begin{equation}\label{eq:Lambda-id}
+  \Lambda(f)=\sum_{d\mid f}\mu(d)\deg(f/d)=-\sum_{d\mid f}\mu(d)\deg d,
+  \qquad
+  \sum_{\deg f=m}\Lambda(f)=q^m .
+\end{equation}
+The first is checked on prime powers. The second follows from
+$\sum_f\Lambda(f)u^{\deg f}=-uL'(u)/L(u)$ with $L(u)=\sum_{m\ge0}q^mu^m=(1-qu)^{-1}$.
+Note also $\deg(fg)=\deg f+\deg g$ and $\deg(f+g)\le\max(\deg f,\deg g)$.
+
+\section{The two hypotheses}\label{sec:hyp}
+
+\begin{definition}[$\mathrm{FF\text{-}EH}(\theta)$]\label{def:EHg}
+For a fixed $\theta\in(0,1)$ we say $\mathrm{FF\text{-}EH}(\theta)$ holds if for
+some $\delta=\delta(\theta,q)>0$ and all $n$ and all $R\le\theta n$,
+\[
+  \sum_{\deg z<R}\ \max_{(a,z)=1}\ \Bigl|\sum_{\substack{x\in\M_n\\ x\equiv a\ (\mathrm{mod}\ z)}}
+     \Lambda(x)-\frac{q^n}{\ph(z)}\Bigr|\ \ll_\theta\ q^{\,n-R\delta}.
+\]
+\end{definition}
+
+\begin{definition}[$\mathrm{FF\text{-}dEH}_\mu(\theta')$]\label{def:dEH}
+For a fixed $\theta'\in(0,1)$ we say $\mathrm{FF\text{-}dEH}_\mu(\theta')$ holds if
+for all $A>0$, all $n$, and every monic $F$ of degree $n$,
+\[
+  \sum_{\substack{\deg k\le\theta' n\\ (k,F)=1}}
+    \Bigl|
+       \sum_{\substack{\deg x<n\\ x\equiv F\ (\mathrm{mod}\ k)}}\Lambda(x)\mu(F-x)
+       -\frac{1}{\ph(k)}\sum_{\deg x<n}\Lambda(x)\mu(F-x)
+    \Bigr|
+    \ \ll_A\ \frac{q^n}{n^A}.
+\]
+\end{definition}
+
+\section{The transfer theorem}
+
+The following is the function-field analogue of \cite[Theorem~1.1]{HL21} in its
+diagonal form. We denote by $\M_n$ the monic polynomials of degree $n$.
+
+\begin{theorem}[Transfer]\label{thm:transfer}
+Let $\theta\in(0,1)$ and $A>0$. Assume $\mathrm{FF\text{-}EH}(\theta)$ and
+$\mathrm{FF\text{-}dEH}_\mu(1-\theta)$. Then for every monic $F\in\Fqt$ of degree $n$,
+\[
+  \tilde r(F)\ \ge\ \mathfrak S(F)\,\bigl(1-\mathcal A(F)\bigr)\,X
+   \ +\ O_A\!\left(\frac{q^n}{n^A}\right).
+\]
+In particular, for $n$ sufficiently large, $\tilde r(F)>0$, and $F$ is a sum of two
+monic irreducibles.
+\end{theorem}
+
+\begin{proof}
+We follow \cite[\S3]{HL21}; all sums are over monic polynomials.  We use
+\[
+ X:=\sum_{\deg x<n}\Lambda(x)=\frac{q^n-1}{q-1},\qquad
+ \#\{x\in\M_j:x\equiv a\ (m)\}=\begin{cases}q^{j-\deg m},&j\ge\deg m,\\
+ 0\text{ or }1,&j<\deg m,\end{cases}
+\]
+so the number of $x$ with $\deg x<n$ in a residue class modulo $m\ne1$ is
+$\le C\,X/\ph(m)$ for an absolute constant $C$.
+
+\smallskip\noindent\textbf{(0) Prime powers.}
+Since $F$ is monic of degree $n$ and $x$ is monic of degree $<n$, $F-x$ is monic
+of degree $n$, and $\Lambda(F-x)\ne\mu^2(F-x)\Lambda(F-x)$ only when
+$F-x=P^k$ with $P$ monic irreducible and $k\ge2$. Then $\deg P\le n/2$, so the
+number of such $x$ is
+$\le\sum_{j\le n/2}\#\{P:\deg P=j\}\cdot O(\log n)=O(q^{n/2}n)$,
+and their contribution to $\tilde r(F)$ is $O(n^2q^{n/2})$:
+\begin{equation}\label{eq:step0}
+ \tilde r(F)=\sum_{\deg x<n}\Lambda(x)\,\mu^2(F-x)\,\Lambda(F-x)+O(n^2q^{n/2}).
+\end{equation}
+
+\noindent\textbf{(1) The M\"obius split.}  By the von Mangoldt identity
+$\Lambda(f)=-\sum_{d\mid f}\mu(d)\deg d$ ({\S}2), write
+\[
+ \Lambda(f)=\Lambda_\alpha(f)+\widetilde\Lambda_\alpha(f),\qquad
+ \Lambda_\alpha(f):=-\sum_{\substack{d\mid f\\ \deg d\le\theta n}}\mu(d)\deg d,
+\]
+where $\alpha=q^{\theta n}$; then $\tilde r(F)=S_1+S_2$ with $S_i$ obtained by
+inserting $\Lambda_\alpha$ or $\widetilde\Lambda_\alpha$ in place of
+$\Lambda(F-x)$ in \eqref{eq:step0}.
+
+\noindent\textbf{(2) $S_1$: main term and error.}  Using
+$\mu^2(F-x)=\sum_{b^2\mid F-x}\mu(b)$,
+\[
+ S_1=\sum_{\deg d\le\theta n}\mu(d)(-\deg d)\sum_{b}\mu(b)
+   \sum_{\substack{\deg x<n\\ x\equiv F\ ([b^2,d])}}\Lambda(x).
+\]
+Let $B_0:=\lceil c(A+4)\log n\rceil$ with a fixed large constant $c$.  For the
+tail $\deg b>B_0$ we have $\deg [b^2,d]\ge2\deg b$, so the inner sum over $x$
+is $\ll nq^{n-2\deg b}$ (by the counting formula above, for large $n$); summing
+over $b$ of degree $>B_0$ and over $d$ with $\deg d\le\theta n$ gives
+\[
+ \ll n q^{n}\Bigl(\sum_{\deg d\le\theta n}\frac1{\ph(d)}\Bigr)
+             \Bigl(\sum_{\deg b>B_0}\frac1{\ph(b^2)}\Bigr)
+   \ll n^{O(1)}q^{n-B_0}\le q^n n^{-A},
+\]
+using $\sum_{\deg z\le R}1/\ph(z)=O(R^{O(1)})$, $\ph(b^2)=|b|\ph(b)$, and
+$\sum_{\deg b\le R}1/(|b|\ph(b))=O(R^{O(1)})$.  Similarly the terms with
+$(bd,F)>1$ contribute $O(q^n n^{-A})$: if $P\mid F$ and $P\mid bd$, then every
+$x$ in the class satisfies $P\mid x$ or $P\mid F-x$, and $\Lambda(x)$ is
+supported on prime powers, so there are $O(n)$ such $x$ per fixed $(b,d)$
+(the same argument for $d$ as for $b$).  Hence, up to $O(q^n n^{-A})$,
+\[
+ S_1= X\cdot\Sigma_1+E_1,\qquad
+ \Sigma_1:=\sum_{\deg d\le\theta n}\mu(d)(-\deg d)
+       \sum_{\substack{\deg b\le B_0\\ (bd,F)=1}}\frac{\mu(b)}{\ph([b^2,d])},
+\]
+\[
+ E_1=\sum_{\substack{\deg d\le\theta n\\ \deg b\le B_0}}\mu(d)\mu(b)(-\deg d)
+   \Bigl(\sum_{\substack{\deg x<n\\ x\equiv F\ ([b^2,d])}}\Lambda(x)
+        -\frac{X}{\ph([b^2,d])}\Bigr).
+\]
+Group by $z=[b^2,d]$; each $z$ arises from at most $\tau_3(z)$ pairs $(b,d)$
+(divisors of $z$ assigning each prime power to $b^2$, to $d$, or to both), and
+$|\mu(d)\deg d|\le n$.  By Cauchy--Schwarz (as in \cite[(16)]{HL21}),
+\[
+ E_1\ \ll\ X^{1/2}\Bigl(\sum_{\deg z\le\theta n+2B_0}\frac{\tau_3(z)^2}{\ph(z)}\Bigr)^{1/2}
+ \Bigl(\sum_{\deg z\le\theta n+2B_0}\max_{(a,z)=1}
+ \Bigl|\sum_{\substack{\deg x<n\\ x\equiv a\ (z)}}\Lambda(x)-\frac{X}{\ph(z)}\Bigr|\Bigr)^{1/2}.
+\]
+The first bracket is $O(n^{O(1)})$ by the divisor bound in $\Fqt$.  For the
+second bracket, apply $\mathrm{FF\text{-}EH}(\theta)$ with
+$R=\theta n+2B_0=\omega n$, $\omega=\theta+O(\log n/n)$ (cf.\
+Remark~\ref{rem:norm}); it is $O(q^{n-\theta n\delta})=o(q^{n})$.  Thus
+$E_1=o(q^n n^{-A})$.
+
+\smallskip\noindent\textbf{(3) Evaluation of $\Sigma_1$.}  By FF-Lemma~3
+(Lemma~\ref{lem:fflem3}, proved from Lemmas~\ref{lem:fflem1}--\ref{lem:fflem2}),
+\[
+ \Sigma_1=\mathfrak S(F)+O_A(n^{-A}).
+\]
+Here $K_F$ in Lemma~\ref{lem:fflem1} equals $\mathfrak S(F)$: at each $P\mid F$
+the local factor is $\bigl(1-\frac2{|P|}\bigr)\bigl(1-\frac1{|P|}\bigr)^{-2}
+\cdot\frac{|P|-1}{|P|-2}=\frac{|P|}{|P|-1}=\bigl(1-\frac1{|P|}\bigr)^{-1}$.
+
+\smallskip\noindent\textbf{(4) $S_2$.}  Here $\deg d>\theta n$.  Put
+$k=(F-x)/d$, so $d=(F-x)/k$ and $\deg k<n-\theta n=(1-\theta)n$.  Since
+$\deg(F-x)=n$ for all $x\in\M_j$, $j<n$, and
+$\mu^2(f)\mu(f/k)=\mu(f)\mu(k)$ for squarefree $f$ and $0=0$ otherwise (writing
+$\mu^2(f)\mu(f/k)=0$ unless $k\mid f$ and $f$ squarefree),
+\[
+ S_2=\sum_{\deg k<(1-\theta)n}\mu(k)
+ \sum_{\substack{\deg x<n\\ x\equiv F\ (k)}}\Lambda(x)\mu(F-x)\,
+     (\deg k-n).
+\]
+Write
+$T_F(k):=\sum_{x\equiv F(k),\,\deg x<n}\Lambda(x)\mu(F-x)$ and
+$T_F:=\sum_{\deg x<n}\Lambda(x)\mu(F-x)$.  By
+$\mathrm{FF\text{-}dEH}_\mu(1-\theta)$,
+\[
+ \sum_{\deg k\le(1-\theta)n}\Bigl|T_F(k)-\frac{T_F}{\ph(k)}\Bigr|
+   \ \ll_A\ q^n n^{-A}.
+\]
+Replacing $T_F(k)$ by $T_F/\ph(k)$ therefore costs $O(n q^n n^{-A})$
+(absorb $A$).  The resulting coefficient is
+\[
+ \sum_{\substack{\deg k\le(1-\theta)n\\ (k,F)=1}}
+   \frac{\mu(k)(\deg k-n)}{\ph(k)}.
+\]
+By Lemma~\ref{lem:fflem1} with $\rho=(1-\theta)n$,
+$\sum_{\deg k\le\rho}\mu(k)/\ph(k)=O_\varepsilon(q^{-\rho+\varepsilon})$
+and
+$\sum_{\deg k\le\rho}\mu(k)\deg k/\ph(k)
+ =\rho\sum_{\deg k\le\rho}\frac{\mu(k)}{\ph(k)}-K_F+O_\varepsilon(q^{-\rho+\varepsilon})
+ \longrightarrow -K_F=-\mathfrak S(F)$.
+Hence the coefficient tends to $-\mathfrak S(F)$ up to $o(n^{-A})$, and
+\[
+ S_2=-\mathfrak S(F)\,T_F+O_A(q^n n^{-A}).
+\]
+
+\smallskip\noindent\textbf{(5) Conclusion.}  Adding (0)--(4),
+\[
+ \tilde r(F)=\mathfrak S(F)\bigl(X-T_F\bigr)+O_A(q^n n^{-A}).
+\]
+It remains to bound $|T_F|$.  Since $|\mu(F-x)|\le\mu^2(F-x)$ and
+$\mu^2(F-x)=\sum_{b^2\mid F-x}\mu(b)$,
+\[
+ |T_F|\le R:=\sum_{\deg x<n}\Lambda(x)\mu^2(F-x)
+   =\sum_{b}\mu(b)\sum_{\substack{\deg x<n\\ x\equiv F\ (b^2)}}\Lambda(x).
+\]
+Truncate at $\deg b\le B_0$: the tail is $O(q^n n^{-A})$ exactly as in step (2)
+(modulus $b^2$ has degree $2\deg b$).  For the remaining sum, use the main term
+$X/\ph(b^2)$ plus the discrepancy; the latter is bounded by
+$\mathrm{FF\text{-}EH}(\theta)$ with $R=2B_0\le\theta n$ (for large $n$):
+$\sum_{\deg b\le B_0}|D_{b^2}(F)|\ll q^{n-2B_0\delta}\ll q^n n^{-A}$.
+The main term is
+\[
+ X\sum_{\substack{\deg b\le B_0\\ (b,F)=1}}\frac{\mu(b)}{\ph(b^2)}
+ =X\prod_{P\nmid F}\Bigl(1-\frac1{\ph(P^2)}\Bigr)+O(n^{-A}X)
+ =X\,\mathcal A(F)+O(n^{-A}X),
+\]
+because $\ph(P^2)=|P|(|P|-1)$; terms with $P\mid b$, $P\mid F$ are
+$o(q^n n^{-A})$ (as in step (2), since $x\equiv F\equiv0\pmod P$ forces
+$\Lambda(x)$ to be supported on the $O(n)$ powers of $P$).  Thus
+$|T_F|\le \mathcal A(F)X+o(q^n)$, and
+\[
+ \tilde r(F)\ge \mathfrak S(F)\bigl(1-\mathcal A(F)\bigr)X+o(q^n),
+\]
+with $\mathfrak S(F)>0$ and $0<\mathcal A(F)<1$.  For large $n$ the right side
+is positive, proving the theorem.
+\end{proof}
+
+\begin{remark}[Boundary condition in Cor.~6.1: resolved by degree slices]\label{rem:boundary}
+Cor.~6.1 of \cite{SS22} is stated with $\deg a<m+d$; in Step~2 the $\Lambda$-form
+$F-kz$ has $\deg F=m+d$ with leading terms cancelling for every $z$.  Lemma~\ref{lem:BC}
+covers exactly this boundary case: write $z=Q-g$ ($g$ of degree $<d$),
+$F-kz=a+kg$ with $\deg a<e$, and sort by $D=\deg g$.  On the top band
+$D\ge\max\{\tilde\delta d,e/\alpha\}$ Cor.~6.1 applies to the variable $h$ (monic
+part of $g$) with $\Lambda$-form $(a,c_0k)$ and $\mu$-form $(Q,-c_0)$; on the
+remaining band $D<\max\{\tilde\delta d,e/\alpha\}\le(1-c')d$ the trivial bound
+$q^{D+1}n$ has a power saving because $\tilde\delta<1$ and
+$\alpha>\theta'/(1-\theta')$.  Thus no hypothesis (BC) is needed
+(script \texttt{bc\_lemma\_check.py} checks the slice identity and the parameter
+regimes on $\mathbb{F}_3[t]$).
+\end{remark}
+
+\begin{remark}[Degree summation and normalisation]\label{rem:norm}
+Definition~\ref{def:EHg} concerns exact degree $n$ and the main term $q^n/\ph(z)$
+(Bagshaw's theorem). In steps (2) and (4) the sums run over $\deg x<n$; summing the
+exact-degree discrepancy over $j<n$ (and using the trivial bound
+$\sum_{\deg x=j}\Lambda(x)=q^j$ for the finitely many small $j$ where
+$R\le\omega j$ fails) yields the bound $O(q^nq^{-R\delta/2})$ for the same sums
+with main term $X/\ph(z)$, $X=(q^n-1)/(q-1)$. Constants in $\Lambda(cf)=\Lambda(f)$,
+$\mu(cf)=\mu(f)$ ($c\in\Fq^\times$) let one normalise signs in the linear forms
+$a_i+gM_i$ of Cor.~6.1 (the factors $a_i/M_i$ only enter through their classes).
+Also $B_0=\lceil c(A+4)\log n\rceil$, so in applying Theorem~\ref{thm:bagshaw} one
+takes $\omega=\theta+O(\log n/n)$; this slightly larger $\omega$ changes nothing
+in the conditions.
+\end{remark}
+
+\begin{remark}[On the diagonal form]\label{rem:diag}
+Theorem~\ref{thm:transfer} is the diagonal variant of \cite[Theorem~1.1]{HL21}: the
+hypothesis $\mathrm{FF\text{-}dEH}_\mu$ has neither the maximum over the residue
+class nor the maximum over the truncation parameter that appear in \cite{HL21}; this
+is the variant identified by Cantarini \cite{Cant26} (see also the correction note,
+Zenodo 21939906, which repairs a moving-cut step of \cite{HL21} under the original
+hypothesis). In the function-field setting the truncation parameter causes no
+additional difficulty because $\deg(F-x)=n$ for all $x$ with $\deg x<n$, so no
+partial summation in $x$ occurs; the only summation by parts is over the degree
+$e=\deg k$, and it produces the $k$-divisor sum which is evaluated by the
+Euler-product lemmas below.
+\end{remark}
+
+\begin{lemma}[FF Lemma 1; Goldston--Yildirim analogue]\label{lem:fflem1}
+For $\rho$ and monic $F$,
+\[
+ \sum_{\substack{\deg d\le\rho\\ (d,F)=1}}\frac{\mu(d)}{\ph(d)}(\rho-\deg d)
+   = K_F+O_\varepsilon(q^{-\rho+\varepsilon}),\qquad
+ \sum_{\substack{\deg d\le\rho\\ (d,F)=1}}\frac{\mu(d)}{\ph(d)}
+   =O_\varepsilon(q^{-\rho+\varepsilon}),
+\]
+where
+\[
+ K_F=\prod_{P}\Bigl(1-\frac{2}{|P|}\Bigr)\Bigl(1-\frac{1}{|P|}\Bigr)^{-2}
+    \ \prod_{P\mid F}\frac{|P|-1}{|P|-2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $a_e=\sum_{\deg d=e,\,(d,F)=1}\mu(d)/\ph(d)$ and
+$F_F(u)=\sum_{e\ge0}a_e u^e=\prod_{P\nmid F}(1-u^{\deg P}/\ph(P))$ for $|u|<1$;
+the product converges absolutely because $\#\{P:\deg P=e\}=O(q^e/e)$ and
+$\ph(P)^{-1}\sim q^{-e}$.  Let $B(\rho)=\sum_{e\le\rho}a_e$; then
+$A(\rho):=\sum_{e\le\rho}a_e(\rho-e)=\sum_{m=0}^{\rho-1}B(m)$ and
+$B(\rho)=[u^\rho]\,F_F(u)/(1-u)$.
+
+We claim that $H_F(u):=F_F(u)/(1-u)$ extends holomorphically to $|u|<q$.
+From the standard identity $\prod_P(1-v^{\deg P})=1-qv$ (obtained from
+$\prod_P(1-v^{\deg P})^{-1}=\zeta_{\Fqt}(v)=1/(1-qv)$) with $v=u/q$ we get
+$1-u=\prod_P(1-u^{\deg P}/q^{\deg P})$, hence
+\[
+ H_F(u)=\prod_{P\nmid F}\frac{1-u^{\deg P}/\ph(P)}{1-u^{\deg P}/q^{\deg P}}
+      \ \prod_{P\mid F}\frac{1}{1-u^{\deg P}/q^{\deg P}} .
+\]
+For $|u|<q$ all factors are nonzero.  With $N=|P|$, the logarithm of the factor at
+$P\nmid F$ is
+$\sum_{k\ge1}\frac{u^{k\deg P}}{k}\bigl(q^{-k\deg P}-\ph(P)^{-k}\bigr)$,
+of absolute value $O(|u|^{\deg P}/N^2)$.  Summed over $P$ this is
+$O\bigl(\sum_e(|u|/q)^e/e\bigr)$, so the product converges normally on compact
+subsets of $|u|<q$ and $H_F$ is holomorphic there, with
+$|H_F(u)|\le C(1-|u|/q)^{-C}$ for some constant $C$ (the finitely many factors
+$P\mid F$ each contribute $O((1-|u|/q)^{-1})$).  Cauchy's formula on
+$|u|=q(1-1/\rho)$ then gives
+\[
+ B(\rho)=[u^\rho]H_F=O_\varepsilon(q^{-\rho+\varepsilon})
+\]
+(using $(1-1/\rho)^{-\rho}=O(1)$ and $\rho^C=O_\varepsilon(q^{\varepsilon\rho})$),
+and summing the same bound for $m\ge\rho$ yields
+$A(\rho)=H_F(1)+O_\varepsilon(q^{-\rho+\varepsilon})$.
+
+To evaluate $H_F(1)$, let $u\to1$: each factor at $P\nmid F$ tends to
+\[
+ \frac{1-1/\ph(P)}{1-q^{-\deg P}}
+   =\Bigl(1-\frac{2}{N}\Bigr)\Bigl(1-\frac{1}{N}\Bigr)^{-2},
+\]
+and each factor at $P\mid F$ tends to $N/(N-1)$; the local factor at $P\nmid F$
+is $1-O(N^{-2})$, so the product converges absolutely and $H_F(1)$ equals the
+displayed constant $K_F$ (note that at $P\mid F$ one has
+$(1-2/N)(1-1/N)^{-2}\cdot(N-1)/(N-2)=N/(N-1)$, which is why the product over all
+$P$ is written with the extra factor $(N-1)/(N-2)$ at $P\mid F$).
+\end{proof}
+
+\begin{lemma}[FF Lemma 2]\label{lem:fflem2}
+With $g_F(d):=\prod_{P\mid d,\ P\nmid F}\frac{(|P|-1)^2}{|P|^2-|P|-1}$,
+\[
+ \mathcal A(F)\sum_{\substack{\deg d\le\rho\\ (d,F)=1}}
+      \frac{\mu(d)(-\deg d)\,g_F(d)}{\ph(d)}
+   =\mathfrak S(F)+O_\varepsilon(q^{-\rho+\varepsilon}),
+\]
+where $\mathcal A(F)=\prod_{P\nmid F}\bigl(1-\frac{1}{|P|(|P|-1)}\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Put $b_e:=\sum_{\substack{\deg d=e\\ (d,F)=1}}\mu(d)g_F(d)/\ph(d)$ and
+\[
+ B_F(u):=\sum_{e\ge0}b_eu^e=\prod_{P\nmid F}\Bigl(1-\alpha_Pu^{\deg P}\Bigr),
+ \qquad \alpha_P:=\frac{g_F(P)}{\ph(P)}=\frac{|P|-1}{|P|^2-|P|-1}.
+\]
+The product converges absolutely for $|u|<1$.  As in the proof of
+Lemma~\ref{lem:fflem1} we use
+$1-u=\prod_P(1-u^{\deg P}/q^{\deg P})$, so
+\[
+ \frac{B_F(u)}{1-u}
+ =\prod_{P\nmid F}\frac{1-\alpha_Pu^{\deg P}}{1-u^{\deg P}/q^{\deg P}}\
+   \prod_{P\mid F}\frac{1}{1-u^{\deg P}/q^{\deg P}} .
+\]
+For $|u|<q$ all factors are nonzero.  With $N=|P|$ one has
+$\alpha_P-q^{-\deg P}=\frac{1}{N(N^2-N-1)}=O(N^{-3})$, so the logarithm of
+the factor at $P\nmid F$ is
+$\sum_{k\ge1}\frac{u^{k\deg P}}k\bigl(q^{-k\deg P}-\alpha_P^k\bigr)$,
+of absolute value $O(|u|^{\deg P}/N^2)$.  Summed over $P$ this is
+$O\bigl(\sum_e(|u|/q)^e/e\bigr)$ and the product converges normally on compact
+subsets of $|u|<q$.  Hence $H_F(u):=B_F(u)/(1-u)$ is holomorphic in $|u|<q$
+with $|H_F(u)|\le C(1-|u|/q)^{-C}$.
+
+Since $B_F(u)=\sum b_eu^e$ and $B_F(u)=(1-u)H_F(u)$, Cauchy's formula on
+$|u|=q(1-1/\rho)$ gives, as in Lemma~\ref{lem:fflem1},
+\[
+ \sum_{e\le\rho}(-e)b_e=-B_F'(1)+O_\varepsilon(q^{-\rho+\varepsilon})
+   =H_F(1)+O_\varepsilon(q^{-\rho+\varepsilon}),
+\]
+because $B_F=(1-u)H_F$ gives $b_e=h_e-h_{e-1}$ for $H_F=\sum h_eu^e$, hence
+$|b_e|\le|h_e|+|h_{e-1}|=O_\varepsilon(q^{-e+\varepsilon})$ and
+$\sum_{e>\rho}e|b_e|=O_\varepsilon(q^{-\rho+2\varepsilon})$, while
+$-B_F'(1)=H_F(1)$.
+
+It remains to evaluate $H_F(1)$.  As $u\to1$ the factor at $P\nmid F$ tends to
+\[
+ \frac{1-\alpha_P}{1-q^{-\deg P}}
+ =\frac{1-\frac{N-1}{N^2-N-1}}{1-\frac1N}
+ =\frac{N^2(N-2)}{(N-1)(N^2-N-1)},
+\]
+and the factor at $P\mid F$ tends to $N/(N-1)$.  On the other hand the local
+factor of $\mathfrak S(F)/\mathcal A(F)$ at $P\nmid F$ is
+\[
+ \frac{(1-2/N)(1-1/N)^{-2}}{1-1/(N(N-1))}
+ =\frac{N^2(N-2)}{(N-1)(N^2-N-1)},
+\]
+and at $P\mid F$ it is $(1-1/N)^{-1}=N/(N-1)$.  Both products converge
+absolutely (their local factors are $1-O(N^{-2})$ at $P\nmid F$), so
+$H_F(1)=\mathfrak S(F)/\mathcal A(F)$.  Multiplying by $\mathcal A(F)$ proves
+the lemma.
+\end{proof}
+
+\begin{lemma}[FF Lemma 3]\label{lem:fflem3}
+With $B_0=\lceil c(A+4)\log n\rceil$ and $\theta\in(0,1)$,
+\[
+ \sum_{\deg d\le\theta n}\mu(d)(-\deg d)
+   \sum_{\substack{\deg b\le B_0\\ (bd,F)=1}}\frac{\mu(b)}{\ph([b^2,d])}
+  =\mathfrak S(F)+O_A(n^{-A})
+\]
+for sufficiently large $c=c(q)$.
+\end{lemma}
+
+\begin{proof}
+For squarefree $b,d$ with $(bd,F)=1$ one has, prime by prime,
+\[
+ \ph([b^2,d])=\frac{\ph(b^2)\ph(d)}{\ph((b,d))}
+   =\frac{|b|\ph(b)\ph(d)}{\ph((b,d))}.
+\]
+Fix for the moment a squarefree $d$ with $(d,F)=1$ and extend the $b$-sum to
+all $b$ coprime to $F$:
+\[
+ W(d):=\sum_{\substack{b\ \mathrm{monic}\\(b,F)=1}}\frac{\mu(b)}{\ph([b^2,d])}
+   =\frac{1}{\ph(d)}
+     \sum_{(b,F)=1}\frac{\mu(b)\ph((b,d))}{|b|\ph(b)}.
+\]
+This Euler product factors over primes $P\nmid F$.  At a prime $P$:
+\begin{itemize}\itemsep1pt
+\item if $P\nmid d$, the $P$-part is $1-\frac{1}{|P|\ph(P)}
+  =1-\frac{1}{N(N-1)}=:\mathcal A_P$;
+\item if $P\mid d$, the term $b=1$ gives $1/\ph(P)$ in $W(d)$ and $b=P$
+  gives $-1/\ph(P^2)$; hence the local factor is
+  $\frac{1}{N-1}-\frac{1}{N(N-1)}=\frac1N$.
+\end{itemize}
+Consequently, using $\mathcal A_P=\frac{N^2-N-1}{N(N-1)}$,
+\[
+ W(d)=\prod_{\substack{P\nmid F\\ P\nmid d}}\mathcal A_P\prod_{\substack{P\mid d\\ P\nmid F}}\frac1N
+ =\mathcal A(F)\prod_{\substack{P\mid d\\ P\nmid F}}\frac{N-1}{N^2-N-1}
+ =\mathcal A(F)\frac{g_F(d)}{\ph(d)}.
+\]
+Here the last step uses that $1/\ph(d)$ has local factor $1/(N-1)$ and
+$\frac{N-1}{N^2-N-1}=\frac{1}{N-1}\cdot\frac{(N-1)^2}{N^2-N-1}$,
+which is the definition of $g_F$.
+
+Thus the infinite double sum equals
+\[
+ \sum_{\substack{\deg d\le\theta n\\(d,F)=1}}\mu(d)(-\deg d)\,W(d)
+ =\mathcal A(F)\sum_{\substack{\deg d\le\theta n\\(d,F)=1}}
+    \frac{\mu(d)(-\deg d)g_F(d)}{\ph(d)}
+ =\mathfrak S(F)+O_\varepsilon(q^{-\theta n+\varepsilon})
+\]
+by Lemma~\ref{lem:fflem2} with $\rho=\theta n$.
+
+It remains to bound the truncation $b$, i.e.
+$\deg b>B_0$.  Since $(b,d)\mid b$ we have $\ph((b,d))\le |b|$; hence
+\[
+ \frac{1}{\ph([b^2,d])}
+ =\frac{\ph((b,d))}{|b|\ph(b)\ph(d)}
+ \le\frac{1}{\ph(b)\ph(d)}.
+\]
+Therefore the tail is at most
+\[
+ \sum_{\deg d\le\theta n}\frac{\deg d}{\ph(d)}
+ \sum_{\deg b>B_0}\frac{|\mu(b)|}{\ph(b)}
+ \ll n^{O(1)}\sum_{e>B_0}\frac{1}{q^e}
+     \sum_{\deg b=e}\frac{1}{\ph(b)}.
+\]
+Writing $1/\ph(b)=|b|^{-1}\prod_{P\mid b}(1-1/|P|)^{-1}
+\le q^{-e}(1-1/q)^{-\omega(b)}$ and using the divisor bound
+$\sum_{\deg b=e}\tau(b)^{O(1)}\ll q^e e^{O(1)}$ in $\Fqt$, we get
+\[
+ \sum_{\deg b=e}\frac{1}{\ph(b)}\ll e^{O(1)}q^{-e},
+ \qquad
+ \sum_{e>B_0}\frac{e^{O(1)}}{q^e}\ll q^{-B_0}B_0^{O(1)} .
+\]
+Also $\sum_{\deg d\le\theta n}\deg d/\ph(d)\ll n^{O(1)}$.  Thus the tail is
+$\ll n^{O(1)}q^{-B_0}$.  With $B_0=c(A+4)\log n$ and $c$ chosen so that
+$c\log q>2$, this is $O_A(n^{-A})$.  This proves the lemma.
+\end{proof}
+
+\section{The diagonal twisted bound}
+
+\begin{lemma}[Boundary case of Cor.~6.1: degree drop]\label{lem:BC}
+Let $0<\beta<\tfrac12$, $0<\alpha<1$, $\tilde\epsilon>0$, $0<\tilde\delta<1$, and
+suppose
+\[
+ q>\Bigl(p\,\mathcal C\,e\cdot \max\bigl\{1+\tfrac{2+2\alpha+4\tilde\epsilon^{-1}}{1-\alpha},
+   \tfrac{1+\alpha+2\tilde\epsilon^{-1}+2\tilde\delta^{-1}}{1-\alpha}\bigr\}\Bigr)^{2/(1-2\beta)},
+ \qquad \mathcal C=2.
+\]
+Let $F$ be monic of degree $n$, let $k$ be monic of degree $e$ with
+$1\le e\le\theta' n$ and $(k,F)=1$, where $\theta'<\tfrac12$ and
+$\alpha>\theta'/(1-\theta')$. Put $d=n-e$. Then, for every
+$c<\tfrac12\min\{\beta(1-\alpha)/(2p),\,1-\tilde\delta,\,1-\theta'/(\alpha(1-\theta'))\}$,
+\[
+ \Bigl|\sum_{z\in\M_d}\Lambda(F-kz)\,\mu(z)\Bigr|\ \ll_c\ q^{\,d(1-c)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $F=a+kQ$ with $a=F\bmod k$, $\deg a<e$, and $Q\in\M_d$ (the quotient is
+monic of degree $d$). The map $z\mapsto g:=Q-z$ is a bijection from $\M_d$ to the
+set of all polynomials of degree $<d$, and $F-kz=a+kg$.  Partition by
+$D=\deg g\in\{-1,0,\dots,d-1\}$; the slice $D$ is
+\[
+  S_D=\sum_{\deg g=D}\Lambda(a+kg)\,\mu(Q-g)
+  =\sum_{c_0\in\Fq^\times}\ \sum_{h\in\M_D}
+       \Lambda(a+c_0kh)\,\mu(Q-c_0h),
+\]
+writing $g=c_0h$ with $h$ monic.  Put $D_0:=\max\{\tilde\delta d,\ e/\alpha\}$.
+
+\emph{(i) $D\ge D_0$.}  For each fixed $c_0$, the inner sum over $h\in\M_D$ is a
+Sawin--Shusterman Cor.~6.1 sum with variable $h$, $\Lambda$-form $(a,c_0k)$
+($m=e$, $\deg a<e$) and $\mu$-form $(Q,-c_0)$ ($m_1=0$, $k_1=d$): the hypotheses
+$D\ge\tilde\delta d$ and $D\ge\tilde\epsilon m_1=0$ hold, $e\le\alpha D$ because
+$D\ge e/\alpha$, $\deg a<e\le e+D$, $d\ne D$, and the two pairs are distinct and
+coprime.  (The proof of Cor.~6.1 uses only $\deg(a+hM)=m+D$ for all $h\in\M_D$,
+which holds here, and is unchanged when the coefficients of the linear forms are
+not normalised to be monic; scalar multiples are harmless for $\Lambda$ and
+$\mu$.)  Hence $|S_D|\ll q^{D(1-c)}$ with $c=\beta(1-\alpha)/(2p)$.
+
+\emph{(ii) $D<D_0$.}  Trivially $|S_D|\le (q-1)q^D\cdot \max|\Lambda|\le n q^{D+1}$,
+so $\sum_{D<D_0}|S_D|\le n q^{D_0+1}$.
+
+For $e\le\theta'n$ we have $e/d\le\theta'/(1-\theta')$, so
+$D_0\le (1-c')\,d$ with $c':=\min\{1-\tilde\delta,\,
+1-\theta'/(\alpha(1-\theta'))\}>0$.  Thus, for all sufficiently large $d$,
+\[
+ \Bigl|\sum_{z\in\M_d}\Lambda(F-kz)\mu(z)\Bigr|
+   \le n q^{D_0+1}+\sum_{D=D_0}^{d-1}q^{D(1-c)}
+   \ll_c q^{\,d(1-c)} + q^{\,d(1-c')+1}\ll q^{\,d(1-c/2)}
+\]
+with $c$ in the statement (replace $c$ by $\min\{c,c'\}/2$).  This proves the
+lemma.
+\end{proof}
+
+\begin{theorem}[FF-dEH$_\mu$, modulo the boundary estimate]\label{thm:dEH}
+Let $p$ be an odd prime and $q=p^e$, and fix $0<\beta<\tfrac12$, $\theta'\in(0,\tfrac12)$,
+$\tilde\epsilon>0$, $0<\tilde\delta<1$, and $\alpha\in(\theta'/(1-\theta'),1)$.
+Assume
+\[
+ q>\Bigl(p\,\mathcal C\,e\cdot \max\bigl\{1+\tfrac{2+2\alpha+4\tilde\epsilon^{-1}}{1-\alpha},
+   \tfrac{1+\alpha+2\tilde\epsilon^{-1}+2\tilde\delta^{-1}}{1-\alpha}\bigr\}\Bigr)^{2/(1-2\beta)}
+\]
+where $\mathcal C=n+1=2$ is the factor of Cor.~6.1 in the case $n=1$
+(one $\mu$-form). Then $\mathrm{FF\text{-}dEH}_\mu(\theta')$ holds, provided the
+coprime-restricted boundary estimate of Remark~\ref{rem:bc-gap} holds.
+(The unconditional asymptotic replacement is Remark~\ref{rem:asymp}.)
+\end{theorem}
+
+\begin{proof}[Proof]
+We use the $\Lambda\times\mu$ bound, Cor.~6.1 of \cite{SS22}, which rests on
+the linear-forms bound (Thm.~4.5 of \cite{SS22}); the threshold below is its
+$n=1$ case.
+
+\emph{Step 1 (the $\Lambda\times\mu$ bound, Cor~6.1 of \cite{SS22}).}
+For $m\le\alpha d$, $a,M$ coprime, distinct from the $(a_i,M_i)$,
+\[
+ \sum_{g\in\M_d}\Lambda(a+gM)\prod_i\mu(a_i+gM_i)
+   \ll |\M_d|^{1-\frac{\beta(1-\alpha)}{2p}}.
+\]
+
+\emph{Step 2 (application to $T_F(k)$).} Fix monic $k$ with $\deg k=e\le\theta'n$
+and write $F-x=kz$, i.e.\ $x=F-kz$ with $z\in\M_{n-e}$; then
+$\Lambda(x)\mu(F-x)=\mu(k)\,\Lambda(F-kz)\,\mu(z)$ when $k$ is squarefree (and is $0$
+when $k$ is not squarefree). For $e\ge1$ apply Lemma~\ref{lem:BC} directly:
+\[
+   |T_F(k)|\ \ll\ q^{(n-e)(1-c')},
+\]
+with a saving $c'>0$ (for each fixed choice of parameters). For $k=1$ ($e=0$) the
+same bound follows from Step~3 below applied to
+$\sum_{z\in\M_n}\Lambda(F-z)\mu(z)=\sum_{\deg x<n}\Lambda(x)\mu(F-x)$ (with the
+convention $\Lambda(cf)=\Lambda(f)$, $\mu(cf)=\mu(f)$ for $c\in\Fq^\times$).
+Summing over $k$ of degree $e\le\theta'n$ (at most $q^e$ of them),
+\[
+   \sum_{\deg k\le\theta'n}|T_F(k)|\ \ll\ 
+   \sum_{e\le\theta'n} q^{e}\,q^{(n-e)(1-c')}
+   \ =\ q^{n(1-c')+(\theta'n)c'}=q^{n(1-c'/(1+\alpha))}\ =\ o_A(q^n/n^A)
+\]
+for $n\to\infty$, since $c'>0$.
+
+\emph{Step 3 (the average term).} It remains to bound $A(k)=\frac{1}{\ph(k)}
+\sum_{\deg x<n}\Lambda(x)\mu(F-x)$, uniformly over $k$. Put
+$S_{\rm tot}:=\sum_{\deg x<n}\Lambda(x)\mu(F-x)$ and split by $e=\deg x$.
+For $e<\tilde\delta n$ we use the trivial bound $|\M_e|\cdot n\ll nq^{\tilde\delta n}$;
+the sum over $e<\tilde\delta n$ is $O(nq^{\tilde\delta n})=o(q^n/n^A)$ since
+$\tilde\delta<1$. For $e\geq\tilde\delta n$ apply Cor~6.1 with the variable $x$
+($d=e$), the $\Lambda$-form $\Lambda(x)$ ($M=1$, $m=0$), and the $\mu$-form
+$\mu(F-x)$ ($M_1=1$, $m_1=0$, $k_1=n$): the conditions $d\ge\tilde\delta k_1$ and
+$k_1\ne d+m_1$ hold by $e\ge\tilde\delta n$ and $e<n$, and we get
+$|\sum_{x\in\M_e}\Lambda(x)\mu(F-x)|\ll q^{e(1-c)}$. Summing over $e$, dominated by
+$e=n-1$, gives $|S_{\rm tot}|\ll q^{n(1-c)}=o(q^n/n^A)$. Hence
+\[
+ \sum_{\substack{\deg k\le\theta'n\\(k,F)=1}}|A(k)|
+   \le |S_{\rm tot}|\sum_{\deg k\le\theta'n}\frac1{\ph(k)}
+   \ll |S_{\rm tot}|\cdot n^{O(1)}=o(q^n/n^A),
+\]
+since $\sum_{\deg k\le M}1/\ph(k)=O(M^{O(1)})$. This completes the proof.
+\end{proof}
+
+\begin{remark}[Erratum: Lemma~\ref{lem:BC} and Step~2 of Theorem~\ref{thm:dEH}]
+\label{rem:bc-gap}
+The equality in Step~2 of the Goldbach FF-dEH$_\mu$ proof needs
+correction. (The twin-prime Proposition~\ref{prop:h-twin} applies
+Cor.~6.1 directly and does not use Lemma~\ref{lem:BC}.) For monic $x$ of degree $<n$ with $x\equiv F\pmod k$
+and $F-x=kz$, we have $z\in\M_{n-e}$ only under $x$ monic, and
+$\mu(F-x)=\mu(kz)$ equals $\mu(k)\mu(z)$ only when $(k,z)=1$; otherwise
+$\mu(kz)=0$ while $\mu(k)\mu(z)$ may be nonzero. Lemma~\ref{lem:BC} as stated
+bounds the unrestricted sum over $z\in\M_d$ of $\Lambda(F-kz)\mu(z)$, not
+the coprime-restricted monic-$x$ sum $T_F(k)$. For example, over $\mathbb{F}_3[t]$,
+$F=t^2+1$, $k=t+1$: the direct sum $T_F(k)=\sum_{x\in\M_{<2},x\equiv
+F(k)}\Lambda(x)\mu(F-x)$ is $0$, whereas
+$\sum_{z\in\M_1}\Lambda(F-kz)\mu(z)=-1$ (the term $z=k$ has
+$F-x=k^2$, so $\mu(F-x)=0$ although $\mu(z)\neq0$). The slicing proof does
+recover the monic-$x$ condition by retaining only the $c_0=1$ slice, but the
+remaining coprimality condition $(k,z)=1$ is not removed by a direct
+inclusion--exclusion with the same parameters: at the boundary of the
+slicing range the resulting terms have coefficient degree exceeding
+$\theta'n$ and the trivial tail cannot be absorbed into $q^{d(1-c)}$ for all
+large $n$. Thus Lemma~\ref{lem:BC}/Step~2 is an unresolved proof gap; a new
+coprime-restricted $\Lambda\times\mu$ bound (or a different transfer
+argument) is needed. The numerical checks in the companion scripts use the
+correct $\mu(F-x)$ convention. See \texttt{docs/notes/ROUTE3\_ATTEMPT.md}
+for the details.
+\end{remark}
+
+\begin{remark}[Asymptotic repair of Theorem~\ref{thm:dEH} via SS22 Theorem~4.5]
+\label{rem:asymp}
+Although the exact threshold $q>75353\,p^2$ remains open because of the
+Lemma~\ref{lem:BC} gap, the following asymptotic version can be proved
+from Sawin--Shusterman \cite[Theorem~4.5]{SS22}.  There is an absolute
+constant $Q_0$ such that for every odd prime power $q=p^E>Q_0$ with
+$E\ge3$, the conclusion of Theorem~\ref{thm:dEH} (and hence of
+Theorem~\ref{thm:main}) holds for all sufficiently large $n$.
+
+Sketch: fix $\theta'<\tfrac12$ (e.g.\ $\theta'=0.4788$ at the assembly
+optimum) and choose $\epsilon_0=\delta_0=0.02$, $\beta_0=0.01$, so that
+$2\delta_0<1-2\theta'$ and $2\delta_0\ge
+4\epsilon_0\theta'/(1-\epsilon_0)$.  Set
+$m_0=\min\{\epsilon_0/(\epsilon_0+2),
+\epsilon_0\delta_0/(\epsilon_0+\delta_0)\}$.  Choose $Q_0$ above the
+finite set of odd prime powers for which
+$q\le(2pE/m_0)^{2/(1-2\beta_0)}$ (worst case $E=3$, $p\sim 8.3\cdot10^5$)
+or for which the condition of Theorem~\ref{thm:bagshaw} fails.  For
+$\deg k=e\le\theta'n$, write $F=a+kQ$, $d=n-e$, and for $D<d$ put
+$S_D(k)=\sum_{h\in\M_D}\Lambda(a+kh)\mu(k(Q-h))$.  Expanding
+$\Lambda(a+kh)=-\sum_{c\mid a+kh}\mu(c)\deg c$, put
+$T(c)=\sum_{h\in\M_D,\ c\mid a+kh}\mu(k(Q-h))$ and write $r=\deg c$,
+set $R=\min(D-\delta_0 n,(D-\epsilon_0 e)/(1+\epsilon_0))$.
+For $r\le R$, write $h=h_0+cg$ ($g\in\M_{D-r}$); then
+$k(Q-h)=A+gM$ with $A$ monic of degree $n$, $M=-kc$, and SS22
+Theorem~4.5 ($n_{\rm forms}=1$) gives
+$|T(c)|\ll q^{(D-r)(1-\beta_0/p)}$.  For $r>R$, put $s=e+D-r$;
+when $s\le R$, writing $c=c_0+kg$ turns the term into a product of two
+linear $\mu$-forms, so SS22 Theorem~4.5 ($n_{\rm forms}=2$) gives
+$|T(c)|\ll q^{(D-s)(1-\beta_0/p)}$.  The inequalities on
+$\epsilon_0,\delta_0$ imply
+$R\ge(e+D)/2$ whenever $D\ge(\theta'+2\delta_0)n$, so the middle range
+$r>R,s>R$ is empty; the remaining small-$D$ slices are
+$\ll n q^{(\theta'+2\delta_0)n}$ and have a positive exponential
+margin.  Summing over divisors and slices yields
+$|T_F(k)|\ll_q q^{d(1-c_0)}$ with $c_0>0$, uniformly in $k$; summing
+over $k$ as in Step~2 repairs Theorem~\ref{thm:dEH} for these $q$.
+(Proposition~\ref{prop:h-twin} already treats the twin-prime input
+directly by Cor.~6.1, without Lemma~\ref{lem:BC}.)  The finitely many
+small prime powers below $Q_0$ are not covered, so this does not recover
+the uniform constant $75353$.
+\end{remark}
+
+\begin{theorem}[FF-EH$(\theta)$; Bagshaw, Theorem~2.6 of \cite{Bag18}]\label{thm:bagshaw}
+Let $p$ be odd, $q=p^e$, and fix $\theta<\tfrac12+\tfrac1{38}$ with
+\[
+  q>p^2e^2\Bigl(\frac{10-\theta}{10-19\theta}\Bigr)^2.
+\]
+Then there is $\delta>0$ such that for all $n$ and all $R\le\theta n$,
+\[
+  \sum_{\deg z<R}\max_{(a,z)=1}\Bigl|\sum_{\substack{x\in\M_n\\ x\equiv a\ (z)}}\Lambda(x)
+   -\frac{q^n}{\ph(z)}\Bigr|\ \ll_\theta\ q^{\,n-R\delta}.
+\]
+\end{theorem}
+
+\section{Assembly and the numerical threshold}
+
+Take $\theta=\frac12+\eta$, $\theta'=1-\theta=\frac12-\eta$, and
+$\alpha=\theta'/(1-\theta')$. The two requirements are
+\begin{align}
+ q &> p^2e^2\Bigl(\frac{10-\theta}{10-19\theta}\Bigr)^2
+       &&\text{(Theorem~\ref{thm:bagshaw})},\label{eq:condA}\\
+ q &> \Bigl(2pe\max\bigl\{1+\tfrac{2+2\alpha+4/\tilde\epsilon}{1-\alpha},
+       \tfrac{1+\alpha+2/\tilde\epsilon+2/\tilde\delta}{1-\alpha}\bigr\}\Bigr)^{2/(1-2\beta)}
+       &&\text{(Theorem~\ref{thm:dEH})}.\label{eq:condB}
+\end{align}
+Letting $\tilde\epsilon\to\infty$, $\beta\to0$, and taking $\tilde\delta=0.99$
+in \eqref{eq:condB}, the right-hand sides are proportional to $p^2$; optimising
+\eqref{eq:condA}--\eqref{eq:condB} over $\eta\in(0,1/38)$ gives
+\[
+   \eta=0.0212\ \ (\theta=0.5212,\ \alpha\approx0.9184,\ \text{with }
+   \alpha>\theta'/(1-\theta')\text{ chosen arbitrarily close, e.g. }
+   \alpha=(1+10^{-8})\theta'/(1-\theta')),\qquad
+   q>75353\,p^2 .
+\]
+(The threshold is the larger of the Bagshaw constant and
+$(2pe\max\{1+(2+2\alpha)/(1-\alpha),(1+\alpha+2/\tilde\delta^{-1})/(1-\alpha)\})^2$;
+at $\tilde\delta=0.99$ and $\alpha=\theta'/(1-\theta')$ it is $<69500$, so
+$75353\,p^2$ leaves room for the arbitrarily small strict margin in $\alpha$ and
+$\tilde\delta<1$; the factor $p^{2/(1-2\beta)}$ is absorbed by taking $\beta>0$
+sufficiently small.)  Since $\theta<\tfrac12+\tfrac1{38}=0.5263$, both inputs apply and
+Theorems~\ref{thm:transfer}, \ref{thm:dEH}, \ref{thm:bagshaw} prove
+Theorem~\ref{thm:main} conditionally on Remark~\ref{rem:bc-gap}. The
+unconditional asymptotic version is Theorem~\ref{thm:asym}. Even combining
+the exact-degree product theorem with Bagshaw's $q$-condition leaves a
+finite residual set of $4515$ fields ($E=3$: $4497$ primes
+$75353<p<127277$; $E=4$: $13$ primes $277\le p\le353$; $E=5$:
+$\{43,47\}$; $E=6$: $17$; $E=8$: $7$; $E=9$: $5$).
+
+\begin{remark}
+For small $q$ the function-field Goldbach statement has exceptions: exhaustive
+computation for $q=3$ gives $2$ exceptions in degree $3$, $3$ in degree $4$, $3$ in
+degree $5$, $1$ in degree $6$, and none in degrees $7,8$; for $q=5$ none up to
+degree $5$ (see \texttt{FF\_GOLDBACH\_CHECK.md}; matching the preprint
+Zenodo~24619942). These lie far below the threshold of Theorem~\ref{thm:main}.
+\end{remark}
+
+\section{Numerical checks of the auxiliary lemmas}
+
+The Euler-product constants of Lemmas~\ref{lem:fflem1}--\ref{lem:fflem2} were
+checked numerically over $\mathbb{F}_3[t]$ by enumerating all monic $d$ with $\deg d\le 8$
+(script \texttt{ff\_lem12\_check.py}; outputs in the repository):
+\begin{center}
+\begin{tabular}{l|c|c}
+ & value at $\rho=8$ & predicted \\\hline
+$\sum_{\deg d\le\rho}\mu(d)/\ph(d)\cdot(\rho-\deg d)$ &
+ $0.39606$ & $\prod_P(1-2|P|^{-1})(1-|P|^{-1})^{-2}=0.39610$\\
+$\sum_{\deg d\le\rho}\mu(d)/\ph(d)$ & $6\cdot10^{-5}$ & $O(q^{-\rho/2})$\\
+$\sum_{\deg d\le\rho}\mu(d)(-\deg d)g(d)/\ph(d)$ &
+ $0.72470$ & $\mathfrak S(1)/\mathcal A(1)=0.72481$\\
+$F=t$: $\sum\mu(d)/\ph(d)(\rho-\deg d)$ & $0.7916$ & $2\times0.39610$ (factor
+  $(|P|-1)/(|P|-2)$)
+\end{tabular}
+\end{center}
+The remaining numerical enforcers (including the Z-side operator-norm and
+residual computations) are listed in \texttt{ENFORCERS.md}.
+
+\section{Twin primes (same method)}
+
+The reduction of Murty--Vatwani \cite{MV17} has the same shape as Huang--Li: for a
+fixed nonzero monic $h$ define, for $\theta'\in(0,1)$,
+\[
+\sum_{\substack{\deg k\le\theta' n\\ (k,h F)=1}}\max_{(a,k)=1}
+\Bigl|\sum_{\substack{\deg x<n\\ x\equiv a\ (k)}}\Lambda(x)\mu(x+h)
+-\frac{1}{\ph(k)}\sum_{\deg x<n}\Lambda(x)\mu(x+h)\Bigr|\ll_A\frac{q^n}{n^A},
+\]
+called $\mathrm{FF\text{-}EH}^h_\mu(\theta')$.  We also write
+\[
+  \mathfrak S_q(h)=\prod_{P\nmid h}\frac{1-2|P|^{-1}}{(1-|P|^{-1})^2}
+    \prod_{P\mid h}\frac{1}{1-|P|^{-1}},\qquad
+  \mathcal A(h)=\prod_{P\nmid h}\Bigl(1-\frac{1}{|P|(|P|-1)}\Bigr).
+\]
+
+\begin{theorem}[Twin transfer; function-field Murty--Vatwani]\label{thm:twin-transfer}
+Let $\theta,\theta'\in(0,1)$ with $\theta+\theta'>1$, let $h\ne0$ be monic of
+fixed degree, and assume $\mathrm{FF\text{-}EH}(\theta)$ and
+$\mathrm{FF\text{-}EH}^h_\mu(\theta')$.  Then for all $A>0$ and all $n$,
+\[
+  \tilde r_h(n):=\sum_{\deg f<n}\Lambda(f)\Lambda(f+h)
+   \ \ge\ \mathfrak S_q(h)\bigl(1-\mathcal A(h)\bigr)X+O_A(q^n n^{-A}),
+\]
+where $X=(q^n-1)/(q-1)$.  In particular, for large $n$, there are infinitely
+many $f$ with both $f$ and $f+h$ irreducible.
+\end{theorem}
+
+\begin{proof}
+The argument is the same as in Theorem~\ref{thm:transfer} with $F$ replaced by
+$-h$ and $\mu(F-x)$ replaced by $\mu(f+h)$; we record the differences.
+
+\emph{(0) Prime powers.}  For $f\in\M_j$, $j<n$, one has $\deg(f+h)=j$ whenever
+$j>H=\deg h$, while the finitely many degrees $j\le H$ contribute trivially; the relation
+$\Lambda(g)\ne\mu^2(g)\Lambda(g)$ forces $g=f+h=P^k$ with $k\ge2$, hence
+$\deg P\le n/2$.  The number of such $f$ is $O(q^{n/2}n)$, and their
+contribution is $O(n^2q^{n/2})$.
+
+\emph{(1)--(2) $S_1$.}  Split $\Lambda(f+h)=\Lambda_\alpha+\widetilde
+\Lambda_\alpha$ at $\deg d\le\theta n$.  Expanding $\mu^2(f+h)=\sum_{b^2\mid f+h}\mu(b)$
+gives
+\[
+ S_1=\sum_{\deg d\le\theta n}\mu(d)(-\deg d)\sum_b\mu(b)
+  \sum_{\substack{\deg f<n\\ f\equiv -h\ ([b^2,d])}}\Lambda(f).
+\]
+Truncating $\deg b\le B_0=\lceil c(A+4)\log n\rceil$ and discarding $(bd,h)>1$
+costs $O(q^n n^{-A})$ exactly as in Theorem~\ref{thm:transfer}, step (2).
+Extracting the main term $X/\ph([b^2,d])$ leaves an error $E_1$ which, by the
+same Cauchy--Schwarz grouping by $z=[b^2,d]$, is $O(q^nq^{-\theta n\delta}
+n^{O(1)})=o(q^n n^{-A})$ by $\mathrm{FF\text{-}EH}(\theta)$ at
+$R=\theta n+2B_0$.  The main term is
+\[
+ X\sum_{\deg d\le\theta n}\mu(d)(-\deg d)
+ \sum_{\substack{\deg b\le B_0\\ (bd,h)=1}}\frac{\mu(b)}{\ph([b^2,d])}
+ =X\,\mathfrak S_q(h)+O(n^{-A}X),
+\]
+by FF-Lemma~3 (Lemma~\ref{lem:fflem3}) with $F=h$.
+
+\emph{(3) $S_2$.}  Here $\deg d>\theta n$.  Fix $j=\deg f\in[\theta n+1,n-1]$
+and substitute $k=(f+h)/d$; since $f+h$ is monic of degree $j$, one has
+$\deg k=j-\deg d<j-\theta n\le(1-\theta)j<\theta'j$ (using
+$\theta+\theta'>1$ and $j\ge\theta n$, hence $j-\theta n\le(1-\theta)j$ for
+$j\le n$: $j-\theta n\le j-\theta j$ when $n\ge j$).  As in the Goldbach case,
+\[
+ S_2=\sum_{\theta n<j<n}\ \sum_{\deg k<j-\theta n}\mu(k)
+  \sum_{\substack{f\in\M_j\\ f\equiv-h\ (k)}}\Lambda(f)\mu(f+h)\,(\deg k-j).
+\]
+Let $T_j:=\sum_{f\in\M_j}\Lambda(f)\mu(f+h)$ and
+$T_j(k):=\sum_{f\in\M_j,\,f\equiv-h(k)}\Lambda(f)\mu(f+h)$.  For
+$j\ge\theta n+\lceil c(A+2)\log n\rceil$, the modulus range
+$\deg k<j-\theta n\le\theta'j$ lies inside $\mathrm{FF\text{-}EH}^h_\mu(\theta')$
+at scale $j$ (taking the difference of the cumulative estimates at $j+1$ and
+$j$ bounds the exact-degree piece by $O_A(q^jj^{-A})$).  Hence
+\[
+ \sum_{\deg k<j-\theta n}\Bigl|T_j(k)-\frac{T_j}{\ph(k)}\Bigr|
+   \ \ll_A\ q^j j^{-A}.
+\]
+Replacing $T_j(k)$ by $T_j/\ph(k)$ costs $\ll n q^n n^{-A}$ after summing
+over $j$.  In the remaining coefficient
+\[
+ \sum_{\deg k<j-\theta n}\frac{\mu(k)(\deg k-j)}{\ph(k)}
+\]
+Lemma~\ref{lem:fflem1} with $\rho=j-\theta n\to\infty$ gives
+$\sum_{\deg k\le\rho}\mu(k)\deg k/\ph(k)\to-K_h$ and
+$\sum_{\deg k\le\rho}\mu(k)/\ph(k)=O(q^{-\rho+\varepsilon})$, so the coefficient
+is $-K_h+o(j^{-A})=-\mathfrak S_q(h)+o(j^{-A})$ (here
+$K_h=\mathfrak S_q(h)$ as in step (3) of Theorem~\ref{thm:transfer}).  For
+$j<\theta n+\lceil c(A+2)\log n\rceil$ we use the trivial bound
+$O(n q^j)$, whose sum is $O(nq^{\theta n+O(\log n)})=o(q^n/n^A)$ because
+$\theta<1$.  Therefore
+\[
+ S_2=-\mathfrak S_q(h)\,T_h+O_A(q^n n^{-A}),\qquad
+ T_h:=\sum_{\deg f<n}\Lambda(f)\mu(f+h).
+\]
+
+\emph{(4) Conclusion.}  Adding the steps,
+$\tilde r_h(n)=\mathfrak S_q(h)(X-T_h)+O_A(q^n n^{-A})$.  Bounding
+\[
+ |T_h|\le R:=\sum_{\deg f<n}\Lambda(f)\mu^2(f+h)
+ =\sum_b\mu(b)\sum_{\substack{\deg f<n\\ f\equiv-h\ (b^2)}}\Lambda(f)
+\]
+as in step (5) of Theorem~\ref{thm:transfer} (truncate $b$ at $B_0$, use
+$\mathrm{FF\text{-}EH}(\theta)$ on the discrepancies) gives
+\[
+ R\le X\prod_{P\nmid h}\Bigl(1-\frac1{\ph(P^2)}\Bigr)+o(q^n)
+   =X\,\mathcal A(h)+o(q^n),
+\]
+whence
+$\tilde r_h(n)\ge\mathfrak S_q(h)(1-\mathcal A(h))X+o(q^n)$, which is positive
+for large $n$.  This proves the theorem.
+\end{proof}
+
+The next proposition supplies the input $\mathrm{FF\text{-}EH}^h_\mu(\theta')$.
+
+\begin{proposition}\label{prop:h-twin}
+Fix $\theta'\in(0,\tfrac12)$ and put $\alpha_0:=\theta'/(1-\theta')$.  Let
+$\alpha\in(\alpha_0,1)$ and $0<\tilde\epsilon,\tilde\delta<1/\alpha_0$.  If $q$
+satisfies the Cor.~6.1 threshold
+\[
+ q>\Bigl(p\,\mathcal C\,e\cdot \max\bigl\{1+\tfrac{2+2\alpha+4\tilde\epsilon^{-1}}{1-\alpha},
+   \tfrac{1+\alpha+2\tilde\epsilon^{-1}+2\tilde\delta^{-1}}{1-\alpha}\bigr\}\Bigr)^{2/(1-2\beta)}
+\]
+(with some $0<\beta<\tfrac12$, $\mathcal C=2$), then
+$\mathrm{FF\text{-}EH}^h_\mu(\theta')$ holds for every fixed monic $h$.
+\end{proposition}
+
+\begin{proof}
+Fix $k$ monic with $e=\deg k\le\theta'n$ and $a$ with $(a,k)=1$, $\deg a<e$; put
+\[
+ D(k,a):=\sum_{\substack{x\in\M_n,\ x\equiv a(k)}}\Lambda(x)\mu(x+h)
+   -\frac{1}{\ph(k)}\sum_{\deg x<n}\Lambda(x)\mu(x+h),
+\]
+and split by $j=\deg x$.  We bound the pieces with $j$ below a cutoff trivially
+and the rest by Cor.~6.1.
+
+\emph{Low degrees.}  For $j\le e-1$ there is at most one monic $x\equiv a\ (k)$
+(the monic representative of $a$), and the average term is bounded by
+$n q^j/\ph(k)$; for $j\ge e$ the number of monic $x\in\M_j$ congruent to $a$ is
+at most $q^{j-e}$, and $n q^j/\ph(k)\ll n q^{j-e}$ as $\ph(k)\ge q^{e-1}(q-1)$.
+Hence the contribution of all $j<e+d_0'$ to $D(k,a)$ has absolute value
+\[
+ \le C n\sum_{j<e+d_0'}q^{\max(j-e,0)}\ \ll\ n\,q^{d_0'},
+\]
+where $d_0':=\max\{e/\alpha,\tilde\epsilon e,\tilde\delta\max(e,H)\}$ with
+$H=\deg h$.
+
+\emph{High degrees.}  For $j=e+d'$ with $d_0'\le d'\le n-1-e$ write
+$x=a+kg$ with $g\in\M_{d'}$.  The inner sum is
+\[
+ \sum_{g\in\M_{d'}}\Lambda(a+kg)\,\mu\bigl((a+h)+kg\bigr).
+\]
+Apply Cor.~6.1 with variable $g\in\M_{d'}$, $\Lambda$-form $(a,k)$ ($m=e$,
+$\deg a<e$: $e\le\alpha d'$ because $d'\ge e/\alpha$) and $\mu$-form
+$(a+h,k)$ ($m_1=e$, $k_1=\deg(a+h)\le\max(e,H)$): the conditions
+\[
+ d'\ \ge\ \max\{\tilde\epsilon e,\ \tilde\delta\deg(a+h)\},\qquad k_1\ne d'+e
+\]
+hold by the definition of $d_0'$, except possibly at the single value
+$d'=\deg(a+h)-e$ (if $\deg(a+h)\ge e$).  Cor.~6.1 gives, with
+$c=\beta(1-\alpha)/(2p)$,
+\[
+ \Bigl|\sum_{g\in\M_{d'}}\Lambda(a+kg)\mu(a+h+kg)\Bigr|\ \ll\ q^{d'(1-c)}
+\]
+for all the other $d'\ge d_0'$; the exceptional $d'$ satisfies $d'\le H$, hence
+contributes at most $O(n q^{H})$.  Summing over $d'\ge d_0'$ (dominated by the
+top $d'=n-1-e$) gives
+\[
+ \Bigl|\sum_{j\ge e+d_0'}\cdots\Bigr|\ \ll\ q^{(n-e)(1-c)}+n q^{H}.
+\]
+
+\emph{Summation over $k$.}  Since $e\le\theta'n$ and
+$\theta'=\alpha_0/(1+\alpha_0)$, we have $e/d\le\alpha_0$ where $d=n-e$; choosing
+$c'>0$ so that
+$\tilde\delta,\tilde\epsilon\le(1-c')/\alpha_0$ (possible since
+$\tilde\epsilon,\tilde\delta<1/\alpha_0$) and
+$\alpha\ge\alpha_0/(1-c')$ (possible since $\alpha>\alpha_0$) yields
+$d_0'\le(1-c')d$ for all sufficiently large $n$.  Then
+\[
+ q^{e}\,n q^{d_0'}\ \le\ n q^{\,e+(1-c')(n-e)}
+   \ =\ n q^{\,n-c'(n-e)}\ \le\ n q^{\,n-c'(1-\theta')n}.
+\]
+Summing the low-degree bound over the at most $q^e$ moduli $k$ of degree $e$
+gives $O(n q^{n-c'(1-\theta')n})$, which is $\ll_A q^n/n^A$.  For the high
+degrees,
+\[
+ \sum_{e\le\theta'n}q^{e}\Bigl(q^{(n-e)(1-c)}+nq^{H}\Bigr)
+ \ \ll\ q^{n(1-c(1-\theta'))}+nq^{H+\theta'n}
+ \ =\ o_A(q^n/n^A),
+\]
+because $c(1-\theta')>0$ and $\theta'<1/2$.  Finally the average term is treated
+as before: for $j\ge\max\{1,\tilde\delta H\}$, Cor.~6.1 with variable
+$x\in\M_j$, $\Lambda$-form $(0,1)$ and $\mu$-form $(h,1)$ gives
+$|\sum_{\M_j}\Lambda(x)\mu(x+h)|\ll q^{j(1-c)}$; summing over $j$ (dominated by
+$j=n-1$) and using $\sum_{\deg k\le\theta'n}\ph(k)^{-1}=n^{O(1)}$ gives
+$\sum_{\deg k\le\theta'n}|A(k)|=o(q^n/n^A)$; the finitely many
+$j<\max\{1,\tilde\delta H\}$ are trivially $O(q^{\tilde\delta H})$.  For $k=1$
+one has $D(1,0)=0$ identically.  This proves the proposition.
+\end{proof}
+
+Consequently, with Bagshaw's Theorem~\ref{thm:bagshaw} and the twin transfer
+Theorem~\ref{thm:twin-transfer} (with $\theta+\theta'>1$), for every fixed monic
+$h$ there are infinitely many $f$ with $f$ and $f+h$ both irreducible provided
+that $q$ satisfies both the Bagshaw bound for some
+$\theta<\tfrac12+\tfrac1{38}$ and the threshold of
+Proposition~\ref{prop:h-twin} for $\theta'=1-\theta$ (or slightly larger, so that
+$\theta+\theta'>1$).  Optimising with $\alpha$ just above
+$\theta'/(1-\theta')$ and $\tilde\epsilon,\tilde\delta$ just below
+$1/\alpha_0=(1-\theta')/\theta'$ gives
+\[
+   \theta=0.52336,\qquad \theta'=0.47665,\qquad
+   c'=10^{-7},\quad \alpha=\frac{\alpha_0}{1-c'},\quad
+   \tilde\epsilon=\tilde\delta=\frac{1-2c'}{\alpha_0},
+\]
+with Cor.~6.1 threshold $<212000\,p^2$ (the constant $(2eM)^2=211805$ with
+$M\approx84.653$; the Bagshaw factor at $\theta=0.52336$ is $210399$).  Thus
+the twin-prime theorem holds for $q>212000\,p^2$, improving $685090\,p^2$ by a
+factor $3.2$.
+
+The bound $\tilde\epsilon,\tilde\delta<1/\alpha_0=(1-\theta')/\theta'$ is
+forced by the hypothesis $d\ge\tilde\epsilon m_i$ of the linear-forms theorem
+(Theorem~4.5 of \cite{SS22}) applied to the form $(a+h)+kg$ of modulus degree
+$e$: it keeps $d'_0\le(1-c')d$ at the top degree $e=\theta'n$.  The Goldbach
+setting has $m_1=0$ for its $\mu$-form ($\mu(z)$ with $z$ of degree $d$), so it
+has no such restriction and reaches $75353\,p^2$; improving the twin constant
+towards $75353\,p^2$ would require a linear-forms bound without the
+$\tilde\epsilon$-loss on the modulus degree.
+
+Numerical sanity ($q=3$), $S_d(h)=\sum_{x\in\M_d}\Lambda(x)\mu(x+h)$ relative to
+$q^d$: for $h=1$ the ratios at $d=3,4,5,6$ are $0.111,0.259,0.173,0.107$; for $h=t$
+they are $0.111,0,0.037,0.058$ (cancellation visible).
+
+\begin{thebibliography}{9}
+\bibitem{Bender14} A.~O. Bender, Representing an element in $\mathbb F_q[t]$ as the
+ sum of two irreducibles, \emph{Mathematika} 60 (2014), 166--182; arXiv:0809.4381.
+\bibitem{SS22} W.~Sawin and M.~Shusterman, On the Chowla and twin primes
+ conjectures over $\mathbb F_q[T]$, \emph{Ann.\ of Math.} 196 (2022), 457--506;
+ arXiv:1808.04001.
+\bibitem{HL21} J.-J. Huang and H.~Li, On the connection between the Goldbach
+ conjecture and the Elliott--Halberstam conjecture, in
+ \emph{Combinatorial and Additive Number Theory IV}, Springer Proc.\ Math.\ Stat.\
+ 347 (2021), 323--346; arXiv:2005.03811.
+\bibitem{Cant26} M.~Cantarini, Averages of the diagonal Elliott--Halberstam problem
+ twisted by the M\"obius function, arXiv:2607.09110 (2026).
+\bibitem{MV17} M.~R. Murty and A.~Vatwani, Twin primes and the parity problem, \emph{J.\ Number Theory} 180 (2017), 643--659.
+\bibitem{Bag18} C.~Bagshaw, Bilinear Kloosterman sums in function fields and the
+ distribution of irreducible polynomials, arXiv:2401.10399 (2024).
+\end{thebibliography}
+
+\end{document}

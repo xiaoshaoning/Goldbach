@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Goldbach and twin primes over F_q[t] and Z: theorems, gaps, enforcers, and Lean verification"
+type: software
+authors:
+  - family-names: Xiao
+    given-names: Shaoning
+    email: xiaoshaoning@foxmail.com
+repository-code: "https://github.com/xiaoshaoning/Goldbach"
+license: "No license specified"
+date-released: "2026-12-16"
+version: "0.1.0"
