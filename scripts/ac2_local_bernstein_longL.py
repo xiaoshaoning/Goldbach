@@ -24,6 +24,9 @@ def main():
     ap.add_argument('--centers', type=float, nargs='+',
                     default=[1000.0, 10000.0, 50000.0, 100000.0])
     ap.add_argument('--dl', type=float, default=0.02)
+    ap.add_argument('--nrandom', type=int, default=0)
+    ap.add_argument('--seed', type=int, default=2026)
+    ap.add_argument('--lmax', type=float, default=100000.0)
     args = ap.parse_args()
     with open(args.cache, 'rb') as fh:
         cache = pickle.load(fh)
@@ -32,6 +35,10 @@ def main():
     n = len(grp.keys)
     key = (q, float(args.Tmax), float(args.step), int(args.dps))
     zs = [np.array([g for g in zs if abs(g) <= args.T]) for zs in cache[key]]
+    centers = list(args.centers)
+    if args.nrandom > 0:
+        rng = np.random.default_rng(args.seed)
+        centers = rng.uniform(1000.0, args.lmax, size=args.nrandom).tolist()
     for sh in args.shells:
         a, b = [float(x) for x in sh.split(',')]
         pairs = []
@@ -52,7 +59,7 @@ def main():
                     Ddiag += float(np.sum(w * w))
         worst = 0.0
         ratios = []
-        for L0 in args.centers:
+        for L0 in centers:
             half = 0.5 / b
             npts = max(3, int(round(2 * half / args.dl)) + 1)
             Ls = np.linspace(L0 - half, L0 + half, npts)

@@ -1022,3 +1022,5 @@ AC2 MGF LEAN (latest): added Lean ac2_mgf_max_bound; deterministic MGF->max brid
 AC2 LOCAL BERNSTEIN LONG L (latest): L centers <=1e5 q43; max/(b*localavg)<=1.031; localavg/Ddiag .965-1.072; supports local Bernstein + long-L equidistribution architecture. Finite diagnostic only.
 
 AC2 FREQUENCY COINCIDENCE (latest): per-pair shell frequencies repeated ~1% mult2, Dlong/Ddiag~1.024; dense near-spacings need exponential-sum control. Finite diagnostic only.
+
+AC2 LOCAL AVG DISTRIBUTION (latest): 20 random large-L centers q43; localavg/Ddiag .93-1.22, Bernstein<=1.068; no huge spike. Finite diagnostic only.

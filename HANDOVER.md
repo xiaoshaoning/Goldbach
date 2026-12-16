@@ -707,3 +707,5 @@ the folder to a local disk first, or run
    Local Bernstein at large L matches Ddiag within 7%, constant ~1.
 
    Frequency coincidence probe: exact repeats rare 1%, Dlong/Ddiag~1.024.
+
+   Random-center local averages 20 samples; max 1.22 Ddiag.

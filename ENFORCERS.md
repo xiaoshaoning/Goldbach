@@ -226,3 +226,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `lean/Goldbach/AC2RatioBound.lean` | added deterministic `ac2_mgf_max_bound` (MGF bound implies z_a <= (log N + C t^2)/t) | lake env lean exits 0 |
 | `scripts/ac2_local_bernstein_longL.py` | local Bernstein at L centers up to1e5 q43; max/(b*localavg)<=1.031, localavg/Ddiag .965-1.072 | finite diagnostic pass |
 | `scripts/ac2_frequency_coincidence_probe.py` | per-pair frequency duplicates q43 T100; ~1% repeated mult2, Dlong/Ddiag 1.024-1.025 | finite diagnostic pass |
+| `scripts/ac2_local_bernstein_longL.py` | extended --nrandom; 20 centers q43 shells; worst localavg/Ddiag 1.222, Bernstein<=1.068 | finite diagnostic pass |

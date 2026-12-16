@@ -27,3 +27,19 @@ Findings:
   differences) and uniformity in q/T.
 
 Finite diagnostic only; no proof.
+
+## Random-center local-average distribution (20 centers)
+
+Extended `scripts/ac2_local_bernstein_longL.py` with `--nrandom`;
+q=43, T=100, 20 centers uniform in [1000,100000], dl=0.05:
+
+| shell | worst max/(b*localavg) | localavg/Ddiag min | max |
+|---|---:|---:|---:|
+| (0.5,1] | 1.068 | 0.967 | 1.222 |
+| (1,2] | 0.523 | 0.944 | 1.113 |
+| (2,4] | 0.263 | 0.929 | 1.098 |
+
+The local Bernstein constant remains <=1.07, and local averages vary by
+about -7% to +22% relative to Ddiag across large-L centers.  No large
+sporadic local-average spike appears among 20 random centers; deterministic
+uniform control of local averages remains the analytic gap.
