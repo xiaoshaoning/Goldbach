@@ -86,3 +86,100 @@ behavior but cannot bound Betti numbers.
 - Both remain genuine open targets; the next realistic step is either a
   restricted-range theorem (e.g. bounded `D`/`L`, already proved) or a
   new high-moment/large-values bound with explicit exceptional sets.
+
+## 3. Morse/Lefschetz stratification attempts
+
+### What can be said
+- The full discriminant complement of monic degree-`d` polynomials is the
+  classifying space of the braid group `B_d` (unordered configuration
+  space `Conf_d(C)`).  The sign/Kummer local system corresponds to the
+  sign representation of `S_d`/braid parity.
+- The fixed-low-coefficient slice is cut by `d-D` coordinate hyperplanes,
+  not generic linear hyperplanes.  Generic affine Lefschetz for
+  complements does not apply to coordinate slices; no uniform cell
+  decomposition with `poly(d)` critical cells is known.
+- Fox--Neuwirth cell decompositions of configuration spaces have cell
+  counts growing with `d` (permutation/composition data), not
+  polynomial; restricting to sign-isotypic cohomology may reduce ranks,
+  but no theorem gives `poly(d)` critical cells on the coordinate slice.
+- Generic discriminant/hypersurface Betti bounds remain `O(d^D)` and are
+  sharp in generic families; special coordinate slices could in principle
+  have smaller Betti numbers, but no Morse/Lefschetz calculation proves it.
+
+**Verdict:** a polynomial stratification is not available from standard
+Lefschetz/Morse results; it would require a new theorem about coordinate
+slices of the discriminant complement.
+
+## 4. Uniform vanishing beyond a small degree range: Artin vanishing
+
+There is one rigorous, standard vanishing result that applies immediately:
+
+For fixed `D`, `U_D` is a smooth affine `F_q`-scheme of dimension `D`
+(an open subset of affine coefficient space) and `L_chi` is a lisse
+rank-one sheaf on `U_D`.  The shifted sheaf `L_chi[D]` is perverse, so
+Artin affine vanishing gives
+\[
+  H_c^i(U_D, L_\chi)=0 \qquad\text{for } i<D.
+\]
+Equivalently, by Poincaré duality (for lisse `L_chi`),
+\[
+  H^j(U_D, L_\chi)=0 \qquad\text{for } j>D.
+\]
+Thus only the **middle-to-top range**
+\[
+  D\le i\le 2D,\qquad 0\le j\le D
+\]
+can contribute to the trace.  This halves the cohomological degree range
+uniformly for every `D`, with no Betti assumption.
+
+It does **not** yet bound the dimensions in the remaining `D+1` degrees
+`i=D,...,2D`; in particular high-degree groups carry Frobenius weight
+`q^{i/2}`, and cancelling them requires stronger vanishing, purity/
+self-duality pairing, or direct Euler-trace cancellation.
+
+## 5. Direct cancellation of the alternating Euler trace
+
+Even with huge Betti numbers, T1/T2 only needs the alternating Frobenius
+trace
+\[
+  S_D = \sum_{i=D}^{2D} (-1)^i
+    \operatorname{tr}\bigl(\Frob_q\mid H_c^i(U_D,L_\chi)\bigr)
+\]
+to be `<< q^{D/2} d^C`.  By Deligne purity the `i`-th term is bounded by
+`b_i q^{i/2}`; for `i>D` this is larger than the target unless either:
+- the `b_i` for high `i` are small (Betti decay/vanishing), or
+- there is cancellation between different degrees and/or Frobenius
+  eigenvalues.
+
+Possible sources of cancellation:
+- Poincaré duality relates `H_c^i` to `H^{2D-i}`; since `L_chi` is
+  self-dual (quadratic), one can compare Frobenius traces in complementary
+  degrees.  However over `F_q` the trace sum is not forced to vanish by
+  duality alone; no degree-pairing identity gives `<< q^{D/2}`.
+- The discriminant double cover has a deck involution; `L_chi` is the
+  anti-invariant eigenspace, and the alternating trace equals the
+  difference of traces on the double cover and base.  No vanishing beyond
+  the standard Betti bounds follows.
+- Lefschetz fixed-point/trace formula relates the sum to the point count
+  of the discriminant cover; that is exactly the original `S_D` problem,
+  not a simplification.
+
+Thus direct Euler-trace cancellation is equivalent to the desired
+analytic estimate; no new independent mechanism was found.
+
+## 6. Updated verdict
+
+- **Morse/Lefschetz polynomial stratification:** open, no standard theorem.
+- **Uniform vanishing:** a real partial theorem is now recorded: Artin
+  affine vanishing gives `H_c^i=0` for `i<D` (and `H^j=0` for `j>D`),
+  leaving only `D+1` degrees `i=D,...,2D`.  No vanishing in the remaining
+  middle/top range is known.
+- **Direct alternating trace cancellation:** equivalent to T1/T2; possible
+  duality/deck involution observations do not yet provide a bound.
+
+The next meaningful steps would be either:
+1. a sharper perverse-sheaf vanishing theorem for this specific
+   discriminant/Kummer sheaf (e.g. vanishing of many middle groups);
+2. a Frobenius weight cancellation theorem across `i=D,...,2D`;
+3. a Morse/Lefschetz theorem for coordinate slices reducing Betti counts
+   to polynomial in `d`.

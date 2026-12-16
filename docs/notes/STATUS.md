@@ -677,3 +677,5 @@ ROUTES1-4 FURTHER (latest): `ROUTES_1_4_FURTHER_ATTEMPTS.md`; refactored ff_witt
 
 L4/BETTI FURTHER (latest): `L4_AND_BETTI_ATTEMPTS.md`: fourth moment exact four-character/residue energy; finite probes Gaussian-like kurtosis1.5-3.3, small tails, no heavy peaks; fourth moment alone cannot give L∞; uniform Betti requires new Morse/Lefschetz/vanishing theorem; full Config_d/braid cohomology not uniformly bounded and coordinate slices non-generic.
 
+MORSE/VANISHING/EULER ATTEMPTS (latest): appended to L4_AND_BETTI_ATTEMPTS §3-5. Key rigorous partial result: U_D smooth affine dim D, L_chi lisse rank1, so Artin vanishing gives H_c^i(U_D,L_chi)=0 for i<D and H^j=0 for j>D; only i=D..2D remain. No Morse poly(d) stratification, no further middle vanishing, no independent alternating-trace cancellation; duality/deck involution do not bound.
+

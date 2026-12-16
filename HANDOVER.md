@@ -383,3 +383,4 @@ the folder to a local disk first, or run
    Added ROUTE1_FURTHER_ANALYSIS.md: boundary axes leave central d^{min(D,L)} barrier; next uniform Betti/4th moment.
    Continued routes1-4: fourth-moment probe near Gaussian; uniform Betti/monodromy/averaged transfer assessed.
    Added L4_AND_BETTI_ATTEMPTS.md; fourth-moment tails and uniform Betti analysis.
+   Appended Morse/vanishing/Euler analysis: Artin vanishing i<D recorded; remaining gaps.
