@@ -46,6 +46,8 @@ Research repository by **Shaoning Xiao** (<xiaoshaoning@foxmail.com>).
   - `CohomologyFrobenius.lean` — twisted Euler-product/crosscut identity,
     twisted shift eigenvalue relation, `D T_p = p T_p D`, and `T_p²=0` in
     the squarefree exterior sector.
+  - `FullClaims.lean` — rational threshold/gcd implications and exact-degree
+    `R` arithmetic.
 - `data/` — generated numerical data (git-ignored in the public snapshot;
   regenerate with the scripts).
 - `refs/` — third-party source papers/texts used during research (not
@@ -82,6 +84,7 @@ lake env lean D:/math/Goldbach/lean/Goldbach/PaperSkeleton.lean
 lake env lean D:/math/Goldbach/lean/Goldbach/Arguments.lean
 lake env lean D:/math/Goldbach/lean/Goldbach/GaloisResults.lean
 lake env lean D:/math/Goldbach/lean/Goldbach/CohomologyFrobenius.lean
+lake env lean D:/math/Goldbach/lean/Goldbach/FullClaims.lean
 ```
 
 ## Verification status

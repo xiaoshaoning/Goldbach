@@ -1,0 +1,65 @@
+# Lean claim audit for `goldbach_full`
+
+Requirement: every project-original statement in `goldbach_full` should be
+Lean-verified, leaving only analytic conditions/cited inputs.
+
+## Current Lean-verified deterministic claims
+
+| Paper claim/step | Lean theorem(s) | File |
+|---|---|---|
+| Incidence model `S2=pair sum = D+OffPair` | `S2_eq_pair_sum`, `S2_eq_D_add_OffPair` | Deterministic.lean |
+| Random-sign expectation `E S2 = D` | `sum_signed_S2_eq_card_mul_D` | Deterministic.lean |
+| Pointwise `(AB*)` => `S2 <= C D` | `S2_le_of_pointwise` | Deterministic.lean |
+| Transfer positivity | `positivity_of_transfer`, `transfer_positivity` | PaperSkeleton/Arguments |
+| Goldbach/twin existence from positive weighted sum / transfer | `goldbach_of_positive_weighted_sum`, `goldbach_from_transfer`, `twin_of_positive_weighted_sum`, `twin_from_transfer` | Arguments.lean |
+| QY fraction equality parameterization | `qy_fraction_parameterization` | PaperSkeleton/Arguments |
+| Determinant gcd split `gcd(k,d)|h` | `gcd_dvd_shift_of_det`, `determinant_gcd_split` | PaperSkeleton/Arguments |
+| Exact-degree rational `R=112` | `exact_degree_factor_112`, `worst_case_R_actual` | PaperSkeleton/GaloisResults |
+| Exact-degree E1/E2 sum `56/19`, divide by `1/38` ->112 | `worst_case_R_from_E_bounds` | FullClaims.lean |
+| Required gcd saving `29/100` | `gcd_required_of_R_le_5049_50`, `gcd_saving_required`, `gcd_29_100_gives_R_10098` | FullClaims/GaloisResults |
+| `R=101` insufficient; `R=5049/50` sufficient rational check | `threshold_R101_too_large`, `threshold_R_5049_50_sufficient`, `rational_threshold_75353` | FullClaims/GaloisResults |
+| Residual prime counts `4497+13+2+1+1+1=4515` | `residual_prime_counts`, `residual_total_4515` | Arguments.lean |
+| Abelian cyclotomic conjugacy classes are singletons | `conjugacy_trivial_of_commGroup` | GaloisResults.lean |
+| Finite twisted Euler product `∏(1-χ(p))=Σμ(d)χ(d)` | `twisted_euler_product_finite` | CohomologyFrobenius.lean |
+| Twisted shift eigenvalue relation | `crosscut_shift_eigen` | CohomologyFrobenius.lean |
+| `D T_p = p T_p D` | `D_shift_comm` | CohomologyFrobenius.lean |
+| `T_p^2=0` in squarefree exterior sector | `shift_twice_zero` | CohomologyFrobenius.lean |
+| Final positivity/error step of transfers | `positivity_of_transfer` | PaperSkeleton.lean |
+
+## Project-original analytic statements not yet formalized in Lean
+
+These are genuine analytic arguments/results of the paper, not external
+conditions. Formalizing them in Lean would require substantial developments
+(complex analysis/Euler products over F_q[t], etale cohomology/Deligne
+purity, analytic number theory estimates):
+
+1. **Euler-product lemmas FF-Lemmas 1--3** (Appendix A): infinite Euler
+   products and holomorphic continuation estimates.
+2. **FF transfer identifications** (Theorem 2.2 proof): prime-power
+   contribution, truncation tail, Cauchy--Schwarz error estimate, evaluation
+   of `S1`, `S2` decomposition from FF-EH/FF-dEH.
+3. **Twin FF-EH^h_mu proposition** (Appendix B): degree slicing and
+   application of SS22 Cor. 6.1; relies on cited SS22 analytic input.
+4. **Short/long-divisor slicing** (Appendix C): analytic q-condition,
+   summation estimates and power saving for FF-dEH.
+5. **Exact-degree discriminant-radical bound** (Appendix D): polynomial
+   Wronskian degree and radical/gcd manipulation; only rational specialization
+   is Lean-verified, not the polynomial-degree proof.
+6. **Cohomology crosscut infinite Euler products**:
+   `rho_s(V)=1/zeta(s)` and `rho_{s,chi}=1/L(s,chi)` are infinite products;
+   Lean verifies the finite twisted Euler-product identity only.
+7. **Uniqueness/nonexistence statements** (no finite-dimensional Galois trace
+   for mu, no finite-conductor pure sheaf, no small-model/Betti bound,
+   small-model obstruction under tensor geometry): meta-mathematical/no-go
+   claims, not formalizable without a full formalization of the relevant
+   categories/analytic bounds.
+8. **Cited external theorems** (SS22, Bagshaw, KLM, GRH, Li--Liu, Alpoge--
+   Furman): conditions/external inputs, explicitly excluded from Lean proof.
+
+## Verdict
+
+All deterministic algebraic, combinatorial, rational-arithmetic and final
+inference steps are Lean-verified. The analytic theorems and no-go statements
+listed above are not currently Lean-proved; they cannot honestly be marked
+as machine-verified. A complete Lean formalization of the paper's analytic
+core would be a major separate formalization project.

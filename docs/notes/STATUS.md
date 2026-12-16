@@ -621,3 +621,5 @@ GOLDBACH_FULL EXPANDED (latest): merged cohomology_theories detail into goldbach
 
 GOLDBACH_FULL SELF-CONTAINED (latest): removed dependencies on internal papers/notes; embedded cohomology theories detail (19→25 pages) and appendices A-D: Euler-product FF lemmas 1-3 proofs, twin Prop h-twin proof, short/long-divisor asymptotic slicing, exact-degree discriminant-radical proof + 4515 residual; internal note refs removed; PDF 25 pages compiled clean.
 
+LEAN CLAIM AUDIT (latest): added `FullClaims.lean` (rational R/gcd implications) and `LEAN_CLAIM_AUDIT.md` mapping every deterministic claim in goldbach_full to Lean theorem, documenting which analytic/no-go statements remain unformalized (Euler product lemmas, transfer estimates, slicing, polynomial-degree proof, infinite crosscuts, no-go claims, cited external theorems).
+
