@@ -639,3 +639,5 @@ STEP2 FAMILY COMPLEX PROBE (latest): scripts/ff_family_complex_probe.py computes
 
 STEP3 GLUED COMPLEX PROBE (latest): scripts/ff_glued_complex_probe.py tests naive glued poset (h,g) with strict divisor incidence; matches S(Q) only 2/9 cases F_3[t] (mismatches 7; e.g. Q=t^3,D=3 chi 308 vs -3); compatibility variant also fails (92 vs -3). Empty H_-1 and intersection correction terms missing; need Cech/Mayer-Vietoris bicomplex for valid cross-h gluing.
 
+STEP4 CONDUCTOR PROBE (latest): scripts/ff_witt_conductor_probe.py computes K_L-coset projection/exact-conductor residual of B_L. Results p3/p5: L=2 condL/rmsB~0.58(p3),0.45(p5); L=3 ~0.97-1.0 (p3),0.995-1 (p5); L=4 p3 ~0.78-0.91. Top conductor dominates; conductor truncation fails; need direct high-conductor Artin-Schreier-Witt bound uniform in L.
+

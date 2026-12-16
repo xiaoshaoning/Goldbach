@@ -363,3 +363,4 @@ the folder to a local disk first, or run
    Reorganized entry around MACHINERY.md; implemented/local-complex step1 Python+Lean.
    Step2: added ff_family_complex_probe.py and recorded finite chain/homology/Euler compression ratios.
    Step3: added ff_glued_complex_probe.py; naive glued complex fails Euler preservation; Cech/MV correction needed.
+   Step4: added ff_witt_conductor_probe.py; top-conductor dominates, truncation fails.

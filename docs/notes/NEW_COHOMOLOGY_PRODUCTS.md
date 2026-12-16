@@ -254,3 +254,34 @@ This is a sharper negative result: the family direct sum is the correct
 Euler model; any cross-`h` compression must keep track of intersection
 terms, e.g. via a Čech/Mayer--Vietoris bicomplex rather than simple poset
 identification.
+
+
+## 9. Step 4: conductor stratification of the Witt-character layer
+
+`scripts/ff_witt_conductor_probe.py` computes the scalar-line function
+`B_L(u)` on `U_L=1+tF_p[t]/t^L` from the t-adic Möbius residues, and
+projects onto characters trivial on
+`K_L={1+a t^{L-1}}`: by Fourier orthogonality this projection is simply the
+`K_L`-coset average of `B_L`.  The residual is the exact-conductor-`L`
+layer.
+
+Finite results (`p=3, d<=7, L=2,3,4`; `p=5, d<=4, L=2,3`):
+- `L=2`: conductor-2 residual is ~0.577 of the total RMS (p=3) and ~0.447
+  (p=5); the trivial/`U_1` part is significant because `|U_2|` is small.
+- `L=3`: conductor-3 residual is ~0.966-1.000 (p=3) and ~0.995-0.999
+  (p=5) of the total RMS: almost all of `B_L` comes from the top conductor
+  layer.
+- `L=4` (p=3): residual is ~0.776-0.908 of total RMS; still dominant.
+
+Thus:
+1. the conductor tower does not give a useful truncation: for `L>=3` the
+   exact top-conductor characters carry almost all of the RMS;
+2. Plancherel/L² recursion through `K_L` reduces the problem to a
+   high-conductor term of essentially the same size, not to a bounded/low
+   conductor sum;
+3. a proof of the uniform average must control the top layer directly
+   (e.g. via Artin-Schreier-Witt monodromy/sheaf bounds uniform in `L`),
+   rather than truncating the conductor.
+
+This is consistent with the earlier observation that the truncated
+logarithm only helps for `L<=p` (and even there top conductor dominates).
