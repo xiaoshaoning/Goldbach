@@ -211,3 +211,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_ed_ratio_probe.py` | dense logx E/D, C/D q=43,47,53 T=100; logx5 E/D 6.6-9.7, logx>=10 1.38-3.30 | finite diagnostic pass |
 | `scripts/ac2_c_interference_probe.py` | C_q offset decomposition q=43,47,53 T=100; top1 4-7%, top5 18-32%, eff d ~25-39 | finite diagnostic pass |
 | `scripts/ac2_rms_short_probe.py` | short-height E/(phi^2T) q=29..53 T=5..100; avg1.4-5.1 max10.1, maxdev/G avg .92-1.30 | finite diagnostic pass |
+| `scripts/ac2_fourier_truncation_probe.py` | Fourier truncation of D,E,C q=43,47,53 T=100; |xi|<=1 within few%, |xi|<=2 <1% error | finite diagnostic pass |

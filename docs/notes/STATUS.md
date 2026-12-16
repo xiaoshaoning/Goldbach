@@ -992,3 +992,5 @@ AC2 E/D RATIO (latest): logx5 E/D 6.6-9.7 coherent, logx>=10 1.38-3.30; finite s
 AC2 C INTERFERENCE DECOMP (latest): C_q spread over many offsets d (top5 18-32%, effective 25-39); no sparse/conjugate reduction; collective Type III. Finite diagnostic only.
 
 AC2 RMS SHORT (latest): E/(phi^2T) avg1.4-5.1 max10.1 down to T=5, maxdev/G avg .92-1.30; RMS/Gaussian target holds short-height; analytic proof open. Finite diagnostic only.
+
+AC2 FOURIER TRUNCATION (latest): |xi|<=1 captures D/E/C within few%, |xi|<=2 <1%; can truncate Fourier proof target. Finite diagnostic only.

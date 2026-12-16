@@ -677,3 +677,5 @@ the folder to a local disk first, or run
    Decomposed C_q by character offset; spread over many offsets.
 
    Verified RMS target and Gaussian ratio in short-height q>>T cached scan.
+
+   Truncation probe: |xi|<=1-2 captures D/E/C; truncation viable for proof.
