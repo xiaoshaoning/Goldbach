@@ -633,3 +633,5 @@ the folder to a local disk first, or run
    Recorded L1 target and T-scaling; added Lean triangle bound ac2_ratio_l1_bound.
 
    Added DFT structure probe: F_a is DFT of A_s; logx25 partial phase coherence, logx100 random-like.
+
+   Added autocorrelation/DFT maximal bound probe and target; bound tight and sumR_norm O(1).
