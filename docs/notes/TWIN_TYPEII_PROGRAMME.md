@@ -309,3 +309,20 @@ but it no longer shows an obvious persistent O(N) main term; this is
 consistent with the actual smoothed sum having `o(N)` main cancellation
 not captured by the simple finite model.  Residual `Qr/N` also decreases
 in several cases.
+
+## N=160000 scaling check (step 1 update)
+
+Extending `qy_large_scaling_probe.py` to N=160000:
+- K=80: `T3W/N=1.056`, `main/N=1.077`, `Qr/N=4.651e4`;
+- K=160: `T3W/N=1.363`, `main/N=1.466`, `Qr/N=1.763e4`;
+- K=320: `T3W/N=-0.930`, `main/N=-0.852`, `Qr/N=7.593e3`;
+- K=640: `T3W/N=-2.753`, `main/N=-2.688`, `Qr/N=8.714e3`.
+Residual signed/abs remains `<5e-5`, residual `Qr/N` ~80-580.
+
+The normalized main term is **not monotonically decaying**: it changes
+sign with `K` (positive for K=80,160; negative for K=320,640) and is
+O(1) with no clear `o(1)` trend.  The earlier decrease from N=20k to 80k
+was therefore not a stable asymptotic decay; it reflects truncation/
+boundary fluctuations of the simplified finite model.  The true smoothed
+`W` normalization is essential before drawing conclusions about the QY
+main term.  Residual signed cancellation remains very strong, however.

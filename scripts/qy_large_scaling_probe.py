@@ -12,7 +12,7 @@ S = {77, 91, 119, 1001, 1309, 1547, 17017}
 
 
 def main():
-    for N in [40000, 80000]:
+    for N in [160000]:
         h = 2; U = V = 5; Z = 3; rho = 0.5
         P1 = [5, 7]; P2 = [11, 13, 17]
         V1 = sum(1.0 / p for p in P1); V2 = sum(1.0 / p for p in P2)
@@ -80,7 +80,7 @@ def main():
         main_idx = [i for i, a in enumerate(names) if a in S]
         rem_idx = [i for i, a in enumerate(names) if a not in S]
         print(f"\n=== N={N}, maxr={maxr} ===")
-        for K in [80, 160, 320]:
+        for K in [80, 160, 320, 640]:
             Uarr = [0.0] * (N + 1); Uabs = [0.0] * (N + 1)
             for n in range(2, N + 1):
                 for d in divisors(n):

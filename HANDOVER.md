@@ -487,3 +487,5 @@ the folder to a local disk first, or run
    Entry-by-entry QY analysis: dominant a=77,91,119 same sign, no cancellation; shifted modulus lcm(d,k) obstruction.
 
    Large-N QY scaling shows main/N decreasing strongly; residual cancellation very strong.
+
+   N=160k QY main/N oscillates with K; simplified model not asymptotically decaying; need actual W smoothing.
