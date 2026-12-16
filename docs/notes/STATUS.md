@@ -778,3 +778,5 @@ LEAN TWIN THRESHOLD (latest): lean/Goldbach/TwinThreshold.lean compiled; proves 
 PAPER/ENFORCER SYNC + TWIN LIMIT (latest): papers/PDFs updated 212000->211540 with new params c'=1e-6; all enforcers + all Lean files pass. Prop7.1 parameter optimum ~211530; further twin improvement requires removing SS22 Thm4.5 eps<1/alpha0 constraint. Goldbach residual 4515 unchanged.
 
 GCD-SAVING ATTACK (latest): ff_gcd_saving_probe.py at n190 worst ratios requires gcd degree>=55.1; random F3 gcd degrees avg3.05 max14 min0 => no uniform 0.29n gcd saving; residual4515 not removable by pointwise common-factor degree bookkeeping.
+
+AVERAGED S2 CHARACTER ROUTE (latest): new note AVERAGED_S2_CHARACTER_ATTEMPT.md derives exact Dirichlet-character expansion; T_F(k) char sum; diagonal controlled by TChar |C_k(chi)|<=q^{n/2+o}; cross needs Kuznetsov/large-sieve cancellation. Twisted Lambda x mu correlation not covered by SS22; no proof. Clean two-part target.
