@@ -515,3 +515,5 @@ the folder to a local disk first, or run
    Ratio-coefficient profile: nonprincipal A_s apparent O(T) scale; sufficient bound |A_s|<<T log^C would close C2strong via Parseval.
 
    A_s T-scaling supports O(T log^C); family explicit-formula reduction to AP prime-pair.
+
+   L2/K Frobenius probe: sufficient target ||K||_F^2<<T^2 log^C gives AC2 max_a; finite support, proof open.

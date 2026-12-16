@@ -830,3 +830,5 @@ AC2 RATIO-CHAR DECOMPOSITION (latest): F_a=Σ_s χ_s(a)A_s; A0=avg, variation no
 AC2 RATIO PROFILE (latest): A0~phi*T; nonprincipal |A_s|~O(T log^C) finite (max60 at q11 T30). If |A_s|<<T log^C, Parseval gives max_a<=phi T log^C -> C2strong! Target: uniform ratio-family coefficient bound; explicit formula gives twisted congruence prime-pair sum.
 
 AC2 RATIO T-SCALING (latest): max nonprincipal |A_s|/T O1 (q11 up to2.36), /(T log(qT))<=0.44; supports O(T log^C). Explicit formula reduces A_s to complete-family averaged short-window prime-pair in AP congruence mn=1 mod q; parity-sensitive, no proof.
+
+AC2 L2/K FROBENIUS TARGET (latest): ||A_non||2/(sqrtφ T logqT)<=.31; ||K||F2/(T²log²qT)<=.42. Bound ||K||F2<<T²log^C implies max_a<=√φ||A||2<=φTlog^{C/2} -> C2strong! Sufficient target clean; zero-pair energy proof still missing. Pause finite AC2.

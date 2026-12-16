@@ -299,3 +299,47 @@ family rather than controlled for a single `a`.
 
 No proof of the `A_s` bound was obtained; the finite T-scaling supports
 the size, and the exact family reduction identifies the analytic target.
+
+## L2 norm of `A_s` and `K` Frobenius bound (steps 1-4)
+
+`ac2_ratio_l2_probe.py` computes `||A_non||_2` and the Frobenius
+energies of `K`:
+- q=5,T=30,logx=10: `||A_non||2=18.8`,
+  `||A_non||2/(sqrt(phi)T)=0.313`,
+  `/(sqrt(phi)T log(qT))=0.062`;
+  `||K||_F^2=1.552e3`, diag2 `1.309e3`, off2 `242`;
+- q=7,T=30,logx=10: `28.3`, ratios `0.385/0.072`;
+  `||K||_F^2=4.879e3`, diag2 `3.855e3`, off2 `1.024e3`;
+- q=11,T=30,logx=10: `98.3`, ratios `1.036/0.179`;
+  `||K||_F^2=1.266e4`, diag2 `7.759e3`, off2 `4.904e3`.
+Across q=5,7,11 and T=10..30, `||A_non||2/(sqrt(phi)T log(qT))`
+is `0.02-0.31`; `||K||_F^2/(T^2 log^2(qT))` is `0.07-0.42`.
+Thus finite data support the stronger-looking sufficient norm bound
+\[
+  ||K||_F^2 \ll T^2 \log^C(qT)
+\]
+(for C~2 in the tested range).
+
+**Consequence.** Since
+`A_s=sum_i K_{i,i+s}`, Cauchy gives
+`sum_s |A_s|^2 <= phi(q) sum_{i,j}|K_{ij}|^2 = phi(q)||K||_F^2`.
+Hence
+\[
+  \max_a |F_{q,a}|\le \sqrt{\phi(q)}||A||_2
+  \le \phi(q)||K||_F
+  \ll \phi(q) T \log^{C/2}(qT),
+\]
+which is exactly the `C2^strong` scale up to logs!  So a bound on the
+Frobenius norm `||K||_F` suffices for AC2; it may be easier than
+pointwise `A_s`.
+
+**Analytic status.** `||K||_F^2` is an energy of zero-pair kernels across
+all character pairs; diagonal part is same-character zero-pair energy,
+off-diagonal part cross-character energy.  Bounding it requires
+zero-pair repulsion/energy estimates (Montgomery-type/Gallagher), still
+not available unconditionally.  The exact family explicit-formula moment
+route is the same parity-sensitive target; no proof obtained.
+
+**Decision.** Record `||K||_F^2<<T^2 log^C(qT)` as the current clean
+sufficient AC2 target.  Pause finite AC2 tuning; pivot if no new
+zero-pair energy theorem appears.
