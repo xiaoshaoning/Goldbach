@@ -73,3 +73,17 @@ Findings:
 - Thus `D_q` stays within a factor ~0.65-1.55 of the phase-free diagonal
   bound in the tested logx range, but the interference is not uniformly
   negligible and requires an oscillatory/character estimate.
+
+## Empirical zero-density check for the D_diag bound
+
+`scripts/ac2_zero_density_check.py` (cached q=29..53, T=100) bins zeros in
+unit height intervals:
+
+| q range | log(qT) | max zeros per unit interval | avg per occupied interval | max/log(qT) |
+|---|---:|---:|---:|---:|
+| 29..53 | 7.97-8.58 | 2 | 1.03-1.05 | 0.233-0.251 |
+
+The empirical count per unit interval is far below the conservative
+`O(log(qT))` bound (in fact max=2 in the tested range), confirming that the
+zero-counting bound `Ddiag << phi^2 T log^2(qT)` has ample room.  (The
+total zero count per character is ~T log(qT)/(2*pi)-type, as expected.)

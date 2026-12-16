@@ -689,3 +689,5 @@ the folder to a local disk first, or run
    Dense logx shell probe: small-L shell norms can be >>D; asymptotic only at large L.
 
    Wide logx scan 5..1000: no larger resonances; logx0 coherent artifact.
+
+   Empirical zero-density check supports Ddiag zero-count bound.
