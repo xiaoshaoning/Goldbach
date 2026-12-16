@@ -131,3 +131,62 @@ If this route stalls, fall back to the twin two-form slicing variant
 (remove SS22 Thm 4.5 `epsilon,delta<1/alpha0` via fixed-`h` change of
 variables) or to the independent Z-side Twin Type II / AC2 / residual
 fixed-`q` problems.
+
+## Extended TChar probe (step 1)
+
+`ff_tchar_probe.py` extended to larger cases:
+- `p=3,n=6,e=3`: `max|C|/q^{n/2}=2.455`,
+  `|T_F|/q^{(n-e)/2}=0.770`, `diag=47.654`, `cross=-31.654`;
+- `p=3,n=7,e=3`: `max|C|/q^{n/2}=2.532`,
+  `|T_F|=0.111 q^{(n-e)/2}`, `diag=174.077`, `cross=-173.077`;
+- `p=5,n=5,e=2`: `max|C|/q^{n/2}=1.645`,
+  `|T_F|=0.716 q^{(n-e)/2}`, `diag=105.208`, `cross=-41.208`.
+Thus `max|C|/q^{n/2}` is slowly growing in these small cases
+(`1.32 -> 2.53` as `n=5 -> 7` at p=3) but still of moderate size;
+finite data do not yet refute `TChar` or establish the exact growth.
+Cross terms remain large and negative in the large-overlap cases,
+confirming the necessity of phase cancellation.
+
+## Twisted Vaughan/Weil attempt (step 2)
+
+Using the FF identity `mu(f)=-sum_{d|f,d<f} mu(d)` (Möbius inversion of
+`sum_{d|f}mu(d)=delta_{f=1}`) with a hyperbola split on `deg d` gives
+bilinear decompositions of
+`C_k(chi)=sum_x chi(x) Lambda(x) mu(F-x)`.
+The multiplicative character gives factors `chi(c)` on divisors, and the
+remaining inner sum is still a product/linear-form character sum with
+conductor `deg k~n/2`.  Splitting does not remove the character twist nor
+produce a form covered by SS22 Cor. 6.1; it merely reorganizes `C_k`
+into twisted Type II/III sums.  No Weil/large-sieve bound for these
+twisted bilinear sums was obtained.
+
+## Cross-character cancellation attempt (step 3)
+
+The cross term is `S2 - diag_char`, where
+`diag_char=sum_k phi(k)^{-2} sum_chi |C_k(chi)|^2`
+`=sum_k phi(k)^{-1} sum_{a mod k} |sum_{x==a}w(x)|^2`.
+This is the all-residue energy minus the fixed-residue second moment.
+Standard large sieve controls the all-residue energy; the fixed-residue
+cross term requires a Kuznetsov/Petersson-type dual family or a
+large-sieve inequality retaining the phase `bar chi(F) psi(F)`.  Finite
+data show it is large and cancels only between positive/negative terms;
+no proof obtained.
+
+## Twin fallback check (step 4)
+
+For the twin `FF-EH^h_mu` AP sum, `x==a mod k` and `mu(x+h)`.  Changing
+`y=x+h` gives `y==a+h mod k`; writing `y=a+h+k g` reintroduces the
+modulus degree `e` in the `mu` form `(a+h)+kg`.  Thus the SS22 Thm 4.5
+constraint `tilde_eps,tilde_delta<1/alpha_0` is intrinsic to this AP
+slicing; a naive change of variable does not remove it.  An alternative
+would need to treat the congruence by characters/Fourier or a different
+slicing entirely.
+
+## Pivot options (step 5)
+
+If `TChar`/cross stall, pivot to:
+- Z-side Twin Type II weighted LWW/QY operator;
+- AC2/OFF-CHAR pair correlation with sharp `T`;
+- fixed-`q` residual fields (new argument needed);
+- or return to twin analytic slicing only with a genuinely new
+  character/Fourier treatment of the progression.

@@ -157,7 +157,8 @@ def char_max(p, n, e):
 def main():
     print("p  n  e   order   max|C|/p^(n/2)   |T_F(k)|/p^((n-e)/2)   diag/cross")
     for p, n, e in [(3, 3, 1), (3, 4, 2), (3, 5, 2),
-                    (5, 3, 1), (5, 4, 2)]:
+                    (3, 6, 3), (3, 7, 3),
+                    (5, 3, 1), (5, 4, 2), (5, 5, 2)]:
         maxC, TF, order, _, diag, cross = char_max(p, n, e)
         print(f"{p}  {n}  {e}  {order:6d}   {maxC / p**(n/2):18.3f}   "
               f"{TF / p**((n-e)/2):21.3f}   diag={diag:.4f} cross={cross:.4f}")

@@ -782,3 +782,5 @@ GCD-SAVING ATTACK (latest): ff_gcd_saving_probe.py at n190 worst ratios requires
 AVERAGED S2 CHARACTER ROUTE (latest): new note AVERAGED_S2_CHARACTER_ATTEMPT.md derives exact Dirichlet-character expansion; T_F(k) char sum; diagonal controlled by TChar |C_k(chi)|<=q^{n/2+o}; cross needs Kuznetsov/large-sieve cancellation. Twisted Lambda x mu correlation not covered by SS22; no proof. Clean two-part target.
 
 TCHAR PROBE (latest): ff_tchar_probe.py p3 n3-5, p5 n3-4: max|C_k(chi)|/q^{n/2}<=1.316 O1; |T_F|/q^{(n-e)/2}<=0.4; diag/cross split shows strong cross cancellation (e.g. diag32.4 cross-31.4). Supports TChar+cross; proof still open; twin slicing/fallback next.
+
+TCHAR EXTENDED + ATTEMPTS (latest): p3 n6/7,e3 max ratios2.455/2.532; p5 n5,e2 1.645; still moderate, cross large negative. Twisted Vaughan leads same twisted bilinear obstruction; cross needs Kuznetsov; twin y=x+h still m1=e; pivot options listed. No proof.

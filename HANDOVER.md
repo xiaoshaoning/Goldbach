@@ -467,3 +467,5 @@ the folder to a local disk first, or run
    Added AVERAGED_S2_CHARACTER_ATTEMPT.md: character expansion, TChar+cross target, obstruction.
 
    Added ff_tchar_probe.py finite support for TChar and cross cancellation.
+
+   Extended TChar probe (max ratio 2.53 at p3 n7); twisted Vaughan/cross/twin fallback attempts documented.
