@@ -239,3 +239,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_shell_maximize_probe.py` | q47,53 shell .5-1 maxD/Ddiag 1.155,1.132 decreasing with q | finite diagnostic pass |
 | `scripts/ac2_local_bernstein_longL.py` | q47,53 shell .5-1 large-L centers; Bernstein<=1.041, localavg/Ddiag .969-1.072 | finite diagnostic pass |
 | `scripts/ac2_local_bernstein_longL.py` | q53 shells 1-2 and 2-4 large-L centers; Bernstein <=0.524/0.256, localavg/Ddiag .935-1.086 | finite diagnostic pass |
+| `lean/Goldbach/AC2RatioBound.lean` | added `ac2_conditional_pointwise_bound` (RMS+MGF+parameter -> per-a normSq <= (NTX)^2) | lake env lean exits 0 |

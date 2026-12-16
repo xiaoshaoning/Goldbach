@@ -1048,3 +1048,5 @@ AC2 SHELL MAXIMIZE q47/53 (latest): maxD/Ddiag 1.155/1.132 decreasing with q; no
 AC2 LOCAL BERNSTEIN q47/53 (latest): q47/53 shell .5-1; Bernstein<=1.041, localavg/Ddiag .969-1.072, consistent q43.
 
 AC2 LOCAL BERNSTEIN q53 shells (latest): 1-2/2-4 ratios .524/.256, localavg/Ddiag .935-1.086; consistent all q43,47,53 shells.
+
+AC2 CONDITIONAL POINTWISE LEAN (latest): added ac2_conditional_pointwise_bound combining RMS sum bound, pointwise MGF/K bound, KL<=TX² -> normSq<= (NTX)^2; compiled.

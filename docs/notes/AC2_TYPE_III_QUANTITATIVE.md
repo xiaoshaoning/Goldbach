@@ -101,3 +101,20 @@ Added `ac2_conditional_endpoint_bound` in
 target (`E ≤ φ² T L`) and the MGF/Gaussian maximum bound (`M² ≤ K E`,
 `K=4C log φ`), leaving only the analytic inequalities `E≤...` and `KL≤TX²`
 as external conditions.  Compiled successfully.
+
+## Full conditional pointwise Lean theorem
+
+Added `ac2_conditional_pointwise_bound` in `AC2RatioBound.lean`:
+for `F : Fin N -> C`, `A0 : C`, nonnegative `K,T,L,X`, if
+- `sum_a normSq(F a - A0) <= N^3 T L` (i.e. `E_q <= N^2 T L`),
+- `N * normSq(F a - A0) <= K * sum_b normSq(F b - A0)` for all a
+  (pointwise Gaussian/MGF bound `maxdev^2 <= K E_q`),
+- `K * L <= T * X^2`,
+
+then for every residue a,
+\[
+ \operatorname{normSq}(F_a-A_0) \le (N T X)^2 .
+\]
+Compiled successfully.  The two analytic inequalities (RMS sum bound and
+MGF pointwise bound) remain external conditions; all algebraic combination
+and parameter absorption are Lean-verified.

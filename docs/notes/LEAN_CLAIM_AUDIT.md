@@ -118,3 +118,5 @@ interpretation remaining external.
 - `lean/Goldbach/AC2RatioBound.lean`: `ac2_autocorrelation_bound` verifies deterministic DFT/autocorrelation bound `normSq(sum z_s A_s) <= sum_h ||R_h||` for unit additive character z; the arithmetic size bound on `R_h` is external.
 
 - `lean/Goldbach/AC2RatioBound.lean`: `ac2_conditional_endpoint_bound` verifies final algebra `M<=NTX` from `E<=N²TL`, `M²<=KE`, `KL<=TX²`; analytic RMS/MGF inequalities external.
+
+- `lean/Goldbach/AC2RatioBound.lean`: `ac2_conditional_pointwise_bound` verifies pointwise `normSq(F a-A0) <= (NTX)^2` from RMS sum bound, normalized MGF pointwise bound, and `KL<=TX²`; analytic hypotheses external.

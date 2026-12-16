@@ -349,4 +349,51 @@ theorem ac2_conditional_endpoint_bound
     nlinarith [hNTX, hgt]
   linarith
 
+
+/-- Conditional AC2 pointwise bound combining the RMS sum bound, the
+sub-Gaussian/MGF pointwise normalized bound, and the parameter inequality.
+
+`sum_a normSq(F a - A0)` is `N * E_q`.  The hypotheses are:
+- `sum <= N^3 T L`  (i.e. `E_q <= N^2 T L`);
+- `N * normSq(F a - A0) <= K * sum`  (pointwise bound `maxdev^2 <= K * E_q`
+  with `K=4C log N` from the MGF estimate);
+- `K L <= T X^2` (parameter room `X=x^eps`).
+Then every squared deviation is `<= (N*T*X)^2`, giving the per-`q` bound
+with `X` absorbing `x^eps`. -/
+theorem ac2_conditional_pointwise_bound
+    {N : ℕ} [NeZero N] (F : Fin N → ℂ) (A0 : ℂ)
+    (K T L X : ℝ) (hK : 0 ≤ K) (hT : 0 ≤ T)
+    (hsum : ∑ a : Fin N, Complex.normSq (F a - A0)
+              ≤ (N : ℝ) ^ 3 * T * L)
+    (hdev : ∀ a : Fin N,
+      (N : ℝ) * Complex.normSq (F a - A0)
+        ≤ K * ∑ b : Fin N, Complex.normSq (F b - A0))
+    (hpar : K * L ≤ T * X ^ 2)
+    (a : Fin N) :
+    Complex.normSq (F a - A0)
+      ≤ ((N : ℝ) * T * X) ^ 2 := by
+  have hNpos : (0 : ℝ) < (N : ℝ) := by
+    exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
+  have hsum0 : 0 ≤ ∑ b : Fin N, Complex.normSq (F b - A0) := by
+    exact Finset.sum_nonneg (fun b _ => Complex.normSq_nonneg _)
+  have h1 : (N : ℝ) * Complex.normSq (F a - A0)
+      ≤ K * ((N : ℝ) ^ 3 * T * L) := by
+    exact le_trans (hdev a) (mul_le_mul_of_nonneg_left hsum hK)
+  have h2 : K * ((N : ℝ) ^ 3 * T * L)
+      ≤ (N : ℝ) * (((N : ℝ) * T * X) ^ 2) := by
+    have hKL : (N : ℝ) ^ 3 * T * (K * L)
+        ≤ (N : ℝ) ^ 3 * T * (T * X ^ 2) := by
+      exact mul_le_mul_of_nonneg_left hpar (by positivity)
+    calc
+      K * ((N : ℝ) ^ 3 * T * L)
+          = (N : ℝ) ^ 3 * T * (K * L) := by ring
+      _ ≤ (N : ℝ) ^ 3 * T * (T * X ^ 2) := hKL
+      _ = (N : ℝ) * (((N : ℝ) * T * X) ^ 2) := by ring
+  have hNle : (N : ℝ) * Complex.normSq (F a - A0)
+      ≤ (N : ℝ) * (((N : ℝ) * T * X) ^ 2) := le_trans h1 h2
+  have hNle' : Complex.normSq (F a - A0) * (N : ℝ)
+      ≤ (((N : ℝ) * T * X) ^ 2) * (N : ℝ) := by
+    simpa [mul_comm] using hNle
+  exact (mul_le_mul_iff_left₀ hNpos).mp hNle'
+
 end Goldbach

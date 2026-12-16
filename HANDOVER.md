@@ -733,3 +733,5 @@ the folder to a local disk first, or run
    Local Bernstein q47/53 confirms.
 
    Local Bernstein q53 shells 1-2,2-4 confirmed.
+
+   Added Lean conditional pointwise AC2 bound ac2_conditional_pointwise_bound.
