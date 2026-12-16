@@ -980,3 +980,5 @@ AC2 SUFFICIENT TARGET LIMITS (latest): random scaling shows E/Eq~phi/T, S_norm~s
 AC2 SHORT HEIGHT GAUSSIAN (latest): direct max Gaussian ratio maxdev/(sqrt(2log phi)RMS) avg .9-1.3 max<=2.0 down to T=5; direct max remains plausible while l1/l2 intermediate targets fail q>>T². Finite diagnostic only.
 
 AC2 RMS TARGET (latest): correct second-moment scale E_q << phi^2 T log^C (observed E/(phi^2T) 3.3-5.2 avg), plus Gaussian max maxdev<<sqrt(log phi)RMS x^eps; gives AC2 in short-height T>=x^eps. Replaces too-strong E<<phi T^2. Finite diagnostic only.
+
+AC2 RMS DECOMP (latest): D/(phi^2T)~1.8-2.3 constant, C/(phi^2T)0.9-4.4, E 2.9-6.5; spread over ~half phi shifts, no sparse reduction. Finite diagnostic only.

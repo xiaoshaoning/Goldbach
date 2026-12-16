@@ -62,3 +62,21 @@ Next analytic target:
 \]
 together with a residue-maximal/Gaussian-tail inequality
 `max_a|F-A0| << sqrt(log phi) RMS x^eps`.
+
+## Per-q scaling and shift decomposition of E_q
+
+`scripts/ac2_rms_decomp_probe.py` (cached q=29..53, T=100):
+
+| logx | q range | E/(φ²T) | D/(φ²T) | C/(φ²T) | top1 frac | top5 frac | effective shifts |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 25 | 29..53 | 3.45-6.54 | 1.81-2.28 | 1.64-4.39 | 0.057-0.115 | 0.268-0.484 | 14.7-29.3 |
+| 100 | 29..53 | 2.89-4.17 | 1.81-2.22 | 0.93-2.21 | 0.059-0.170 | 0.277-0.579 | 11.8-27.2 |
+
+Findings:
+- `D_q/(φ²T)` is nearly constant ~1.8-2.3 across q and logx;
+- `C_q/(φ²T)` varies 0.9-4.4 (positive/negative interference), O(1);
+- `E_q` is spread over many shifts: top shift 6-17%, top 5 shifts
+  27-58%, effective number of shifts ~half of φ(q);
+- no few-shift reduction is possible; proving
+  `E_q << φ² T log^C` requires controlling both D_q and the collective
+  cross-shift term C_q.
