@@ -1,0 +1,336 @@
+#!/usr/bin/env python3
+r"""Finite probe: class-group twisted ideal Mobius/Hecke series on affine E.
+
+E: y^2 = x^3 + x + 1 over F_5.  A = F_5[E\{O}] has
+Cl(A) = E(F_5) (order 9).  We enumerate:
+- degree-1 closed points and their classes in E(F_5);
+- degree-2 closed points over F_25 and their trace classes Q+Q^phi in E(F_5);
+- all finite abelian characters of E(F_5);
+and compute truncated twisted ideal zeta/Hecke series
+    L_A(chi,T) = prod_P (1 - chi(P) T^{deg P})^{-1},
+check Mobius inverse coefficients against direct squarefree ideal counts,
+and verify character orthogonality/Fourier inversion numerically.
+Finite diagnostic only.
+"""
+import cmath
+import math
+import itertools
+
+
+# F_25 = F_5[u]/(u^2-2), element (a,b)=a+b u
+P = 5
+
+def add25(x, y):
+    return ((x[0] + y[0]) % P, (x[1] + y[1]) % P)
+
+def sub25(x, y):
+    return ((x[0] - y[0]) % P, (x[1] - y[1]) % P)
+
+def mul25(x, y):
+    # (a+bu)(c+du)=ac+2bd + (ad+bc)u
+    return ((x[0] * y[0] + 2 * x[1] * y[1]) % P,
+            (x[0] * y[1] + x[1] * y[0]) % P)
+
+def inv25(x):
+    a, b = x
+    norm = (a * a - 2 * b * b) % P
+    inv = pow(norm, P - 2, P)
+    return ((a * inv) % P, ((-b) * inv) % P)
+
+def div25(x, y):
+    return mul25(x, inv25(y))
+
+def sq25(x):
+    return mul25(x, x)
+
+def frob25(x):
+    # u^5 = -u
+    return (x[0] % P, (-x[1]) % P)
+
+
+# Elliptic points over field ops; represent O=None, affine as (x,y)
+def on_curve(x, y, field):
+    if field == 'F5':
+        return (y * y - (x * x * x + x + 1)) % P == 0
+    # field F25
+    x3 = mul25(sq25(x), x)
+    rhs = add25(add25(x3, x), (1, 0))
+    return sq25(y) == rhs
+
+
+def neg(Pt, field):
+    if Pt is None:
+        return None
+    if field == 'F5':
+        return (Pt[0], (-Pt[1]) % P)
+    return (Pt[0], ((-Pt[1][0]) % P, (-Pt[1][1]) % P))
+
+
+def add(Pt, Qt, field):
+    if Pt is None:
+        return Qt
+    if Qt is None:
+        return Pt
+    if field == 'F5':
+        x1, y1 = Pt; x2, y2 = Qt
+        if x1 == x2 and (y1 + y2) % P == 0:
+            return None
+        if Pt == Qt:
+            m = ((3 * x1 * x1 + 1) * pow(2 * y1, P - 2, P)) % P
+        else:
+            m = ((y2 - y1) * pow((x2 - x1) % P, P - 2, P)) % P
+        x3 = (m * m - x1 - x2) % P
+        y3 = (m * (x1 - x3) - y1) % P
+        return (x3, y3)
+    else:
+        x1, y1 = Pt; x2, y2 = Qt
+        if x1 == x2 and add25(y1, y2) == (0, 0):
+            return None
+        if Pt == Qt:
+            num = add25(mul25((3, 0), sq25(x1)), (1, 0))
+            den = mul25((2, 0), y1)
+            m = div25(num, den)
+        else:
+            num = sub25(y2, y1)
+            den = sub25(x2, x1)
+            m = div25(num, den)
+        x3 = sub25(sub25(sq25(m), x1), x2)
+        y3 = sub25(mul25(m, sub25(x1, x3)), y1)
+        return (x3, y3)
+
+
+def points_f5():
+    pts = []
+    for x in range(P):
+        for y in range(P):
+            if on_curve(x, y, 'F5'):
+                pts.append((x, y))
+    return pts  # affine; add O separately
+
+
+def points_f25_affine():
+    pts = []
+    elts = [(a, b) for a in range(P) for b in range(P)]
+    for x in elts:
+        for y in elts:
+            if on_curve(x, y, 'F25'):
+                pts.append((x, y))
+    return pts
+
+
+def point_order(Pt, field):
+    cur = Pt
+    n = 1
+    while cur is not None:
+        cur = add(cur, Pt, field)
+        n += 1
+        if n > 200:
+            raise RuntimeError('order too large')
+    return n
+
+
+def character_table_group(points, field):
+    """Return list of (elements, order structure) and all characters values on points."""
+    elems = [None] + points  # group including O
+    # determine group structure: find max order
+    orders = {e: (1 if e is None else point_order(e, field)) for e in elems}
+    maxord = max(orders.values())
+    n = len(elems)
+    # build cyclic factor decomposition (small abelian group)
+    # find independent generators by brute
+    # For order 9: either cyclic (maxord 9) or C3 x C3 (maxord3)
+    if maxord == n:
+        # cyclic; find generator
+        gen = next(e for e in elems if orders[e] == n)
+        # list powers
+        cyc = []
+        cur = None
+        for i in range(n):
+            cyc.append(cur)
+            cur = add(cur, gen, field)
+        # index map
+        def idx(e):
+            return cyc.index(e)
+        # characters chi_k(gen^i)=exp(2pi i k i/n)
+        chars = []
+        for k in range(n):
+            vals = {}
+            for i, e in enumerate(cyc):
+                vals[e] = cmath.exp(2j * math.pi * k * i / n)
+            chars.append(vals)
+        return elems, chars, ('cyclic', n)
+    else:
+        # assume elementary abelian C3 x C3 for order 9 (or find two generators order3)
+        gens = []
+        generated = {None}
+        for e in elems:
+            if e not in generated and orders[e] == maxord:
+                gens.append(e)
+                # multiply generated by powers of e
+                new = set()
+                for g in generated:
+                    cur = None
+                    for _ in range(maxord):
+                        new.add(add(g, cur, field))
+                        cur = add(cur, e, field)
+                generated = new
+                if len(generated) == n:
+                    break
+        assert len(generated) == n, f'group decomposition failed {orders}'
+        # now gens count=2 for order9 (if maxord3); assume 2 gens
+        assert len(gens) == maxord ** 2 == 9 and maxord == 3, 'unexpected group'
+        g1, g2 = gens
+        # coordinate of each element
+        coord = {}
+        for i in range(3):
+            cur1 = None
+            for _ in range(i):
+                cur1 = add(cur1, g1, field)
+            for j in range(3):
+                cur2 = None
+                for _ in range(j):
+                    cur2 = add(cur2, g2, field)
+                coord[add(cur1, cur2, field)] = (i, j)
+        chars = []
+        for k1 in range(3):
+            for k2 in range(3):
+                vals = {}
+                for e, (i, j) in coord.items():
+                    vals[e] = cmath.exp(2j * math.pi * (k1 * i + k2 * j) / 3)
+                chars.append(vals)
+        return elems, chars, ('C3xC3', 3, 3)
+
+
+def series_mul(a, b, N):
+    out = [0j] * (N + 1)
+    for i, ai in enumerate(a):
+        if abs(ai) == 0:
+            continue
+        for j, bj in enumerate(b):
+            if i + j > N:
+                continue
+            out[i + j] += ai * bj
+    return out
+
+
+def series_inv(a, N):
+    out = [0j] * (N + 1)
+    out[0] = 1.0 / a[0]
+    for n in range(1, N + 1):
+        s = 0j
+        for k in range(1, n + 1):
+            s += a[k] * out[n - k]
+        out[n] = -s / a[0]
+    return out
+
+
+def main():
+    aff5 = points_f5()
+    N1 = len(aff5) + 1
+    print(f"E/F5: #affine F5 points={len(aff5)}, #E(F5)={N1}")
+    elems, chars, struct = character_table_group(aff5, 'F5')
+    print("Group structure:", struct, "characters:", len(chars))
+    # B1 counts by class: affine points each one class; O count 0
+    B1 = {e: 0 for e in elems}
+    for p in aff5:
+        B1[p] += 1
+    # degree 2 affine points over F25
+    f25 = points_f25_affine()
+    print(f"#affine F25 points={len(f25)}")
+    # Frobenius orbits degree2; fixed points are F5 points embedded (a,0)
+    fixed = set()
+    for (x, y) in f25:
+        if y[1] == 0 and x[1] == 0:
+            fixed.add((x[0], y[0]))
+    deg2_pts = [pt for pt in f25 if not (pt[0][1] == 0 and pt[1][1] == 0)]
+    # orbit representatives under Frobenius
+    seen = set()
+    orbits = []
+    for pt in deg2_pts:
+        if pt in seen:
+            continue
+        x, y = pt
+        conj = (frob25(x), frob25(y))
+        orb = {pt, conj}
+        for z in orb:
+            seen.add(z)
+        orbits.append((pt, conj))
+    print(f"degree-2 closed point orbits={len(orbits)} (expected maybe 9)")
+    B2 = {e: 0 for e in elems}
+    # trace class = Q + Q^phi in E(F5), with Q=(x,y) over F25
+    # map F25 point to E(F5) via sum of orbit points? Addition over F25; trace lies in F5.
+    for pt, conj in orbits:
+        tr = add(pt, conj, 'F25')
+        # should be affine or O and coordinates in F5 (b=0)
+        if tr is None:
+            cls = None
+        else:
+            x, y = tr
+            assert x[1] == 0 and y[1] == 0, (tr, pt, conj)
+            cls = (x[0], y[0])
+        B2[cls] += 1
+    print("B1 classes:", {str(k): v for k, v in B1.items() if v})
+    print("B2 classes:", {str(k): v for k, v in B2.items() if v})
+    # Fourier transforms of B1/B2 and twisted series up to N=2/3
+    N = 3
+    checks = 0
+    bad = 0
+    # collect finite Fourier coefficients for Parseval
+    hatB1 = []
+    for vals in chars:
+        h = sum(B1[e] * vals[e] for e in elems)
+        hatB1.append(h)
+    # inversion check
+    for e in elems:
+        recon = sum((chars[idx][e].conjugate() * hatB1[idx]
+                     for idx in range(len(chars)))) / len(chars)
+        if abs(recon - B1[e]) > 1e-8:
+            bad += 1
+        checks += 1
+    # Parseval
+    parseval_lhs = sum(abs(x) ** 2 for x in hatB1) / len(chars)
+    parseval_rhs = sum(abs(B1[e]) ** 2 for e in elems)
+    print(f"Parseval B1: lhs={parseval_lhs:.6f}, rhs={parseval_rhs:.6f}, "
+          f"diff={abs(parseval_lhs-parseval_rhs):.2e}")
+    if abs(parseval_lhs - parseval_rhs) > 1e-8:
+        bad += 1
+    # twisted Euler series for each character, degree<=N
+    # log factors: (1 - chi(g) T^d)^(-c)
+    twisted_L = []
+    twisted_mu = []
+    for vals in chars:
+        L = [1.0 + 0j] + [0j] * N
+        for d, B in ((1, B1), (2, B2)):
+            for g, c in B.items():
+                if c == 0:
+                    continue
+                chi = vals[g]
+                factor = [0j] * (N + 1)
+                for j in range(N // d + 1):
+                    coeff = math.comb(c + j - 1, j)
+                    factor[j * d] = coeff * (chi ** j)
+                L = series_mul(L, factor, N)
+        mu = series_inv(L, N)
+        twisted_L.append(L)
+        twisted_mu.append(mu)
+    # direct degree1/2 coefficients of -log? verify mu[1],mu[2]
+    for idx, vals in enumerate(chars):
+        direct1 = -sum(B1[g] * vals[g] for g in elems)
+        # degree2: single deg2 primes minus unordered pairs of deg1 primes
+        direct2 = -sum(B2[g] * vals[g] for g in elems)
+        deg1_primes = [g for g in elems for _ in range(B1[g])]
+        for a, b in itertools.combinations(range(len(deg1_primes)), 2):
+            direct2 += vals[add(deg1_primes[a], deg1_primes[b], 'F5')]
+        if abs(twisted_mu[idx][1] - direct1) > 1e-8 or \
+           abs(twisted_mu[idx][2] - direct2) > 1e-8:
+            bad += 1
+            print('twisted mismatch', idx, twisted_mu[idx][:3], direct1, direct2)
+        checks += 2
+    print(f"Twisted Hecke/Mobius identity checks: {checks}, failures={bad}")
+    print(f"Sample chi=0 twisted L coeffs: {[round(z.real,4) for z in twisted_L[0][:5]]}")
+    print(f"Sample chi=1 twisted mu coeffs: {[round(z.real,4) for z in twisted_mu[1][:5]]}")
+    print("(Finite diagnostic; class-group characters are finite abelian Fourier data.)")
+
+
+if __name__ == "__main__":
+    main()

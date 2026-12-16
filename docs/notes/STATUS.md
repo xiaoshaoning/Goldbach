@@ -649,3 +649,5 @@ BSD COHOMOLOGY ANALYSIS (latest): `BSD_COHOMOLOGY_ANALYSIS.md` explains BSD need
 
 ELLIPTIC AFFINE IDEAL PROBE (latest): added elliptic_affine_ideal_probe.py and detailed ELLIPTIC_CURVE_MACHINERY §7-8: A=F5[E\{O}] for y²=x³+x+1 has #E=9 class group, zeta_A=P_E/(1-5T) matches through deg6, ideal mu coefficients 1,-8,19,-17,-44,217,-431, direct squarefree counts b1=-8,b2=19 match; class-group characters E(Fq) finite abelian Fourier applies; new directions class-group-twisted local complex/ideal-UABS/higher genus identity, BSD data still outside.
 
+ELLIPTIC CLASS CHARACTER PROBE (latest): scripts/elliptic_class_character_probe.py verifies Cl(A)=E(F5)=C9 for E:y2=x3+x+1; B1/B2 class distributions; twisted Hecke L_A(chi,T) and inverse Mobius coefficients degrees1-2 vs direct squarefree counts: 27 checks, 0 failures; Fourier inversion/Parseval on C9 diff3.6e-15. Exact class-group abelian bookkeeping only; BSD data absent.
+

@@ -240,3 +240,37 @@ rank/regulator/Sha/periods/central analytic data remain outside.
    e.g. class-group twisted ideal Möbius sums via Hecke L-polynomials for
    unramified characters; these can test uniformity and provide new exact
    tables.
+
+
+## 9. Finite class-group character probe on affine E/F_5
+
+`scripts/elliptic_class_character_probe.py` works out the full finite
+abelian class-group Fourier layer for `E: y^2=x^3+x+1` over `F_5`
+(`A=F_5[E\{O}]`, `Cl(A)=E(F_5)`).
+
+- `#E(F_5)=9`; the group is **cyclic C9** (9 characters).
+- Degree-1 affine closed points are the 8 nonzero points (all classes in
+  `E(F_5)` except `O`); `B_1(g)=1` for `g!=O`.
+- Degree-2 closed points are the 9 Frobenius orbits on
+  `E(F_25)\{F_5-pts\}`; their trace classes `Q+Q^phi` in `E(F_5)`
+  consist of `O` once and every nonzero group element once:
+  `B_2(O)=1`, `B_2(g)=1` for all `g!=O`.
+- For every class character `chi` of `C9`, the truncated twisted Hecke
+  series
+  \[
+    L_A(\chi,T)=\prod_{P}(1-\chi(P)T^{\deg P})^{-1}
+  \]
+  was expanded through degree `3`; its Mobius inverse
+  `1/L_A(\chi,T)` coefficients of degrees 1 and 2 agree with the direct
+  squarefree-ideal counts (single degree-1/degree-2 prime ideals and
+  unordered pairs of distinct degree-1 primes): **27 checks, 0 failures**.
+- Character orthogonality/Fourier inversion on `C9` and Parseval hold
+  numerically to `3.6e-15`.
+- Sample coefficients: for trivial `chi`, twisted L starts
+  `1,8,45,192`; for a nontrivial character, twisted Mobius inverse starts
+  `1,1,1,1`.
+
+This verifies the finite abelian class-group-twisted ideal-Mobius/Hecke
+bookkeeping on affine elliptic curves (the exact part our machinery can
+provide). The BSD regulator/Sha/period/central-value data are still not
+encoded.
