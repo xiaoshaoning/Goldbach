@@ -417,3 +417,5 @@ the folder to a local disk first, or run
    Naive node-trace falsified at p=7,d=5,D=2; TRACE scaling still survives, needs mixed-weight Frobenius analysis.
 
    Extension trace sequences computed; weighted Frobenius cancellation target formulated; D4 matrices open.
+
+   p3 char poly (x-3)(x^2+9) found; extension script optimized but p7n3 still open.

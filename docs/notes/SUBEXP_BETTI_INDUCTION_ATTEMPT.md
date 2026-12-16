@@ -934,3 +934,58 @@ polynomial on the cluster/node cohomology and prove the trace bound.
 `p,n`, fall back to analytic FF (Sawin/AP, affine-box Mu cancellation,
 residual 4515 fields), Z-side Twin Type II, AC2/OFF-CHAR, and
 growing-shift Goldbach, as documented in the corresponding notes.
+
+## Extension trace update (steps 1-2)
+
+`ff_trace_extensions_probe.py` was refactored to integer-encoded fast
+finite fields and confirms:
+- `p=2`: `S_2=0` for `n=1..5`;
+- `p=3`: `S_2=3,-9,27` for `n=1,2,3`;
+- `p=7`: `S_2=18,-72` for `n=1,2` (ratio `-4`).
+The `p=7,n=3` computation is computationally heavier and timed out in
+the pure-Python run; it remains a small optimized/Sage target.
+
+For `p=3,d=5,D=2` (rank 3), Newton identities from
+`p1=3,p2=-9,p3=27` give elementary symmetric functions
+`e1=3,e2=9,e3=27`, so the Frobenius characteristic polynomial is
+\[
+  x^3-3x^2+9x-27=(x-3)(x^2+9)=(x-3)(x-3i)(x+3i).
+\]
+Thus the Frobenius eigenvalues are `3, 3i, -3i`: weight-1 (`q=3`) times
+roots of unity.  The trace is `3+3i-3i=3` (normalized `1`), while the
+cohomological rank is `3`; cancellation comes from roots of unity, not
+from rational nodes.  This is the first exact Frobenius-characteristic
+computation for the slice cohomology and confirms mixed/phase
+cancellation at `D=2,d=5`.
+
+## D=4 finite verification status (step 3)
+
+The `d=6,D=4` cluster count remains
+`(5,1)=2, (4,2)=2, (3,3)=2/2=1`, total `5=C(5,4)`, predicting
+`h_c^4=5-4=1=C(4,4)`.  Explicit local reflection/sign matrices for the
+five codimension-4 strata are still not constructed; this is the
+remaining finite `D=4` verification.  The deterministic recurrence and
+boundary values remain Lean-checked in `SliceBetti.lean`.
+
+## Weighted-cancellation formulation (step 4)
+
+The `p=3` characteristic polynomial shows the mechanism to target:
+Frobenius eigenvalues on `H_c^D(U_D,L)` are (at least for small cases)
+`q^{D/2}` times roots of unity or lower-weight eigenvalues, and their
+phase sum cancels from rank `C(d-2,D)` down to `O(1)` in normalized
+scale.  The main target is now:
+
+> **Root-of-unity / weight trace bound.** The Frobenius eigenvalues on
+> `H_c^D(U_D,L)` have absolute value `<= q^{D/2+o(1)}`, and the
+> root-of-unity phase sum satisfies
+> `|sum alpha_i| <= q^{D/2} p(d) d^C` uniformly in `Q,D`.
+
+This is consistent with the `p=3` exact factorization and with all
+finite scaling data; it is not implied by the Betti formula alone.
+
+## Fallbacks (step 5)
+
+If `p=7,n=3` or generic-`Q` tests show Betti-scale trace growth, revert
+to analytic FF (Sawin/AP, affine-box Mu cancellation, residual 4515
+fields), Z-side Twin Type II weighted LWW/QY operator, AC2/OFF-CHAR, or
+growing-shift Goldbach as documented in the corresponding notes.
