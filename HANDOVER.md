@@ -623,3 +623,5 @@ the folder to a local disk first, or run
    Decomposed E_q into Frobenius D_q + cross C_q from cache; both ~phi T^2, cross comparable.
 
    Shift profile shows D_s uniform, D_norm~phi/T and E_norm~phi/T; Cauchy second-moment target only viable if T large vs phi.
+
+   Added high-moment tail probe: logx25 heavy-tailed outlier residues; Gaussian-tail route unsupported.

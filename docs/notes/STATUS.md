@@ -938,3 +938,5 @@ AC2 A-NORM TARGET (latest): promoted E_q=mean_a|F-A0|^2=sum|A_s|^2 <= phi T^2 lo
 AC2 E_q DECOMPOSITION (latest): cached q=29..53 T=25..100 E_q=D_q+C_q; at T=100 avg D_norm .77, C_norm .70-1.25, C/D .9-1.6; both sides must be controlled, D alone insufficient. Finite diagnostic only.
 
 AC2 SHIFT PROFILE (latest): D_s uniform across s, D_norm~1.8 phi/T, E_norm~3.9 phi/T at T=100; E second-moment Cauchy target needs T>>phi/log^C, so direct Gaussian-extreme max / high-moment target likely needed for uniform q. Finite diagnostic only.
+
+AC2 MOMENT TAIL (latest): high moments up to r=6; logx25 heavy-tailed outliers (q53 m4=8.41,m12=1e6,maxdev/RMS=4.4) invalidate simple Gaussian-tail assumption; moment bound B_r saturates actual max but fixed-r has phi^{1/(2r)} loss. Finite diagnostic only.
