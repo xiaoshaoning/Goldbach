@@ -717,3 +717,5 @@ CORRECTED EXTERIOR MODEL (latest): ff_corrected_exterior_probe.py W=Lambda2(V) +
 
 P3 D4 MONODROMY TEST (latest): d4,D3 top slice; p3 fiber h_c2=1, one codim3 exceptional; top-slice vanishing forces scalar lambda!=1 => actual p3 invariants0. p2 Burau corrected model predicted1 => explicit proof p2 and p3 monodromies differ; need direct p3 Picard-Lefschetz.
 
+P3 D5 SPECIAL VALUES (latest): ff_p3_d5_special_values_probe.py gives explicit four exceptional t=c2 values (2 type (4), 2 type (3,2)) for d5 c4=1,c3=2; local Picard-Lefschetz matrices still to construct.
+

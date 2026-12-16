@@ -629,3 +629,21 @@ This discrepancy confirms explicitly that the `p_2` braid monodromy
 vanishing-cycle/Picard-Lefschetz action directly (even at `d=4` it is a
 nontrivial scalar), not infer it from the `p_2` Burau representation.
 `ff_p3_monodromy_d4_probe.py` records the arithmetic/logical check.
+
+
+## Explicit d=5, D=3 exceptional values
+
+For `f(t)=t^5+t^4+2t^3+c_2t^2+c_1t+c_0` (`c_4=1,c_3=2`,
+projection `t=c_2`), `ff_p3_d5_special_values_probe.py` computes
+symbolically the four codimension-3 exceptional values:
+- `(4)` quadruple-root type:
+  `t = 26/25 +- 32 i/25` (from `f'''(r)=12(5r^2+2r+1)`);
+- `(3,2)` triple-root plus disjoint double-root type:
+  `t = 26/25 +- (32 sqrt(6)/225) i` (from `Disc(h)(r)` where
+  `f=(z-r)^3 h`).
+
+Thus the fiber rank-4 horizontal local system has four distinct
+punctures: two of type `(4)` and two of type `(3,2)`.  The local
+Picard-Lefschetz transformations at these four points are still to be
+constructed; this probe provides their exact locations and confirms the
+codimension-3 count `2+2=4=C(4,3)`.
