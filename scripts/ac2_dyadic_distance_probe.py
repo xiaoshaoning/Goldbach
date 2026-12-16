@@ -28,7 +28,7 @@ def main():
     edges = args.edges
     for logx in args.logxs:
         print(f"\n=== logx={logx:g} T={args.T:g} ===")
-        print("shell        avg D_shell/(phi^2T) fracD  avg Ddiag_shell/(phi^2T) fracDdiag")
+        print("shell        avg D/(phi^2T) fracD avg Ddiag/(phi^2T) fracDdiag avg Dcross/(phi^2T) Dcross/Ddiag")
         # accumulate over q
         qs_data = []
         for q in args.qs:
@@ -66,9 +66,12 @@ def main():
             dd_avg = np.mean([d[1][k] for d in qs_data])
             fracD = (sum(d[0][k] for d in qs_data) / Dtot) if Dtot else 0.0
             fracDD = (sum(d[1][k] for d in qs_data) / Ddtot) if Ddtot else 0.0
+            dc_avg = d_avg - dd_avg
             print(f"({edges[k]:5.1f},{edges[k+1]:5.1f}] "
-                  f"{d_avg:18.4f} {fracD:9.4f} "
-                  f"{dd_avg:22.4f} {fracDD:10.4f}")
+                  f"{d_avg:14.4f} {fracD:9.4f} "
+                  f"{dd_avg:16.4f} {fracDD:10.4f} "
+                  f"{dc_avg:18.4f} "
+                  f"{(dc_avg/dd_avg if dd_avg else 0):8.3f}")
 
 
 if __name__ == '__main__':

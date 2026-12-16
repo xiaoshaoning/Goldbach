@@ -30,3 +30,27 @@ Findings:
   kernel decay and the trivial zero-count bound; per-shell D_diag bounds
   are available from interval zero counts, and the remaining issue is a
   per-shell bound on cross-zero interference (numerically tiny).
+
+## Shellwise D_cross
+
+Updated probe also reports average `D_cross = D_shell - Ddiag_shell`:
+
+logx=25:
+| shell | avg Dcross/(phi^2T) | Dcross/Ddiag |
+|---|---:|---:|
+| (0,0.5] | -0.0037 | -0.006 |
+| (0.5,1] | +0.0334 | +0.071 |
+| (1,2] | +0.0211 | +0.041 |
+| (2,4] | +0.0219 | +0.081 |
+| (4,8] | +0.0062 | +0.096 |
+| (8,16] | +0.0007 | +0.075 |
+| (16,32] | +0.0001 | +0.048 |
+
+logx=100 is similar: `|Dcross|/Ddiag <= 0.044` per shell for
+`d<=32`, with signs alternating (negative at (0,0.5] and (1,2],
+positive at (0.5,1] and (2,4]).
+
+Thus the relative interference is <=~10% in every dyadic shell (averaged
+over q=43,47,53); the tail shells have tiny absolute size.  A per-shell
+zero-count bound for Ddiag plus a shellwise interference estimate would
+prove D_q << phi^2 T log^C.

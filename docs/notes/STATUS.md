@@ -998,3 +998,5 @@ AC2 FOURIER TRUNCATION (latest): |xi|<=1 captures D/E/C within few%, |xi|<=2 <1%
 AC2 DISTANCE DECOMP (latest): d<=2 captures 76-89% D, 55-99% E; d<=4 93-99% D, 68-100% E; 10-30% tail d4-10, dyadic distance decomposition possible. Finite diagnostic only.
 
 AC2 DYADIC SHELL (latest): D≈Ddiag shell-by-shell, geometric decay ~4/doubling; near d<=2 ~80%; dyadic proof structure with per-shell Ddiag zero-count bound and tiny cross interference. Finite diagnostic only.
+
+AC2 DYADIC DCROSS (latest): shellwise |Dcross|/Ddiag <=0.096 logx25, <=0.044 logx100 for d<=32; signs alternate; per-shell zero-count Ddiag + interference bound would prove D target. Finite diagnostic only.
