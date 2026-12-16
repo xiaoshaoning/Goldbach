@@ -461,3 +461,5 @@ the folder to a local disk first, or run
    Added compiled Lean TwinThreshold.lean proving 211540p^2 threshold arithmetic.
 
    Papers/PDFs synced to 211540p^2; all enforcers/Lean pass; twin optimum exhausted within Prop7.1.
+
+   Attacked 29/100 gcd saving: random probe gcd avg3 max14 vs needed55 => no uniform saving.
