@@ -739,3 +739,5 @@ the folder to a local disk first, or run
    Noted almost-periodic coherent ceiling 65-235 x Ddiag; huge-L Diophantine issue.
 
    Recorded Diophantine/equidistribution input needed for almost-periodic shell coherence.
+
+   Wrote docs/paper/ac2_report.tex/pdf consolidating AC2 reductions, diagnostics, obstructions.

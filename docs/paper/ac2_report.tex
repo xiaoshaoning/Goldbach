@@ -1,0 +1,351 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{hyperref}
+\usepackage{longtable}
+
+\title{The AC2 pair-correlation target for Goldbach over $\mathbb Z$:\\
+finite diagnostics, Lean reductions, and analytic obstructions}
+\author{Shaoning Xiao\\[2pt]\small\texttt{xiaoshaoning@foxmail.com}}
+\date{2026-12-16}
+
+\newcommand{\Lam}{\Lambda}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RMS}{\operatorname{RMS}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We record the state of the AC2 zero-pair-correlation target in the
+reduction of binary Goldbach over $\mathbb{Z}$ to exponential sums over
+zeros of Dirichlet $L$-functions.  We give the deterministic reductions
+(Parseval, DFT autocorrelation, $\ell^1$ and MGF/maximal bridges), all of
+which are formalized in Lean 4 except for explicit analytic hypotheses.
+We then report a systematic finite diagnostic programme (all Dirichlet
+characters for small/composite moduli, primitive-conductor zero caching,
+short-height $q\gg T$ scans, random/CUE baselines, dense and very large
+$\log x$ scans, Fourier factorization/truncation, dyadic distance shells,
+local Bernstein and long-$L$ averaging, and resonance maximization).
+These diagnostics isolate the correct second-moment scale
+$E_q\asymp \varphi(q)^2T$ and the Gaussian-extreme target
+$\max_a|F_{q,a}-A_0|\lesssim \sqrt{\log\varphi(q)}\,\RMS_q\,x^\eps$,
+and show that earlier intermediate targets ($\ell^1$, Koff-Frobenius,
+pointwise $A_s$, $D_s$) are too strong in the short-height range.
+The remaining analytic obstruction is identified as a maximal/local
+equidistribution or Type III four-prime product-congruence estimate,
+together with an almost-periodic Diophantine input for zero-ordinate
+differences.  No proof of AC2 is claimed.
+\end{abstract}
+
+\section{The AC2 target}
+
+Let $q$ be a Dirichlet modulus, $\varphi=\varphi(q)$, and under
+GRH write $\rho=\frac12+i\gamma$ for zeros of $L(s,\chi)$, $\chi\bmod q$.
+For a height cutoff $T>0$, $L=\log x$, define the zero-pair kernel
+\[
+ K_{i,j}(L,T)=\sum_{\substack{\gamma\in Z(\chi_i)\\|\gamma|\le T}}
+   \sum_{\substack{\delta\in Z(\chi_j)\\|\delta|\le T}}
+   w(\gamma-\delta)e^{iL(\gamma-\delta)},\qquad
+ w(d)=\frac{4}{4+d^2},
+\]
+and
+\[
+ F_{q,a}(x,T)=\sum_{i,j}\overline{\chi_i(a)}\chi_j(a)K_{i,j},
+ \qquad
+ A_0=\frac1{\varphi}\sum_a F_{q,a}=\sum_i K_{i,i}.
+\]
+The ratio-shift coefficients $A_s=\sum_i K_{i,i+s}$ (with cyclic indexing
+for cyclic character groups) satisfy
+\[
+ F_{q,a}-A_0=\sum_{s\ne0}\chi_s(a)A_s .
+\]
+The strong averaged AC2 hypothesis used in the KLM/Y\i ld\i r\i m
+reduction is
+\[
+ \mathrm{(AC2)}\qquad
+ \sum_{q\le Q}\max_a \sup_{T'\le T} F_q(x,T';a)
+   \ll Q^2 T x^\eps
+ \quad (Q\le x^{1-\eps},\ T\ge x^\eps),
+\]
+which implies $\mathrm{EH}_\Lambda(\theta)$ for every $\theta<1$ by the
+KLM/Y\i ld\i r\i m argument.
+
+\section{Deterministic reductions}
+
+\subsection{Parseval and Cauchy}
+Define
+\[
+ E_q=\frac1{\varphi(q)}\sum_a|F_{q,a}-A_0|^2
+     =\sum_{s\ne0}|A_s|^2,\qquad \RMS_q=\sqrt{E_q}.
+\]
+The finite Cauchy inequality gives
+\[
+ \max_a|F_{q,a}-A_0|^2\le \sum_{b}|F_{q,b}-A_0|^2=\varphi E_q.
+\]
+This gives the sufficient target $E_q\ll \varphi T^2\log^C$, which finite
+data show is too strong in the short-height range $q\gg T$; the correct
+second-moment scale is instead $E_q\ll\varphi^2 T\log^C$.
+
+\subsection{DFT autocorrelation bound}
+For prime $q$ (cyclic character group of order $\varphi=q-1$), set
+\[
+ R_h=\sum_s A_s\overline{A_{s+h}}.
+\]
+The identity
+\[
+ |F_{q,a}-A_0|^2=\sum_h \chi_h(a)R_h
+\]
+implies the deterministic bound
+\begin{equation}\label{eq:autocorr}
+ \max_a|F_{q,a}-A_0|^2
+   \le S_q:=\sum_{h\ne0}|R_h|.
+\end{equation}
+Averaging over moduli, if (AC2) is to follow from \eqref{eq:autocorr}, it
+suffices that
+\[
+ \sum_{q\le Q}S_q\ll Q^3 T^2\log^C(qT),
+\]
+since Cauchy over $q$ gives $\sum_q\sqrt{S_q}\le
+\sqrt{\#\{q\le Q\}\sum_q S_q}$.  Finite data show
+$S_q/(\varphi^2T^2)\sim c/T$, so this target has an extra factor $T$ of
+room.
+
+\subsection{Sub-Gaussian / MGF maximum bridge}
+Let
+\[
+ Z_a=\frac{|F_{q,a}-A_0|}{\RMS_q}.
+\]
+If uniformly in $q,T,x$ and $0\le t\lesssim \log\varphi$,
+\[
+ \frac1{\varphi}\sum_a e^{t Z_a}\le e^{C t^2},
+\]
+then Markov plus union bound over $\varphi$ residues yields
+\[
+ \max_a Z_a\le 2\sqrt{C\log\varphi},
+ \qquad\text{i.e.}\qquad
+ \max_a|F_{q,a}-A_0|\ll\sqrt{\log\varphi}\,\RMS_q.
+\]
+Together with the RMS target
+\[
+ E_q\ll \varphi(q)^2 T\log^C(qT),
+\]
+this gives
+\[
+ \max_a|F_{q,a}-A_0|
+  \ll \varphi(q)\sqrt{T\log\varphi\log^C}
+  \ll \varphi(q)T x^\eps
+\]
+for $T\ge x^\eps$, and hence AC2 after summing over $q$.
+
+\subsection{Lean-verified deterministic steps}
+In \texttt{lean/Goldbach/AC2RatioBound.lean} the following deterministic
+statements are formalized and compiled:
+\begin{itemize}\itemsep2pt
+\item \texttt{ac2\_deviation\_normSq\_le\_sum}:
+  $\operatorname{normSq}(F_a-A_0)\le
+   \sum_b\operatorname{normSq}(F_b-A_0)$.
+\item \texttt{ac2\_summed\_maxdev\_bound}: finite averaged-moduli Cauchy
+  step $(\sum m_q)^2\le N\sum S_q$ if $m_q^2\le S_q$.
+\item \texttt{ac2\_ratio\_l1\_bound}: unit-character triangle bound
+  $\|\sum z_sA_s\|\le\sum\|A_s\|$.
+\item \texttt{ac2\_autocorrelation\_bound}: exact DFT/autocorrelation
+  inequality $\operatorname{normSq}(\sum z_sA_s)\le\sum_h\|R_h\|$
+  for a unit additive character $z$ on $\mathbb Z/N\mathbb Z$.
+\item \texttt{ac2\_mgf\_max\_bound}: if
+  $\sum_a e^{tz_a}\le N e^{Ct^2}$ and $t>0$, then
+  $z_a\le(\log N+Ct^2)/t$.
+\item \texttt{ac2\_conditional\_endpoint\_bound} and
+  \texttt{ac2\_conditional\_pointwise\_bound}: combine RMS, MGF and
+  parameter inequalities $KL\le TX^2$ into
+  $\operatorname{normSq}(F_a-A_0)\le(NTX)^2$.
+\end{itemize}
+The analytic hypotheses (RMS, MGF, Type III) remain external.
+
+\section{Fourier factorization and low-frequency localization}
+
+The Lorentzian kernel has the exact representation
+\[
+ w(d)=\frac4{4+d^2}
+   =\int_{\mathbb R}e^{-2|\xi|}e^{i\xi d}\,d\xi .
+\]
+For
+\[
+ A_i(\xi)=\sum_{\gamma\in Z(\chi_i)}e^{i(L-\xi)\gamma},
+\]
+one has
+\[
+ K_{i,j}=\int_{\mathbb R}e^{-2|\xi|}
+   A_i(\xi)\overline{A_j(\xi)}\,d\xi,
+\]
+and hence
+\[
+ A_s=\int_{\mathbb R}e^{-2|\xi|}
+   \sum_i A_i(\xi)\overline{A_{i+s}(\xi)}\,d\xi .
+\]
+Numerical quadrature against direct zero-pair kernels for
+$q=43,47,53$, $T=100$ agrees to relative error $6\times10^{-4}$ to
+$1.5\times10^{-3}$.  Truncating $|\xi|\le1$ captures $D_q$, $E_q$ and
+$C_q=E_q-D_q$ within a few percent (up to $\sim10\%$ in one case);
+$|\xi|\le2$ is accurate to $<1\%$.  Thus any proof may truncate the
+Fourier integral to $|\xi|\le O(1)$ with explicit exponential tail
+control; the remaining problem is the single-character zero sums
+$A_i(\xi)$ and their character-index autocorrelations.
+
+\section{Finite diagnostic programme}
+
+\subsection{Zero data and primitive-conductor caching}
+Zeros on $\Re s=1/2$ were computed with mpmath for all characters in the
+tested ranges.  Since nonprimitive Euler factors have no zeros on
+$\Re s=1/2$, each character is reduced to its unique primitive inducing
+character; for $q\le20$ (127 characters) only 80 primitive characters
+occur.  Real characters use positive zeros mirrored; conjugate characters
+reuse negated zeros.  This enabled scans up to $q=53$, $T=100$, and
+short-height $T=5$.
+
+\subsection{Correct moment scaling}
+For $q=29,\dots,53$, $T=100$, $\log x=25/100$, the normalized moment
+$E_q/(\varphi^2T)$ stays in the range $3.3$--$5.2$ on average (max
+$\le7.1$ at $T=100$; max $\le10.1$ down to $T=5$).  The Gaussian envelope
+\[
+ G_q=\sqrt{2\log\varphi}\,E_q^{1/2}
+\]
+tracks the actual maximum within factors $1$--$2$ across the tested
+range, and the empirical proxy
+$\log(\varphi^{-1}\sum e^{tZ_a})/t^2$ stays $0.39$--$1.54$ for
+$t=1,\dots,5$.  This supports the RMS and MGF targets above.
+
+\subsection{Short-height scaling}
+Earlier intermediate targets fail in the uniform short-height regime
+$T=x^\eps$, $q=x^{1-\eps}$: with $\varphi$ large compared with $T$,
+finite data and random/CUE scaling give
+\[
+ \frac{E_q}{\varphi T^2}\sim \frac{\varphi}{T},\quad
+ \frac{S_q}{\varphi^2T^2}\sim \frac{\sqrt{\varphi}}{T},\quad
+ \frac{D_s}{T^2}\sim\frac{\varphi}{T},
+\]
+so $\ell^1$, Cauchy and pointwise-$A_s$ routes are too strong; the
+Gaussian-extreme target scales like
+$\max_a|F-A_0|/(\varphi T)\sim C\sqrt{\log\varphi/T}$ and remains
+$\ll1$ for $T\ge x^\eps$.
+
+\subsection{Zero-pair diagonal and dyadic shells}
+Decomposing
+\[
+ D_q=\|K_{\mathrm{off}}\|_F^2=D_{\mathrm{diag}}+D_{\mathrm{cross}},
+\qquad
+ D_{\mathrm{diag}}=\sum_{i\ne j}\sum_{\gamma,\delta}w(\gamma-\delta)^2,
+\]
+finite data give $D_{\mathrm{diag}}/D_q\approx0.83$--$1.04$.  With the
+zero count per unit height interval $O(\log(qT))$, zero counting yields
+\[
+ D_{\mathrm{diag}}\ll\varphi(q)^2T\log^2(qT).
+\]
+Empirically at most $2$ zeros occur per unit interval for $q\le53,T=100$.
+Dyadic zero-distance shells show $D\approx D_{\mathrm{diag}}$ shell by
+shell at large $\log x$, with relative cross-zero interference
+$\le0.1$ for $d\le32$; near shells $d\le2$ carry about $80\%$ of $D_q$.
+
+\subsection{Local Bernstein and long-$L$ behavior}
+For a shell $d\in(a,b]$, $K_{\mathrm{shell}}(L)$ is an exponential
+polynomial bandlimited to frequencies $|d|\le b$.  Large-$L$ local
+windows of width $1/b$ at centers up to $10^6$ give
+\[
+ \max_L |K_{\mathrm{shell}}(L)|^2
+   \le C\,b\,\mathrm{localavg},\qquad C\le1.07,
+\]
+and local averages within $7$--$22\%$ of $D_{\mathrm{diag}}$ in random
+sampling.  Numerical optimization from random starts up to $L=10^4$ finds
+shell energy maxima only $1.13$--$1.20$ times $D_{\mathrm{diag}}$.
+
+\subsection{Almost-periodic ceiling and Diophantine caveat}
+For fixed zero sets the frequencies $d_p=\gamma_p-\delta_p$ are not known
+to satisfy rational relations; Kronecker density can then make the
+exponential sum approach its coherent ceiling $\sum_p w_p$, which exceeds
+$D_{\mathrm{diag}}$ by factors $65$, $125$, $235$ for shells
+$(0.5,1]$, $(1,2]$, $(2,4]$ at $q=43,T=100$.  Such alignments may occur
+only at astronomically large $L=\log x$.  The AC2 room $x^\eps$ can
+absorb fixed coherent amplitudes once $L$ is large enough, but a uniform
+proof needs a quantitative Diophantine or discrepancy estimate for linear
+combinations of zero ordinates, which is not available from GRH or zero
+density.
+
+\subsection{Averaged-over-moduli autocorrelation}
+For prime $q$ and cached $q=29,\dots,53$, the averaged autocorrelation
+normalized by $\varphi(q)^2T$ satisfies
+$S_q\asymp c\,\varphi^2T$ (roughly $T S_q/(\varphi^2T^2)$ constant),
+and $\sum_q$ Cauchy at the scale $Q^3T^2$ has an extra factor $T$ of
+room.  Character-shift and offset decompositions show the interference is
+collective: top five shifts contribute only $18$--$32\%$ and effective
+offsets are $60$--$75\%$ of $\varphi(q)-1$.  No sparse reduction is
+available.
+
+\section{Remaining analytic obstructions}
+
+\subsection{Four-prime Type III core}
+Applying the explicit formula to $A_i(\xi)$ at low frequency converts the
+problem into products of short prime/$\Lambda$ sums; character
+orthogonality imposes product congruences.  The sufficient averaged target
+becomes
+\[
+ \mathrm{(TIII)}\qquad
+ \sum_{q\le Q}E_q\ll Q^3T\log^C(qT)
+ \quad (Q\le x^{1-\eps},\ T\ge x^\eps).
+\]
+Standard large sieve/Bombieri--Vinogradov bounds lose a factor
+$\varphi$ or $Q$ on the symmetric four-prime Type III core; Kuznetsov
+requires a Kloosterman phase; Vaughan reproduces a residual Type III
+sum; Selberg/GPY methods do not control the fixed multiplicative
+congruence.  This is the same parity barrier as in the prime-pair
+problem.
+
+\subsection{Maximal/local equidistribution and Diophantine input}
+Even after shell decomposition and the local Bernstein inequality, one
+needs a maximal/local exponential-sum bound for the dense zero-pair
+frequency set or a Diophantine lower bound on linear combinations of zero
+ordinates.  Finite $L$-scans, random/CUE baselines and numerical
+optimization support the local bounds but cannot exclude rare huge-$L$
+almost-periodic alignments.
+
+\section{Conclusion}
+
+The finite diagnostic programme has narrowed AC2 to two precise analytic
+inputs:
+\begin{enumerate}\itemsep2pt
+\item the RMS/MGF scale
+  \[
+   E_q\ll\varphi(q)^2T\log^C(qT),
+   \qquad
+   \frac1{\varphi}\sum_a e^{tZ_a}\le e^{Ct^2},
+  \]
+\item a maximal/local equidistribution or Type III estimate controlling
+  the dense zero-pair frequency sums (equivalently the four-prime
+  product-congruence core).
+\end{enumerate}
+All deterministic reductions and parameter algebra are Lean-verified.
+No proof of AC2 is claimed; finite diagnostics show that all earlier
+intermediate targets ($\ell^1$, Koff Frobenius, pointwise $A_s$, $D_s$)
+are lossy in the short-height range, while the RMS+Gaussian formulation
+has the correct scaling and matches the random/CUE baselines.
+
+\begin{thebibliography}{9}
+\bibitem{LiLiu26} Y.~Li and J.~Liu, \emph{Goldbach representations and
+  spectral theory of the Riemann zeta function}, preprint (2026).
+\bibitem{KLM26} H.~K.~Kwon, J.~Lee, and Y.~M.~Lim,
+  \emph{Pair correlation of zeros of Dirichlet $L$-functions and primes
+  in short arithmetic progressions}, preprint (2026).
+\bibitem{Yildirim91} C.~Y\i ld\i r\i m, \emph{On the pair correlation of
+  zeros of Dirichlet $L$-functions}, J. Number Theory (1991).
+\bibitem{TT} T.~Tao, \emph{The role of the large sieve in analytic number
+  theory}, expository notes.
+\end{thebibliography}
+
+\noindent\textbf{Data availability.}  All scripts and Lean files are in
+the project repository; the cached zero data used for the diagnostics is
+generated by \texttt{scripts/ac2\_primitive\_probe.py} and stored in the
+gitignored \texttt{data/} directory.
+
+\end{document}

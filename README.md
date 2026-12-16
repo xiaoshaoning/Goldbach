@@ -10,7 +10,7 @@ Research repository by **Shaoning Xiao** (<xiaoshaoning@foxmail.com>).
 > twin-prime theorem over Z** in this repository. The Z-side results are
 > conditional reductions with two open analytic inputs. On the function-field
 > side, Goldbach is proved unconditionally asymptotically for all sufficiently
-> large odd prime powers `q=p^E`, `E>=3`; twin primes hold for `q>212000 p^2`;
+> large odd prime powers `q=p^E`, `E>=3`; twin primes hold for `q>211540 p^2`;
 > the exact Goldbach threshold `q>75353 p^2` remains conditional on a recorded
 > boundary estimate (Lemma BC gap), with a finite residual set of 4515 fields.
 
@@ -29,6 +29,9 @@ Research repository by **Shaoning Xiao** (<xiaoshaoning@foxmail.com>).
   and homological models used: finite-field 'etale/Weil cohomology, analytic
   explicit-formula/Dwork--Cartier structures, integer incidence/exterior
   homology, twisted fixed-modulus model, and tensor-geometry functionals.
+- `docs/paper/ac2_report.pdf` — AC2 report: deterministic reductions and Lean
+  theorems, Fourier factorization, finite diagnostic programme, correct
+  RMS/Gaussian scaling, and the remaining Type III / Diophantine obstructions.
 
 ## Repository layout
 

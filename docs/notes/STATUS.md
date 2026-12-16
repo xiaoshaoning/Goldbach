@@ -1054,3 +1054,5 @@ AC2 CONDITIONAL POINTWISE LEAN (latest): added ac2_conditional_pointwise_bound c
 AC2 ALMOST PERIODIC RESONANCE (latest): Kronecker coherent ceiling Dcoh/Ddiag 65-235; finite L<=1e6 scans miss huge-L alignments; x^eps could absorb if Diophantine scale controlled, currently no input. Finite diagnostic only.
 
 AC2 DIOPHANTINE INPUT (latest): almost-periodic coherence requires Diophantine lower bounds/equidistribution for zero-ordinate linear combinations; no such input from GRH/zero density; x^eps room needs quantitative L0. New independent obstruction.
+
+AC2 REPORT (latest): consolidated AC2 work into docs/paper/ac2_report.tex/pdf (6 pp.); README twin threshold corrected to 211540p²; all original enforcers/Lean compiled.
