@@ -621,3 +621,5 @@ the folder to a local disk first, or run
    Ran q47,53 T100 and cached T-scaling; promoted ratio-Fourier E_q target, added Lean deterministic second-moment-to-max theorem.
 
    Decomposed E_q into Frobenius D_q + cross C_q from cache; both ~phi T^2, cross comparable.
+
+   Shift profile shows D_s uniform, D_norm~phi/T and E_norm~phi/T; Cauchy second-moment target only viable if T large vs phi.

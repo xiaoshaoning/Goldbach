@@ -184,3 +184,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_a_norm_summary.py` | cached E_q/(phi T^2) summary q=29..53 T=25..100; T=100 avg 1.47-2.02 max 3.40; decreases with T | finite diagnostic pass |
 | `lean/Goldbach/AC2RatioBound.lean` | finite Cauchy plus new deterministic `ac2_deviation_normSq_le_sum` (second-moment-to-max) | lake env lean exits 0 |
 | `scripts/ac2_emoment_decomposition.py` | decomposes E_q=D_q+C_q for cached q=29..53 T=25..100; T=100 D_norm~0.77, C_norm~0.70-1.25, C/D~0.9-1.6 | finite diagnostic pass |
+| `scripts/ac2_shift_profile.py` | shift/order profile q=29..53 T=100; D_s uniform ~0.02, D_norm~1.8 phi/T, E_norm~3.9 phi/T; no low-order dominance | finite diagnostic pass |

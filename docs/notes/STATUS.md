@@ -936,3 +936,5 @@ AC2 MOMENT DISTRIBUTION (latest): moment_analysis.py on cached q=29..43 T=100; m
 AC2 A-NORM TARGET (latest): promoted E_q=mean_a|F-A0|^2=sum|A_s|^2 <= phi T^2 log^C as primary target; q47,53 T100 max/(phiT)<=2.277, E_norm<=3.40; T scaling decreases 5.3-5.7->1.5-2.0; Lean theorem ac2_deviation_normSq_le_sum compiled. No proof.
 
 AC2 E_q DECOMPOSITION (latest): cached q=29..53 T=25..100 E_q=D_q+C_q; at T=100 avg D_norm .77, C_norm .70-1.25, C/D .9-1.6; both sides must be controlled, D alone insufficient. Finite diagnostic only.
+
+AC2 SHIFT PROFILE (latest): D_s uniform across s, D_norm~1.8 phi/T, E_norm~3.9 phi/T at T=100; E second-moment Cauchy target needs T>>phi/log^C, so direct Gaussian-extreme max / high-moment target likely needed for uniform q. Finite diagnostic only.
