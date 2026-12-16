@@ -451,3 +451,5 @@ the folder to a local disk first, or run
    D3,d8 p3 and D4,d8 p3 traces computed; order/rank unresolved, normalized traces O1.
 
    Tried four historical routes (stationary phase, averaging, Dwork slopes, Katz monodromy); none closes weighted trace bound.
+
+   Tried averaged k-sum (S2/qn O1 empirically) and p-adic slopes (nonuniform; blocked p5/p7).

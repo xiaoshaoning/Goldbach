@@ -1712,3 +1712,35 @@ weighted trace bound.  Stationary phase reduces to critical-stratum phase
 cancellation; averaging is plausible but needs a new function-field
 large-sieve/Kuznetsov input; Dwork slope splitting is nonuniform; Katz
 monodromy supplies structure but not Frobenius phases.
+
+## Attempts on (a) averaged k-sum/large sieve and (b) p-adic slopes
+
+### (a) Averaged `k`-sum / second moment
+Ran `lemma_bc_second_moment.py` for small `p=3,5`; the observed
+`S2/q^n` values stay `O(1)` (max ~0.82 in the printed range), with
+diagonal dominating and `Off` often negative/smaller.  This supports the
+empirical averaged statement `S2 <= q^{n+o(n)}` (`S2 = D + Off`), but does
+not prove it: the off-diagonal still needs a genuine averaged
+Kuznetsov/large-sieve estimate.  Historical large-sieve/Kloosterman
+methods suggest formulating the target as
+\[
+  \sum_{\deg k=e}|T_F(k)|^2 \le q^{n+o(n)}
+\]
+rather than pointwise `|S_D(Q;k)|` for all `Q,k`; the diagonal bound is
+already `q^{n+o(n)}`, and the entire gap is `Off`.  No new large-sieve
+inequality specific to the function-field slice was found.
+
+### (b) p-adic/Newton slope filtration
+`ff_newton_slope_probe.py` shows:
+- `p=3,d=5,D=2`: mixed slopes `[-2,-1,0]`;
+- `p=5,d=6,D=3`: single slope `[-1]`;
+- `p=7,d=5,D=2 random`: single slope `[0]`.
+Thus slope splitting is not uniform; in the `p=5,p=7` cases all
+eigenvalues lie on one slope, so Dwork/Newton filtration gives no
+cancellation or dimension reduction.  A p-adic improvement would require
+a genuine Dwork lift/unit-root decomposition of the discriminant Kummer
+sheaf, not available from the characteristic polynomials alone.
+
+**Status:** neither route currently improves the FF bound; (a) remains
+the more plausible measured target (`S2/q^n=O(1)` in tests), (b) is
+blocked by uniform slopes in generic good-prime examples.
