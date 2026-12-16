@@ -384,3 +384,4 @@ the folder to a local disk first, or run
    Continued routes1-4: fourth-moment probe near Gaussian; uniform Betti/monodromy/averaged transfer assessed.
    Added L4_AND_BETTI_ATTEMPTS.md; fourth-moment tails and uniform Betti analysis.
    Appended Morse/vanishing/Euler analysis: Artin vanishing i<D recorded; remaining gaps.
+   Added STRATIFICATION_AND_WEIGHT_ATTEMPTS.md: subexp Betti target, Poincare/deck cancellation obstruction, partition-stratification Morse conjecture.

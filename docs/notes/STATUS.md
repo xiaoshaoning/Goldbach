@@ -679,3 +679,5 @@ L4/BETTI FURTHER (latest): `L4_AND_BETTI_ATTEMPTS.md`: fourth moment exact four-
 
 MORSE/VANISHING/EULER ATTEMPTS (latest): appended to L4_AND_BETTI_ATTEMPTS §3-5. Key rigorous partial result: U_D smooth affine dim D, L_chi lisse rank1, so Artin vanishing gives H_c^i(U_D,L_chi)=0 for i<D and H^j=0 for j>D; only i=D..2D remain. No Morse poly(d) stratification, no further middle vanishing, no independent alternating-trace cancellation; duality/deck involution do not bound.
 
+STRATIFICATION/WEIGHT/VANISHING ATTEMPTS (latest): `STRATIFICATION_AND_WEIGHT_ATTEMPTS.md`; observation: subexponential Betti B(U_D,L)<=exp(o(d)) suffices for FF (gives q^{d/2+o(d)} saving); multiplicity partitions p(d)=exp(o(d)) natural target, but stratum config cohomology/non-NC monodromy uncontrolled. Poincare duality pairs i,2D-i same sign reciprocal weights q^D/alpha, no automatic trace cancellation; deck involution splits but original trace. Coordinate-slice Morse/Lefschetz blocked; formulate V_subexp/Morse-subexp conjectures.
+
