@@ -598,3 +598,5 @@ REVIEW PASS (latest): centralized duplicated sieve helpers in `scripts/numeric_u
 
 GALOIS INVESTIGATION (latest): `GALOIS_GROUP_ACTION_INVESTIGATION.md` examines whether Gal(Qbar/Q)/SGA/Grothendieck can address gaps. Findings: FF uses canonical Frob_q + Deligne purity; over Q no canonical Frobenius/weight bound, Spec Z no finite-field trace formula, mu not finite-dimensional Galois trace, and cyclotomic Galois quotient is abelian so max_a is non-conjugacy Fourier l-infinity; none closes AC2 or twisted EH_mu; modest group Fourier/anabelian/Langlands paths only reformulate obstructions.
 
+FF-GALOIS IMPROVEMENT NOTE (latest): `FF_GALOIS_IMPROVEMENTS.md` analyzes whether further Galois action improves FF. Already fully used (Frobenius/discriminant/Deligne purity); possible gains only via exact Betti/gcd(E1,E2) overlap in SS22 degree bound R=112->101 or fixed-q exact cohomology, both open; Bagshaw 9/10, twin modulus-degree restriction, and Lemma BC coprime product need new analytic/cohomological bounds, not merely Frobenius purity.
+
