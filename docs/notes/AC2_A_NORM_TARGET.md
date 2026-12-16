@@ -13,12 +13,13 @@ with
 E_q:=\frac1{\varphi(q)}\sum_{a\bmod q}|F_{q,a}-A_0|^2
 =\sum_{s\ne0}|A_s|^2
 \]
-by Parseval.  Cauchy over the phi(q) residues gives
+by Parseval.  The deterministic bound `normSq(F a-A0) <= sum_b
+normSq(F b-A0) = phi(q) E_q` gives
 \[
-\max_a |F_{q,a}-A_0|^2 \le E_q
+\max_a |F_{q,a}-A_0|^2 \le \varphi(q) E_q,
+\qquad
+\max_a |F_{q,a}-A_0| \le \sqrt{\varphi(q) E_q}.
 \]
-(equivalently `max_a |F-A0| <= sqrt(E_q)`? wait: `normSq(F a-A0) ≤ sum_b
-normSq(F b-A0)=phi(q) E_q`, so `max ≤ sqrt(phi(q) E_q)`).
 Thus the sufficient target is
 \[
 E_q \ll \varphi(q)\,T^2\log^C(qT)
