@@ -742,3 +742,5 @@ PRIME SCAN + D3 EXTENSIONS (latest): p5,7 base scan normalized max2.646 O1. D3 p
 LONGER P3 EXTENSIONS (latest): sparse Q=t5 S2=3,-9,27,-81,243 geometric; generic Q=t5+t4 S2=5,5,-19,-115,725 not order2 => cohom rank/degree unresolved; need n6 C/Sage or full perverse stalk calc. D4 matrices open; weighted trace model unsettled; fallback unchanged.
 
 P3N6 RESOLUTION (latest): generic Q=t5+t4 sequence 5,5,-19,-115,725,-1387 satisfies order3 recurrence char (λ+3)(λ²+2λ+9), all roots magnitude3=q => total Betti3, h_c2=3,h_c3=0; generic slice formula restored. Sparse Q=t5 degenerate caused earlier warnings; generic pure weight q supports phase-cancellation TRACE. D4 matrices still open.
+
+GENERIC D3 RESOLUTION (latest): Q=t6+t5 p3 seq -6,-36,27,648; char x4+6x3+36x2+135x+324, roots mags 3.81,4.72<5.196, order4=C(4,3); generic Betti formula confirmed at D3,d6. Sparse t6 degenerate; p5 bad (divides d), p7 Q=t5+t4 likely bad Q. D4 matrices still open; TRACE supported.

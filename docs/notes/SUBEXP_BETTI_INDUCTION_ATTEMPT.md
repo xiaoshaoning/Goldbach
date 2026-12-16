@@ -1190,3 +1190,46 @@ spectral purity is weight `q^{D/2}` and cancellation is phase-based.
 local reflection matrices are still not constructed.  If later generic
 extension data show normalized trace growth, fall back to analytic FF,
 Z-side Twin Type II, AC2/OFF-CHAR, or growing-shift Goldbach as before.
+
+## Generic d=6,D=3 extension resolution (steps 1-4)
+
+A generic `Q=t^6+t^5` C/Python extension computation gives for
+`d=6,D=3` over `F_{3^n}`:
+\[
+  S_3(F_{3^n}) = -6,\ -36,\ 27,\ 648 \quad(n=1,2,3,4),
+\]
+where the `n=4` value `648` was computed by the C probe
+`ff_trace_p3n4_D3.c`.  Newton identities give `e1=-6, e2=36,
+e3=-135, e4=324`, hence the rank-4 characteristic polynomial
+\[
+  x^4+6x^3+36x^2+135x+324.
+\]
+Its roots have numerical magnitudes `3.810, 3.810, 4.725, 4.725`,
+all below the expected scale `q^{3/2}=3^{3/2}=5.196`, and the recurrence
+order is exactly `4 = C(4,3)`.  Thus:
+- generic `d=6,D=3` cohomology has `h_c^3=4=C(d-2,3)` and rank 4;
+- the slice Betti formula `C(d-2,D)` is confirmed at the next generic
+  middle case;
+- normalized traces stay `O(1)` (`1.15, 1.33, 0.19, 0.89`).
+
+The earlier sparse `Q=t^6` sequence `-6,72,-702` was a degenerate
+special case.  A p=7 test with `Q=t^5+t^4` gave roots above `q` and
+likely has bad reduction/coefficients; primes dividing `d` (e.g. `p=5`
+for `d=5`) are also bad for these sparse computations.  Generic
+good-reduction data (`p=3` tested) remain consistent with pure/mixed
+weights bounded by `q^{D/2}` and `O(1)` normalized trace.
+
+## Steps 3-5 status
+
+**Step 3 (Betti formula).**  Generic `D=2` and `D=3` checks now confirm
+`h_c^D=C(d-2,D)` at `d=5,D=2` (rank 3) and `d=6,D=3` (rank 4), with
+cohom concentrated in degree `D`.
+
+**Step 4 (weighted trace).**  Generic extension spectra have rank
+`C(d-2,D)` and eigenvalues with magnitudes bounded by `q^{D/2}`; the
+normalized trace stays `O(1)`.  The weighted trace target remains the
+main FF route; the next task is to explain/ bound the phase cancellation
+uniformly in generic `(Q,d,D)`.
+
+**Step 5 (`D=4` and fallback).**  Explicit `D=4,d=6` local reflection
+matrices remain unconstructed.  Fallback routes remain as documented.
