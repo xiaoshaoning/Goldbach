@@ -960,3 +960,5 @@ AC2 AVG AUTOCORR LEAN (latest): added Lean theorem ac2_summed_maxdev_bound ((sum
 AC2 AVG AUTOCORR T-SCALING (latest): T*S_avg_norm roughly constant ~29-33 actual, ~16-18 CUE (logx100); S_q~c phi^2 T, so averaged target Q^3 T^2 has extra T margin; stronger Q^3 T target plausible; analytic proof still open.
 
 AC2 SHIFT MAX TARGET (latest): pointwise |A_s|<<Tlog^C would give L1/triangle AC2; cached q=29..53 max |A_s|/(Tlog)<=1.04, avg .28-.60 decreasing T. Still needs cancellation across i in A_s (Cauchy loses sqrt phi). Finite diagnostic only.
+
+AC2 SHIFT GAUSSIAN (latest): max_s |A_s|/sqrt(D_s) tracks sqrt(2log phi) (ratio .78-1.22), avg |A|²/D 1.5-3; pointwise shift target splits into D_s<=T²polylog + maximal incoherence max A_s²/D_s<=log(qT). Finite diagnostic only.

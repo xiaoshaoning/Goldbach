@@ -645,3 +645,5 @@ the folder to a local disk first, or run
    Observed autocorr S_q~c phi^2 T (T*S_norm constant), giving extra T room in averaged target.
 
    Added pointwise shift-coefficient bound target/probe; max|A_s|~O(T log) supported.
+
+   Added shift Gaussian/D_s probe; pointwise A_s splits into D_s scale and maximal incoherence over shifts.
