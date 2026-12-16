@@ -231,3 +231,24 @@ roots), i.e. to **partition strata** of `d`; the desired `VC(d)` must show
 that the total vanishing-cycle cohomology over all these polynomial-many
 values grows only at partition scale, rather than each value costing a
 full `d^{D-1}` fiber bound.
+
+
+## Finite-field stratification of D=2 critical points
+
+`scripts/ff_slice_partition_strata_probe.py` fixes generic high
+coefficients over `F_p` (`p=13,17,19,23`), enumerates critical points
+`Disc(c0,c1)=0`, `dDisc/dc0=0`, and factors the corresponding polynomial
+`f` to record its root-multiplicity partition over the algebraic closure.
+Aggregated observations:
+- `d=3`: only `(3)`.
+- `d=4`: `(2,2)`, `(3,1)`, `(4)`.
+- `d=5`: `(5)`, `(3,1,1)`, `(2,2,1)`.
+
+Every observed pattern is a **singular root partition** (a root of
+multiplicity `>=3` or at least two double roots).  The resultant degree
+`d(d-2)` counts these critical points with multiplicity over the closure;
+the partition types are a subset of partitions of `d`, hence at most
+`p(d)` types.  This supports the picture that the `O(d^2)` critical values
+collapse into `<=p(d)` multiplicity types; proving `VC(d)` still requires
+bounding the total vanishing-cycle Betti carried by each type uniformly in
+`D`, not just counting types.

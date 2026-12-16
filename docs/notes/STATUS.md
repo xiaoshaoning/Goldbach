@@ -691,3 +691,5 @@ RELATIVE VANISHING-CYCLE TARGET (latest): ff_slice_projection_probe.py checks de
 
 VC D2 CRITICAL VALUES (latest): ff_slice_strata_probe.py: critical-value resultant degree in c1 is d(d-2) for d=3,4,5 (3,8,15), polynomial O(d^2); naive VC still costs O(d^2)*fiber Betti; need partition-stratum cancellation over critical values.
 
+D2 CRITICAL PARTITION STRATA (latest): ff_slice_partition_strata_probe.py over Fp p=13..23 classifies D=2 critical points by root-multiplicity partition: d3 (3); d4 (2,2),(3,1),(4); d5 (5),(3,1,1),(2,2,1). All singular partitions (part>=3 or two doubles); <=p(d) types support collapse picture, VC bound still open.
+

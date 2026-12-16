@@ -390,3 +390,4 @@ the folder to a local disk first, or run
    Full braid sign Betti probe: acyclic for d=2..5, so slice target must use relative cohom not total braid homology.
    Relative VC(d) target formulated; slice projection degree probe added.
    D=2 critical-value degree d(d-2) verified; polynomial count documented.
+   D=2 critical points classified by root partition over finite fields; all singular partitions.
