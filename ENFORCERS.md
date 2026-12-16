@@ -101,6 +101,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ff_trace_extensions_generic_probe.py` | p=3 d=5 D=2 extension traces n=1..5 sparse/generic Q | sequences 3..243 and 5..725 |
 | `scripts/ff_trace_extensions_D3_probe.py` | d=6 D=3 p=3 extension traces -6,72,-702 | diagnostic |
 | `scripts/ff_trace_p5n3_D3.c` | C p=5 F125 generic D=3 probe | compiled/run |
+| `scripts/ff_trace_p5n4_D3_random.c` | OpenMP C p=5 F625 rank-4 completion S3=-1250 | compiled/run (20 cores) |
 | `scripts/ff_trace_p5n3_D3_random.c` | C p=5 F125 random-high D=3 probe S3=0 | compiled/run |
 | `scripts/ff_trace_p7n3_random.c` | C p=7 F343 random-high D=2 probe S2=57 | compiled/run |
 | `scripts/ff_trace_p3n4_D3.c` | C probe generic Q=t6+t5 over F_{3^4}, D=3 S3=648 | compiled/run |

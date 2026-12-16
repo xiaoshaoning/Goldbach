@@ -1272,3 +1272,41 @@ The weighted phase-cancellation target remains the main FF route.
 
 **Step 5 (fallback).**  Fallback routes remain unchanged if later good
 prime higher-degree data show growth.
+
+## Good-prime rank-4 completion at p=5, d=6, D=3 (step 1)
+
+An OpenMP C probe (`ff_trace_p5n4_D3_random.c`, 20 cores, ~163s)
+computed the missing `n=4` value for the random-high `d=6,D=3` case:
+\[
+  S_3(F_{5^n}) = 0,\ -50,\ 0,\ -1250\quad(n=1,2,3,4).
+\]
+Newton identities give `e1=0, e2=25, e3=0, e4=625`, hence
+\[
+  x^4+25x^2+625.
+\]
+Equivalently `y=x^2` solves `y^2+25y+625=0`, so all four roots have
+`|x|=5=q`.  The recurrence order is `4=C(4,3)`, confirming:
+- generic `d=6,D=3` has rank `4`, so `h_c^3=C(d-2,3)=4` at good prime
+  `p=5` as well;
+- all eigenvalues are bounded by `q^{D/2}` (in fact by `q` here);
+- normalized traces stay `O(1)`/decay (`0.4, 0.08` for n=2,4).
+
+This removes the bad-prime `p=3` concern and confirms the rank-4 Betti
+formula at `p=5`.
+
+## Step 2-5 status
+
+**Step 2 (p=7 random generic D=2).**  Already confirmed:
+`S_2=9,45,57`, char poly `x^3-9x^2+18x+62`, roots magnitudes
+`1.71,6.02,6.02<7`.
+
+**Step 3 (D=4 matrices).**  Still not constructed; the open finite
+`D=4,d=6` reflection-matrix verification remains.
+
+**Step 4 (weighted trace).**  Good-prime data at `p=5,d=6,D=3` and
+`p=7,d=5,D=2` confirm rank `C(d-2,D)` and eigenvalue magnitudes
+`<=q^{D/2}`; normalized traces stay `O(1)`.  The generic phase-
+cancellation/weighted trace theorem remains the main FF target.
+
+**Step 5 (fallback).**  Unchanged if later good-prime higher-degree data
+show growth.

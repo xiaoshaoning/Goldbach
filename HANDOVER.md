@@ -431,3 +431,5 @@ the folder to a local disk first, or run
    Generic d6 D3 char poly obtained: rank4, roots below q^{3/2}; Betti formula confirmed at D3; sparse Q degenerate.
 
    Good-prime checks: p5 random D3 0,-50,0; p7 random D2 char poly roots<7.
+
+   p5 n4 random D3 S4=-1250; char x4+25x2+625 rank4 roots |x|=5; good-prime Betti confirmed.
