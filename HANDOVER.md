@@ -713,3 +713,5 @@ the folder to a local disk first, or run
    Recorded local-average proof attempt; average vs max gap isolated.
 
    Quantified absolute additive energy loss 41-156; phase cancellation required.
+
+   Random large-logx sampling up to1e6 shows no resonances.

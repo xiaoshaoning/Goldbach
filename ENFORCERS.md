@@ -229,3 +229,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_local_bernstein_longL.py` | extended --nrandom; 20 centers q43 shells; worst localavg/Ddiag 1.222, Bernstein<=1.068 | finite diagnostic pass |
 | `docs/notes/AC2_LOCAL_AVG_PROOF_ATTEMPT.md` | records local-average expansion, abs additive energy blowup, and average-vs-max large-sieve obstruction | documentation pass |
 | `scripts/ac2_additive_energy_probe.py` | absolute additive energy shell bound q43; Wabs/Ddiag 41-156, too big | finite diagnostic pass |
+| `scripts/ac2_random_large_logx_probe.py` | random logx in [5,1e6] q=43,47,53 T=100; max maxdev/(phiT)<=.790, avg~.50, no high resonance | finite diagnostic pass |

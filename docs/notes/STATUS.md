@@ -1028,3 +1028,5 @@ AC2 LOCAL AVG DISTRIBUTION (latest): 20 random large-L centers q43; localavg/Ddi
 AC2 LOCAL AVG PROOF ATTEMPT (latest): local average =Ddiag+oscillatory dense-frequency sum; absolute bound huge; long-L large sieve gives average not max; missing maximal/local exponential-sum/equidistribution theorem. Finite diagnostics consistent but proof blocked.
 
 AC2 ADDITIVE ENERGY (latest): absolute shell cross-term bound Wabs/Ddiag=41-156; phase cancellation essential; no triangle-bound local average proof. Finite diagnostic only.
+
+AC2 RANDOM LARGE LOGX (latest): 25 random logx up to1e6 q43,47,53 T100; max maxdev/(phiT)<=.790 avg~.50; E_norm<=2.88; no resonance. Finite diagnostic only.
