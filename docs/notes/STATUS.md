@@ -920,3 +920,5 @@ LEVENT GRH ABSORPTION AC2 (latest): absorb GRH on-line zeros, CM theta D local v
 TWO-INSERTION THETA RS AC2 (latest): formal Hermitian period of two CM theta lifts/doubling gives signed integrand and product L; but two-variable Stepanov/determinant sign cancellation, family-uniform level aspect/max_a, integer mu/Lambda parity identity, zero-pair explicit formula/repulsion all missing. No proof.
 
 TWO-INSERTION DOUBLING ATTEMPT (latest): classical theta/Heisenberg Hermitian period gives additive orthogonality, not multiplicative mr=ns; character insertion returns abelian Fourier core; Siegel theta counts rep numbers not Lambda/mu parity; no two-var Stepanov/conductor/zero-pair. No proof.
+
+LOGARITHM LINEARIZATION AC2 (latest): discrete log makes mr=ns additive mod q-1 but loses integer prime size/Lambda/parity/zero window; analytic log/d log L gives additive prime powers/Lambda as D-module in s but infinite/no finite Frobenius and zeros analytic pair correlation still open. No proof.

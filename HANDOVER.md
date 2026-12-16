@@ -605,3 +605,5 @@ the folder to a local disk first, or run
    Attempted two-insertion Rankin-Selberg theta-lift for AC2; formal Hermitian period, four inputs still missing.
 
    Tried classical doubling/theta kernel for two-insertion AC2; additive vs multiplicative mismatch, character insertion returns core.
+
+   Assessed discrete/analytic logarithm linearization for AC2; loses Lambda/parity/zero pair, no finite Frobenius.
