@@ -355,3 +355,4 @@ the folder to a local disk first, or run
    Added number_field_goldbach_probe.py and NUMBER_FIELD_GOLDBACH_EVIDENCE.md (norm-2 local obstructions/evidence in Z[i], Z[omega]).
    Added ZHANG_TAO_MAYNARD_APPLICABILITY.md: bounded-gap/log-Chowla methods do not fill remaining gaps.
    Added docs/paper/cohomology_theories.tex/pdf survey of cohomological/homological models.
+   goldbach_full now self-contained 25 pages with cohomology details and Appendices A-D proofs; no internal note/paper dependency.

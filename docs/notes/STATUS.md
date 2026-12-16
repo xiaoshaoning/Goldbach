@@ -619,3 +619,5 @@ GOLDBACH_FULL USAGE SECTION (latest): added §6.2 "Where each structure enters t
 
 GOLDBACH_FULL EXPANDED (latest): merged cohomology_theories detail into goldbach_full §6 (étale/Weil, explicit formula/Dwork-Cartier, incidence/exterior, twisted C_{Z,q}, tensor H/J/P, Frobenius candidates, maps, usage table, Galois threshold scope, gap analysis); PDF now 19 pages.
 
+GOLDBACH_FULL SELF-CONTAINED (latest): removed dependencies on internal papers/notes; embedded cohomology theories detail (19→25 pages) and appendices A-D: Euler-product FF lemmas 1-3 proofs, twin Prop h-twin proof, short/long-divisor asymptotic slicing, exact-degree discriminant-radical proof + 4515 residual; internal note refs removed; PDF 25 pages compiled clean.
+

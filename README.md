@@ -12,8 +12,10 @@ Research repository by **Shaoning Xiao** (<xiaoshaoning@foxmail.com>).
 
 ## Papers
 
-- `docs/paper/goldbach_full.pdf` — full status paper: both sides, proofs and
-  gaps, numerical enforcers, Lean verification scope.
+- `docs/paper/goldbach_full.pdf` — self-contained full paper (25 pp.): both sides,
+  proofs and gaps, detailed cohomological/homological models, appendices for
+  Euler products, twin input, asymptotic slicing and exact-degree bound,
+  numerical enforcers, Lean verification scope.
 - `docs/paper/ff_goldbach_note.pdf` — detailed function-field note: unconditional
   asymptotic Goldbach, conditional exact threshold with erratum, twin primes,
   Euler-product lemmas.
