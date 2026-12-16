@@ -623,3 +623,5 @@ GOLDBACH_FULL SELF-CONTAINED (latest): removed dependencies on internal papers/n
 
 LEAN CLAIM AUDIT (latest): added `FullClaims.lean` (rational R/gcd implications) and `LEAN_CLAIM_AUDIT.md` mapping every deterministic claim in goldbach_full to Lean theorem, documenting which analytic/no-go statements remain unformalized (Euler product lemmas, transfer estimates, slicing, polynomial-degree proof, infinite crosscuts, no-go claims, cited external theorems).
 
+COHOMOLOGY BROAD APPLICATIONS (latest): `COHOMOLOGY_BROADER_APPLICATIONS.md` surveys broader uses: finite-field etale/Weil (already broad: trace functions, character sums, function fields); order complexes/general poset Mobius topology, matroids/arrangements/Stanley-Reisner; exterior free-fermion/squarefree sieve/Redheffer; twisted cyclotomic finite Fourier/Hecke L models; Dwork-Cartier p-adic/modular; tensor excess-template; explicit formula/compression; research feasibility table; no RH/Goldbach/parity claims.
+

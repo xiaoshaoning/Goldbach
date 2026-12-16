@@ -356,3 +356,4 @@ the folder to a local disk first, or run
    Added ZHANG_TAO_MAYNARD_APPLICABILITY.md: bounded-gap/log-Chowla methods do not fill remaining gaps.
    Added docs/paper/cohomology_theories.tex/pdf survey of cohomological/homological models.
    goldbach_full now self-contained 25 pages with cohomology details and Appendices A-D proofs; no internal note/paper dependency.
+   Added COHOMOLOGY_BROADER_APPLICATIONS.md survey of broader applications/extensions.
