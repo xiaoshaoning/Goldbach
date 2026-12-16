@@ -78,6 +78,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_complex_char_probe.py` | finite all-character prime moduli q=5,7,11, T=30; weighted F_{q,a}(x,T) | log x=0 max/avg up to 8.95; log x=10,100 ratio 1.2-1.8 |
 | `scripts/ac2_principal_real_probe.py` | principal/real/complex F decomposition q5/7/11; principal tiny, complex dominates | diagnostic |
 | `scripts/ac2_offdiag_q_average_probe.py` | q=5..13 offdiag K energy probe; ratios <=.162 | diagnostic |
+| `scripts/nonabelian_heisenberg_parseval_probe.py` | finite Heisenberg H3 nonabelian Plancherel/Parseval probe | verified |
 | `scripts/ac2_ratio_l2_probe.py` | ||A_non||2 and K Frobenius norm probe; K norm~T²log² | diagnostic |
 | `scripts/ac2_ratio_T_scaling_probe.py` | A_s nonprincipal T-scaling q5/7/11 T10..30; max/T O1, max/(T logqT)<=.44 | diagnostic |
 | `scripts/ac2_ratio_s_profile_probe.py` | ratio coefficients A_s by order; nonprincipal ~T scale | diagnostic |

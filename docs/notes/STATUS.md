@@ -888,3 +888,5 @@ CSY METHODS AC2 (latest): Soundararajan/Young/Conrey-Iwaniec-Soundararajan fourt
 AC2 DECOMPOSITION ATTEMPT (latest): Fourier dyadic kernel -> compact support bands + tail e^-2K requires K~logT no uniform Montgomery; log-window dyadic pieces no AFE; gcd/principal/real split leaves primitive 4-prime core; q,T regimes leave middle; decomposition isolates same missing core.
 
 MATH PHYSICS IMITATION AC2 (latest): trace-determinant identity bookkeeping no Selberg; replica needs ensemble none; encounter graph leaves primitive four-prime core/no small parameter; random Euler/GMC heuristic only; finite abelian Fourier no nonabelian Selberg. No proof.
+
+NONABELIAN TOEPLITZ ATTEMPT (latest): Heisenberg H3 nonabelian Plancherel verified; candidates Heisenberg/Weil/GL2(Fq); nonabelian Selberg needs Haar/ensemble/product potential absent from Lambda weights; local reps no zero-pair/level bound. No AC2 proof.
