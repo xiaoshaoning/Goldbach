@@ -116,3 +116,5 @@ interpretation remaining external.
 - `lean/Goldbach/AC2RatioBound.lean`: `ac2_mgf_max_bound` verifies deterministic exponential-moment-to-maximum step; the MGF bound (SG) is an external analytic condition.
 
 - `lean/Goldbach/AC2RatioBound.lean`: `ac2_autocorrelation_bound` verifies deterministic DFT/autocorrelation bound `normSq(sum z_s A_s) <= sum_h ||R_h||` for unit additive character z; the arithmetic size bound on `R_h` is external.
+
+- `lean/Goldbach/AC2RatioBound.lean`: `ac2_conditional_endpoint_bound` verifies final algebra `M<=NTX` from `E<=N²TL`, `M²<=KE`, `KL<=TX²`; analytic RMS/MGF inequalities external.

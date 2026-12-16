@@ -725,3 +725,5 @@ the folder to a local disk first, or run
    Wrote quantitative Type III target and tool-loss analysis.
 
    Optimized shell kernel over L; max/Ddiag ~1.2, no resonance.
+
+   Added Lean conditional endpoint algebra ac2_conditional_endpoint_bound.

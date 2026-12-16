@@ -313,4 +313,40 @@ theorem ac2_autocorrelation_bound
           intro h _
           rw [hz h, one_mul]
 
+
+/-- Final algebraic combination of the RMS and sub-Gaussian targets.
+
+If `E` (mean-square deviation) satisfies `E <= N^2 * T * L`, the maximum
+deviation satisfies `M^2 <= K * E` (where `K=4 C log N` from the MGF
+bound), and `K * L <= T * X^2`, then `M <= N * T * X`.  This isolates the
+final parameter inequality for `X=x^eps`. -/
+theorem ac2_conditional_endpoint_bound
+    (N : ℕ) (E M K T L X : ℝ)
+    (hK : 0 ≤ K) (hT : 0 ≤ T) (hX : 0 ≤ X)
+    (hE : E ≤ (N : ℝ) ^ 2 * T * L)
+    (hM : M ^ 2 ≤ K * E)
+    (hpar : K * L ≤ T * X ^ 2) :
+    M ≤ (N : ℝ) * T * X := by
+  have hE' : K * E ≤ K * ((N : ℝ) ^ 2 * T * L) :=
+    mul_le_mul_of_nonneg_left hE hK
+  have hKL : K * ((N : ℝ) ^ 2 * T * L)
+      = (N : ℝ) ^ 2 * T * (K * L) := by ring
+  have hpar' : (N : ℝ) ^ 2 * T * (K * L)
+      ≤ (N : ℝ) ^ 2 * T * (T * X ^ 2) := by
+    exact mul_le_mul_of_nonneg_left hpar
+      (by positivity)
+  have hM2 : M ^ 2 ≤ ((N : ℝ) * T * X) ^ 2 := by
+    calc
+      M ^ 2 ≤ K * E := hM
+      _ ≤ K * ((N : ℝ) ^ 2 * T * L) := hE'
+      _ = (N : ℝ) ^ 2 * T * (K * L) := hKL
+      _ ≤ (N : ℝ) ^ 2 * T * (T * X ^ 2) := hpar'
+      _ = ((N : ℝ) * T * X) ^ 2 := by ring
+  have hNTX : 0 ≤ (N : ℝ) * T * X := by positivity
+  by_contra hle
+  have hgt : (N : ℝ) * T * X < M := lt_of_not_ge hle
+  have hsq : ((N : ℝ) * T * X) ^ 2 < M ^ 2 := by
+    nlinarith [hNTX, hgt]
+  linarith
+
 end Goldbach

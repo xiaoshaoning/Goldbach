@@ -91,3 +91,13 @@ Thus the exact quantitative gap is a proof of (TIII-RMS) / the shellwise
 maximal estimate; no known analytic tool closes it, and the missing loss
 is a polynomial factor of `q`/`Q` or lack of parity-breaking/cancellation
 in the four-prime Type III congruence.
+
+## Lean-verified conditional endpoint algebra
+
+Added `ac2_conditional_endpoint_bound` in
+`lean/Goldbach/AC2RatioBound.lean`: if
+`E <= N^2 T L`, `M^2 <= K E`, and `K L <= T X^2` with `K,T,X>=0`, then
+`M <= N T X`.  This formalizes the final algebraic combination of the RMS
+target (`E ≤ φ² T L`) and the MGF/Gaussian maximum bound (`M² ≤ K E`,
+`K=4C log φ`), leaving only the analytic inequalities `E≤...` and `KL≤TX²`
+as external conditions.  Compiled successfully.
