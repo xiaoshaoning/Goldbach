@@ -835,3 +835,48 @@ routes remain:
 - Goldbach growing-shift `h=N` problem.
 These are kept documented in the corresponding project notes and are not
 affected by the slice Betti/trace calculation.
+
+## Test of the naive node-trace conjecture (step 1): falsified
+
+At `d=5,D=2` with `Q=t^5`, the node factor of the discriminant curve is
+`5u^3+1` (the other factor `5u^3-4` is the cusp locus, `Delta=0`).
+`ff_node_trace_test_probe.py` compares rational node roots with
+`S_2(Q)=sum_{h deg2} mu(t^5-h)`:
+- `p=3`: 1 rational node, `S_2=3 = p*1`;
+- `p=11`: 1 rational node, `S_2=-11 = -p*1`;
+- `p=7`: 0 rational nodes, `S_2=18 != p*0`.
+
+Thus the naive formula `S_D = q^{D/2} * (# rational nodes)` is
+**false**: non-rational Frobenius orbits and/or mixed Frobenius weights
+contribute (at `p=7`, the node polynomial has no rational root yet
+`S_2=18`).  The normalized trace `18/7=2.57` still remains `O(1)`-few,
+so `TRACE` scaling is not contradicted, but the explanation via rational
+nodes alone is incorrect.  The refined target must compute the actual
+Frobenius eigenvalues/weights on node/cluster cohomology, not just count
+rational nodes.
+
+## Remaining structural pieces and decisions (steps 2-5)
+
+**Step 2 (`D=4` explicit structure).**  The numerical slice recurrence
+`C(d-1,4)=5`, fiber rank `C(4,3)=4`, prediction `h_c^4(U_4)=1` at
+`d=6` is checked (`ff_slice_D4_count_probe.py`), but explicit local
+reflection matrices for the five codimension-4 strata are still not
+written.  This remains a finite computational target.
+
+**Step 3 (structural proofs/Lean).**  Bertini/incidence irreducibility
+and the local rank-one reflection lemma remain documented conditions;
+the Lean `SliceBetti.lean` covers the deterministic binomial recurrence
+and boundary values.  `LEAN_CLAIM_AUDIT.md` records the separation.
+
+**Step 4 (FF direction).**  The trace scaling data (`p=2,d<=8`,
+`p=3,d<=7`) support `TRACE(d)`, but the naive rational-node proof is
+falsified.  The next mathematical task is to compute the actual
+Frobenius action/weights on the node/cluster cohomology (not only fixed
+nodes) and see whether cancellation can be proved via mixed weights or
+Frobenius orbits.
+
+**Step 5 (fallback).**  If the true Frobenius-weight calculation does
+not yield `TRACE(d)`, fall back to the independent analytic FF routes
+(Sawin/AP, constrained affine-box Mu cancellation, exact residual 4515
+fields), Z-side Twin Type II, AC2/OFF-CHAR, and growing-shift Goldbach,
+as documented in their notes.
