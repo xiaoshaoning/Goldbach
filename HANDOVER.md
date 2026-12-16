@@ -699,3 +699,5 @@ the folder to a local disk first, or run
    Local Bernstein shell probe; promising local bound but short-L coherence huge.
 
    Sup_T probe: cumulative maximum attained at largest T in tested cases.
+
+   Added MGF probe and explicit sub-Gaussian target (SG).
