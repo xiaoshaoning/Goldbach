@@ -870,3 +870,5 @@ AC2 COHOMOLOGY EXTENSIONS (latest): constructed divided-power sector (all prime 
 KAKEYA/DECOUPLING AC2 ATTEMPT (latest): product phase flat bilinear mixed Hessian constant; van der Corput/Weil exhausts geometry; prime weights/parity/zero repulsion untouched; no curved reduction found. Hong Wang tools not applicable without new reduction.
 
 AC2 MOBIUS INCIDENCE ATTEMPT (latest): C_AC2 = direct sum over mr=ns tuples of tensor interval complexes; Euler char encodes four-Lambda congruence; Betti ~X^4/q huge, no cross-fiber differential, no Frobenius purity/Weil; fixed-q twist only bookkeeping. Does not prove Koff bound.
+
+AC2 CROSS-FIBER DIFF ATTEMPT (latest): scaling m,n by same p preserves congruence and squares zero, but degree +2, Euler chi~X^4/q prevents acyclic compression; truncation boundary; divided powers break nilpotence; same-side transfers degree0/zero homology. No small model.
