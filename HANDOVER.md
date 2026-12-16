@@ -639,3 +639,5 @@ the folder to a local disk first, or run
    Decomposed autocorrelation bound: cross pairs dominate and lags spread; collective Type III core.
 
    Added averaged-over-moduli autocorrelation probe/target; finite scaling O(1) and tight.
+
+   Added Lean theorem for averaged-moduli Cauchy step in averaged autocorr target.

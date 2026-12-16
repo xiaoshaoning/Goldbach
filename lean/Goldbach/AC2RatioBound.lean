@@ -158,4 +158,30 @@ theorem ac2_ratio_l1_bound
           intro s _
           rw [hz s, one_mul]
 
+
+/-- Cauchy over moduli: if each per-modulus deviation satisfies
+`m q ^ 2 <= S q`, then the sum over `N` moduli obeys
+`(sum q, m q)^2 <= N * sum q, S q`.  This is the deterministic
+averaged-over-moduli step from the autocorrelation bound `m q^2 <= S_q`. -/
+theorem ac2_summed_maxdev_bound
+    {N : ℕ} (S m : Fin N → ℝ)
+    (h : ∀ q, m q ^ 2 ≤ S q) :
+    (∑ q : Fin N, m q) ^ 2
+      ≤ (N : ℝ) * ∑ q : Fin N, S q := by
+  have h1 : (∑ q : Fin N, m q) ^ 2
+      ≤ (Fintype.card (Fin N) : ℝ) * ∑ q : Fin N, m q ^ 2 := by
+    simpa using (_root_.sq_sum_le_card_mul_sum_sq
+      (s := (Finset.univ : Finset (Fin N))) (f := m))
+  have h2 : ∑ q : Fin N, m q ^ 2 ≤ ∑ q : Fin N, S q := by
+    apply Finset.sum_le_sum
+    intro q _
+    exact h q
+  have hcard : (Fintype.card (Fin N) : ℝ) = (N : ℝ) := by simp
+  calc
+    (∑ q : Fin N, m q) ^ 2
+        ≤ (Fintype.card (Fin N) : ℝ) * ∑ q : Fin N, m q ^ 2 := h1
+    _ ≤ (Fintype.card (Fin N) : ℝ) * ∑ q : Fin N, S q := by
+          exact mul_le_mul_of_nonneg_left h2 (Nat.cast_nonneg _)
+    _ = (N : ℝ) * ∑ q : Fin N, S q := by rw [hcard]
+
 end Goldbach

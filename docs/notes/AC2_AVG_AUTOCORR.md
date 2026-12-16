@@ -48,3 +48,13 @@ Findings:
   `sum_{q<=Q} S_q << Q^3 T^2 log^C` via large sieve/character orthogonality
   across moduli; this is weaker than a uniform per-modulus bound and matches
   the AC2 summatory structure.
+
+## Lean-verified averaged-moduli Cauchy step
+
+Added `ac2_summed_maxdev_bound` to `lean/Goldbach/AC2RatioBound.lean`:
+for finite moduli `Fin N`, if `m q ^ 2 <= S q` for all `q`, then
+\[
+\left(\sum_q m_q\right)^2 \le N \sum_q S_q .
+\]
+Compiled with `lake env lean`.  The arithmetic bound on `S_q` (the
+autocorrelation sum) remains the external condition.
