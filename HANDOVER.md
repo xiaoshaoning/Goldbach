@@ -392,3 +392,4 @@ the folder to a local disk first, or run
    D=2 critical-value degree d(d-2) verified; polynomial count documented.
    D=2 critical points classified by root partition over finite fields; all singular partitions.
    Exact D=2 cusp/node count and total vanishing rank C(d-1,2).
+   Corrected VC for D>=3 to equisingular exceptional set; D3 finite probe added.

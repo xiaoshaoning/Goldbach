@@ -281,3 +281,34 @@ polynomial bound for `D=2` (stronger than the naive
 `VC(d)`.  The challenge for growing `D` is to generalize such a
 parameterization/stratum count where critical points involve higher
 clusters and multiple free coefficients.
+
+
+## Correction for D>=3: exceptional values, not all critical points
+
+For `D>=3` the discriminant hypersurface projection has a positive-dimensional
+singular locus: every fiber already contains moving cusps (triple roots)
+and nodes (two double roots).  Therefore summing over all critical points
+of `Disc=0` is not the right relative invariant; the finite jumping locus
+is the set `Exc_D` of parameter values where the **singularity type or
+topology of the fiber changes** (equisingular stratification).
+
+Corrected relative target:
+\[
+  \mathrm{VC}(d):\quad
+  \sup_{D\le d}\sum_{t\in\mathrm{Exc}_D}
+     B(\mathrm{Van}_t(p_D,L_\chi))
+  \le C(q)\,p(d)\,d^C .
+\]
+For `D=3`, the generic fiber discriminant curve has cusps `(3,1,...)`
+and nodes `(2,2,1,...)`; exceptional values are where a worse cluster
+appears.  `scripts/ff_slice3_special_values_probe.py` (finite field
+`p=7,11`, `d=4,5`) finds:
+- `d=4`: exceptional pattern `(4)` (quadruple root);
+- `d=5`: exceptional patterns `(4,1)` and `(3,2)`
+  (quadruple root, or triple root plus disjoint double root).
+
+All observed exceptional patterns are worse root clusters of partition
+type; the finite check supports the equisingular/partition description.
+The `D=2` exact count `C(d-1,2)` remains the base case; for growing `D`
+one needs to bound vanishing-cycle cohomology over equisingular
+exceptional values via higher-multiplicity cluster partitions.

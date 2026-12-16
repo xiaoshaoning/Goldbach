@@ -695,3 +695,5 @@ D2 CRITICAL PARTITION STRATA (latest): ff_slice_partition_strata_probe.py over F
 
 D2 EXACT VANISHING RANK (latest): ff_slice_vanishing_rank_probe.py verifies parameterization deg c1=d-1,c0=d,c1'=d-2; cusps d-2 + nodes C(d-2,2) = C(d-1,2) finite critical points, rank1 each, total exact D=2 vanishing-cycle rank O(d^2); base case for VC.
 
+D3 EXCEPTIONAL VALUES (latest): corrected VC for D>=3: singular locus persists, use finite equisingular exceptional set Exc_D. ff_slice3_special_values_probe.py (p=7,11; d=4,5) finds d4 (4); d5 (4,1),(3,2); all worse partition clusters. D2 exact O(d^2) base; general VC open.
+
