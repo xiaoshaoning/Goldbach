@@ -770,3 +770,5 @@ HISTORICAL ROUTES 1-4 (latest): Fourier/stationary phase critical strata exponen
 ATTEMPTS (a)/(b) (latest): averaged S2/q^n O(1) in lemma_bc tests max .82, diagonal dominates; target averaged S2<=q^{n+o} still needs large-sieve/Kuznetsov. Newton slopes mixed p3 but uniform p5/p7 -> no p-adic splitting. No FF improvement yet.
 
 FF ALTERNATIVE IDEAS (latest): new note FF_BOUNDARY_ALTERNATIVE_IDEAS.md records six ideas tried (FF BV/averaged S2, Fourier monic, Vaughan coprime, L-moment, local complex/affine fibration, threshold/twin). None closes Lemma BC; averaged S2/Off remains most promising but reduces to prime-pair growing modulus.
+
+TWIN PARAMETER OPTIMIZATION (latest): optimized theta'=0.476635, theta=0.523366, c'=1e-7 yields Tc=211529.7, Tb=211255.5; twin threshold improved from 212000p^2 to 211540p^2. Paper tex/PDF still quote 212000 and need sync; script twin_param_check updated.

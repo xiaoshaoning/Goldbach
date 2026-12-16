@@ -10,8 +10,8 @@ Verifies:
 """
 import math
 
-th = 0.52336
-tp = 0.47665
+th = 0.523366
+tp = 0.476635
 assert tp < 0.5
 assert th < 0.5 + 1 / 38
 assert th + tp > 1
@@ -35,9 +35,9 @@ M = max(1 + (2 + 2 * alpha + 4 / ep) / (1 - alpha),
         (1 + alpha + 2 / ep + 2 / de) / (1 - alpha))
 Tc = (2 * math.e * M) ** 2          # coefficient of p^2 at beta -> 0
 Tb = math.e ** 2 * ((10 - th) / (10 - 19 * th)) ** 2
-assert Tc < 212000 and Tb < 212000, (Tc, Tb)
+assert Tc < 211540 and Tb < 211540, (Tc, Tb)
 assert max(Tc, Tb) < 685090
-assert 75353 < 685090 and 212000 < 685090
+assert 75353 < 685090 and 211540 < 685090
 print(f"alpha0={alpha0:.7f} alpha={alpha:.7f} 1/alpha0={1/alpha0:.7f}")
-print(f"M={M:.4f}  T_cor={Tc:.1f} p^2  T_bag={Tb:.1f} p^2  -> quoted 212000 p^2")
+print(f"M={M:.4f}  T_cor={Tc:.1f} p^2  T_bag={Tb:.1f} p^2  -> quoted 211540 p^2")
 print("ALL TWIN PARAMETER CHECKS PASSED")

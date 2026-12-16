@@ -87,7 +87,7 @@ reductions.
 Status: no improvement currently; a new averaged bilinear Kloosterman/energy
 theorem or a uniform high-dimensional discriminant Betti bound is needed.
 
-## 4. Possible improvement C: twin-prime constant 212000 -> 75353?
+## 4. Possible improvement C: twin-prime constant 211540 -> 75353?
 
 The twin threshold loss comes from the restriction
     tilde_epsilon, tilde_delta < 1/alpha_0 = (1-theta')/theta'

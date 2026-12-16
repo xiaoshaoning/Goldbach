@@ -455,3 +455,5 @@ the folder to a local disk first, or run
    Tried averaged k-sum (S2/qn O1 empirically) and p-adic slopes (nonuniform; blocked p5/p7).
 
    Added FF_BOUNDARY_ALTERNATIVE_IDEAS.md covering six alternative FF boundary ideas and obstructions.
+
+   Twin parameter reoptimized: threshold 211540p^2 (Tc 211530, Tb 211255); paper sync pending.

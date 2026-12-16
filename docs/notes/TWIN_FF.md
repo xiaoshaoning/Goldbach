@@ -3,8 +3,8 @@
 UPDATE (later same day): the low-degree range d'<d0' left open below is now closed
 by the same degree-slice argument as in the Goldbach boundary lemma (take
 eps_tilde, delta_tilde < 1/alpha0 = (1-theta')/theta' and alpha > theta'/(1-theta')).
-Optimising (theta=0.52336, theta'=0.47665, eps_tilde=delta_tilde just below
-(1-theta')/theta'=1.098) gives the twin-prime threshold q > 212000 p^2 (checked by
+Optimising (theta=0.523366, theta'=0.476635, eps_tilde=delta_tilde just below
+(1-theta')/theta'=1.098) gives the twin-prime threshold q > 211540 p^2 (checked by
 scripts/twin_param_check.py), not 75353 p^2; the constraint eps,delta<1/alpha_0
 is forced by Thm 4.5 of SS and is intrinsic to this method; the statements below
 about 75353 p^2 are superseded.
@@ -56,7 +56,7 @@ modulus k.
 Combine with Bagshaw Thm 2.6 (FF-EH(theta), theta = 1/2 + delta < 1/2 + 1/38) and
 optimise theta + theta' = 1 as in the Goldbach note:
   [SUPERSEDED: the optimum below ignores the slicing constraint on eps,delta;
-  with the degree-slice lemma the twin threshold is q > 212000 p^2, see the
+  with the degree-slice lemma the twin threshold is q > 211540 p^2, see the
   header and ff_goldbach_note.tex, Prop. 7.1 / Theorem thm:twin-transfer.]
   optimum theta = 0.5214 (delta = 0.0214), threshold  q > 75353 p^2,
 i.e. the same threshold as our Goldbach theorem:
