@@ -73,6 +73,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ff_boundary_test.py` | boundary-case Cor. 6.1 diagnostic over F_3[t] | random/sample boundary sums vs q^d |
 | `scripts/fine6006.py` | fine-grid finite-model norm probe at N=6006 (T,dt configurable) | prints ||P||,||T||/Lambda_N |
 | `scripts/settle6006.py` | accurate K-tail finite-model probe at N=6006 | ratio ~1.017 +/-0.003 on default grid |
+| `scripts/number_field_goldbach_probe.py` | finite evidence for Gaussian/Eisenstein Goldbach and twin local obstructions; excludes small-norm primes to expose norm-2 residue class | Z[i] 144 inadmissible failures/0 admissible; 0 inadmissible twin large pairs; Z[w] 0 failures |
 | `lean/Goldbach/Deterministic.lean` | Lean 4.36/Mathlib abstract incidence model: `S2=Σ_{x,y}w_xw_yK`, `S2=D+OffPair`, sign orthogonality, random-sign expectation, `(AB-star)⇒S2≤C D` | `lake env lean` exits 0 |
 | `lean/Goldbach/PaperSkeleton.lean` | Lean 4.36 transfer positivity, QY parameterization, determinant gcd split, exact-degree factor 112 | `lake env lean` exits 0 |
 | `lean/Goldbach/Arguments.lean` | Lean 4.36 Goldbach/twin conditional chains, rational exponent saving, machine-checked residual counts 4515 | `lake env lean` exits 0 |

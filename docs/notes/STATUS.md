@@ -609,3 +609,5 @@ ADDED to Z_COHOMOLOGY_FROBENIUS_ABSORPTION §9: gap scorecard; absorbed fixed-q 
 
 PAPERS+LEAN FROBENIUS UPDATE (latest): all three PDFs updated with Galois action/tensor Frobenius/Z-cohomology twisted absorption, gap scorecard, FF exact-degree/gcd 29/100 route; added lean/Goldbach/CohomologyFrobenius.lean verifying twisted Euler product, twisted shift eigenvalue, D T_p=p T_p D, T_p^2=0.
 
+NUMBER-FIELD EVIDENCE (latest): `NUMBER_FIELD_GOLDBACH_EVIDENCE.md` + `scripts/number_field_goldbach_probe.py`. Statements (G-K)/(T-K): local admissibility requires alpha≡0 mod all norm-2 prime ideals (Goldbach) and delta≡0 mod all norm-2 prime ideals (twin). Finite scans: Z[i] excluding norm2 prime gives 144 failures all inadmissible residue a+b odd, 0 admissible failures; admissible twin shifts have 22-26 large pairs vs 0 for inadmissible; Z[omega] no norm2 prime ideal, 0 additive failures and 13-25 large twin pairs for all tested shifts. No proof in general number fields; class group/units/Hecke obstructions noted.
+
