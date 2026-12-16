@@ -542,3 +542,41 @@ Caveats:
    (one-dimensional), consistent with the translation/full-space
    argument where the total cancellation is global rather than
    horizontal-vanishing.
+
+
+## Test 1: actual Betti of U_2 (fiber of p_3) for D=3
+
+Using the projection `p_2: U_2 -> A^1`, the generic fiber `U_1` has
+`H_c^1` dimension `r=d-2`, and the exceptional values are the
+`s=C(d-1,2)` cusps/nodes.  The middle-extension sheaf has stalk drop by 1
+at each exceptional value and global invariant dimension
+`h0=1` if `d` is odd, `0` if `d` is even (Burau parity).  Leray/Artin
+vanishing gives
+\[
+  h_c^2(U_2,L)=s-r+h0=\binom{d-2}{2}+\mathbf 1_{d\text{ odd}},\qquad
+  h_c^3(U_2,L)=h0=\mathbf 1_{d\text{ odd}}.
+\]
+Hence
+\[
+  h_c^2-h_c^3=\binom{d-2}{2},
+\]
+matching the number of nodes of the plane discriminant curve; total Betti
+is `C(d-2,2)+2*1_{d odd}`.  The exterior-power model predicts rank
+`C(d-2,2)`, so it matches for even `d` but misses one invariant copy for
+odd `d` (the `H_c^3=h0` line).  `ff_actual_R_betti_probe.py` verifies the
+formulas for `d=3..8`.
+
+## Test 2: genuine pure-braid Gassner matrices
+
+At all `t_i=-1`, the reduced Gassner representation of `P_m` is the
+restriction of reduced Burau at `t=-1`; pure generators
+`A_{i,j}=sigma_{j-1}...sigma_{i+1} sigma_i^2 sigma_{i+1}^{-1}...`
+were built as words.  `ff_gassner_pure_probe.py` computes pure-subgroup
+invariants for `m=3..6`:
+- for `V` (k=1): dimension `1` for all tested `m`;
+- for `Lambda^2 V`: dimension `1` for all tested `m`.
+This differs from full-braid invariants (which alternate `1/0` by parity),
+so the choice of monodromy subgroup (full braid vs pure braid) changes the
+horizontal invariant count by at most one.  The actual `U_2` Betti result
+matches the **full-braid** Burau parity, supporting that the geometric
+monodromy group is the full braid group, not the pure subgroup.

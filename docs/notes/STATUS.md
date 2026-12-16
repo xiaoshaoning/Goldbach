@@ -711,3 +711,5 @@ HORIZONTAL MONODROMY D2 (latest): ff_burau_monodromy_probe.py: monodromy on H_c^
 
 EXTERIOR BURAU HIGHER-D MODEL (latest): ff_burau_exterior_probe.py invariants of Lambda^k reduced Burau t=-1 =1 if n-k even (n=d-2) else0; D=k+1 predicts horizontal invariant term <=1. Model conjectural (actual higher Gassner may differ); top-slice vanishing still needs cancellation with exceptional/local terms.
 
+ACTUAL U2 BETTI + PURE GASSNER (latest): ff_actual_R_betti_probe.py h_c2(U2)=C(d-2,2)+1_{d odd}, h_c3=1_{d odd}, d=3..8, Euler=C(d-2,2); exterior model matches even d, misses one odd invariant. ff_gassner_pure_probe.py pure P_m Gassner t=-1 invariants dim1 for V and Lambda2 (m3..6); differs from full B parity; actual U2 matches full braid.
+
