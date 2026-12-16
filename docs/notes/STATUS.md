@@ -988,3 +988,5 @@ AC2 D ENERGY DIAG (latest): D_q=||Koff||² dominated by phase-free zero-pair dia
 AC2 DCROSS (latest): dense logx D_cross/D -0.44..+0.36, positive logx5, negative logx10; D within .65-1.55 Ddiag; needs oscillation estimate. Finite diagnostic only.
 
 AC2 E/D RATIO (latest): logx5 E/D 6.6-9.7 coherent, logx>=10 1.38-3.30; finite supports E~D constant but rank-one PSD counterexample means arithmetic cancellation needed. Finite diagnostic only.
+
+AC2 C INTERFERENCE DECOMP (latest): C_q spread over many offsets d (top5 18-32%, effective 25-39); no sparse/conjugate reduction; collective Type III. Finite diagnostic only.

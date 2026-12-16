@@ -673,3 +673,5 @@ the folder to a local disk first, or run
    Dense logx D_cross probe: interference oscillates +/-0.4D; Ddiag baseline.
 
    Dense logx E/D ratio probe; logx>=10 O(1), logx5 inflated.
+
+   Decomposed C_q by character offset; spread over many offsets.
