@@ -16,7 +16,7 @@ Research repository by **Shaoning Xiao** (<xiaoshaoning@foxmail.com>).
 
 ## Papers
 
-- `docs/paper/goldbach_full.pdf` — self-contained full paper (30 pp.): both sides,
+- `docs/paper/goldbach_full.pdf` — self-contained full paper (31 pp.): both sides,
   proofs and gaps, detailed cohomological/homological models, appendices for
   Euler products, twin input, asymptotic slicing and exact-degree bound,
   numerical enforcers, Lean verification scope.

@@ -56,3 +56,29 @@ def sieve_mu_lam_spf(n: int):
 def sieve_mu(n: int):
     mu, _, _ = sieve_mu_lam_spf(n)
     return mu
+
+
+def series_mul(a, b, N):
+    """Truncated product of two coefficient sequences through degree N."""
+    out = [0] * (N + 1)
+    for i, ai in enumerate(a):
+        if ai == 0:
+            continue
+        for j, bj in enumerate(b):
+            if i + j > N:
+                break
+            if bj != 0:
+                out[i + j] += ai * bj
+    return out
+
+
+def series_inv(a, N):
+    """Truncated inverse of a series with a[0] != 0 through degree N."""
+    out = [0] * (N + 1)
+    out[0] = 1 / a[0]
+    for n in range(1, N + 1):
+        s = 0
+        for k in range(1, n + 1):
+            s += a[k] * out[n - k]
+        out[n] = -s / a[0]
+    return out

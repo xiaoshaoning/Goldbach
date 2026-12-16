@@ -10,7 +10,7 @@ of the cohomological/homological/tensor tools ("the hen").
    - discriminant/Kummer sheaf, Frobenius purity, Stickelberger identity
      `mu(f) = chi_2(Disc f)`, linear-forms estimates.
 
-2. **Invented function-field M"obius incidence cohomology**
+2. **Invented function-field Möbius incidence cohomology**
    - divisor order complex `Delta(P_f)`, chain complex
      `C_j(Q)=direct sum_{h in M_D} C~_j(Delta(P_{Q-h}))`;
    - Stickelberger/crosscut map to the discriminant sheaf;
@@ -25,7 +25,7 @@ of the cohomological/homological/tensor tools ("the hen").
    - order complex Euler characteristic `mu(n)`, exterior algebra
      `Lambda^*(V)`, prime suspension `T_p`, grading `D=q d/dq`, crosscut
      `rho_s([m])=m^{-s}`;
-   - twisted model `C_{Z,q}=Lambda^*(V) tensor Q[G_q]^v`, character
+   - twisted model `C_{Z,q}=Lambda^*(V) tensor Q[G_q]^∨`, character
      orthogonality, `1/L(s,chi)` crosscut and fixed-`q` Frobenius absorption.
 
 4. **Tensor geometry and analytic/compression structures**
@@ -77,6 +77,23 @@ of the cohomological/homological/tensor tools ("the hen").
   - `Arguments.lean`, `PaperSkeleton.lean`, `GaloisResults.lean`,
     `FullClaims.lean` — transfer/positivity, QY/gcd, thresholds and
     rational arithmetic.
+
+## Further analysis notes
+
+- `docs/notes/ELLIPTIC_CURVE_MACHINERY.md` — elliptic-curve Frobenius,
+  affine ideal zeta/Möbius, class-group characters, BSD analysis.
+- `docs/notes/BSD_COHOMOLOGY_ANALYSIS.md` — why BSD needs rank-2
+  Selmer/regulator/period/Sha data beyond this model.
+- `docs/notes/NUMBER_FIELD_GOLDBACH_EVIDENCE.md` — number-field local
+  obstructions and finite evidence.
+- `docs/notes/WITT_BOUNDED_CONDUCTOR_THEOREM.md` — proved bounded-conductor
+  T2 theorem.
+- `docs/notes/RESEARCH_TARGETS_AND_COUNTEREXAMPLES.md` — targets T1–T3 and
+  counterexamples C1–C4.
+- `docs/notes/GALOIS_GROUP_ACTION_INVESTIGATION.md`,
+  `FF_GALOIS_IMPROVEMENTS.md`, `TENSOR_FROBENIUS_CANDIDATES.md`,
+  `Z_COHOMOLOGY_FROBENIUS_ABSORPTION.md` — Galois/Frobenius/cohomology
+  analyses.
 
 ## Papers
 

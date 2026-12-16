@@ -91,3 +91,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ff_local_complex_probe.py` | finite verification of coprime-restricted local complex `C(f;k)` Euler/homology on F_3[t],F_5[t] (`1926` pairs) | `p=3 maxdeg=3: 1120 pairs, mismatches=0; p=5 maxdeg=2: 806 pairs, mismatches=0` |
 | `lean/Goldbach/FFLocalComplex.lean` | Lean 4.36 Euler characteristic of coprime-restricted local complex `C(f;k)`; acyclic bad primes and `(-1)^omega` squarefree-coprime sign | `lake env lean` exits 0 |
 | `lean/Goldbach/FFInventedCohomology.lean` | Lean 4.36 multiplicative-character orthogonality and Fourier inversion on finite abelian groups; scalar-line sum identity for invented FF/Witt layer | `lake env lean` exits 0 |
+| `scripts/elliptic_utils.py` | shared affine point enumeration helper for elliptic-curve diagnostics | helper module (no standalone test) |

@@ -12,6 +12,8 @@ check Mobius inverse coefficients against direct squarefree ideal counts,
 and verify character orthogonality/Fourier inversion numerically.
 Finite diagnostic only.
 """
+from elliptic_utils import curve_points_mod_p
+from numeric_utils import series_mul, series_inv
 import cmath
 import math
 import itertools
@@ -100,12 +102,7 @@ def add(Pt, Qt, field):
 
 
 def points_f5():
-    pts = []
-    for x in range(P):
-        for y in range(P):
-            if on_curve(x, y, 'F5'):
-                pts.append((x, y))
-    return pts  # affine; add O separately
+    return curve_points_mod_p(P, 1, 1)  # affine; add O separately
 
 
 def points_f25_affine():
@@ -199,29 +196,6 @@ def character_table_group(points, field):
                     vals[e] = cmath.exp(2j * math.pi * (k1 * i + k2 * j) / 3)
                 chars.append(vals)
         return elems, chars, ('C3xC3', 3, 3)
-
-
-def series_mul(a, b, N):
-    out = [0j] * (N + 1)
-    for i, ai in enumerate(a):
-        if abs(ai) == 0:
-            continue
-        for j, bj in enumerate(b):
-            if i + j > N:
-                continue
-            out[i + j] += ai * bj
-    return out
-
-
-def series_inv(a, N):
-    out = [0j] * (N + 1)
-    out[0] = 1.0 / a[0]
-    for n in range(1, N + 1):
-        s = 0j
-        for k in range(1, n + 1):
-            s += a[k] * out[n - k]
-        out[n] = -s / a[0]
-    return out
 
 
 def main():

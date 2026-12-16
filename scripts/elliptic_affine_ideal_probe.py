@@ -11,47 +11,15 @@ For E: y^2=x^3+A x+B over F_p:
 - compute group order of E(F_p) (= class group of A).
 Finite diagnostic only.
 """
+from elliptic_utils import curve_points_mod_p
+from numeric_utils import series_mul, series_inv
 import math
-
-
-def curve_points(p, A, B):
-    pts = []
-    for x in range(p):
-        rhs = (x * x * x + A * x + B) % p
-        for y in range(p):
-            if (y * y - rhs) % p == 0:
-                pts.append((x, y))
-    return pts
-
-
-def series_mul(a, b, N):
-    out = [0] * (N + 1)
-    for i, ai in enumerate(a):
-        if ai == 0:
-            continue
-        for j, bj in enumerate(b):
-            if i + j > N:
-                break
-            out[i + j] += ai * bj
-    return out
-
-
-def series_inv(a, N):
-    # a[0]=1
-    out = [0] * (N + 1)
-    out[0] = 1
-    for n in range(1, N + 1):
-        s = 0
-        for k in range(1, n + 1):
-            s += a[k] * out[n - k]
-        out[n] = -s
-    return out
 
 
 def main():
     p = 5
     A, B = 1, 1
-    N1_raw = len(curve_points(p, A, B)) + 1  # + O
+    N1_raw = len(curve_points_mod_p(p, A, B)) + 1  # + O
     a = p + 1 - N1_raw
     print(f"E: y^2=x^3+{A}x+{B} over F_{p}: #E(F_p)={N1_raw}, a_p={a}")
     Nmax = 6

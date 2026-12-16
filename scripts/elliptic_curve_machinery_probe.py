@@ -14,18 +14,7 @@ Weil-cohomology/Frobenius toolkit.
 import cmath
 import math
 
-
-def count_points(p, A, B):
-    # add point at infinity
-    n = 1
-    pts = [(None, None)]
-    for x in range(p):
-        rhs = (x * x * x + A * x + B) % p
-        for y in range(p):
-            if (y * y - rhs) % p == 0:
-                n += 1
-                pts.append((x, y))
-    return n, pts
+from elliptic_utils import curve_points_mod_p
 
 
 def main():
@@ -39,7 +28,8 @@ def main():
                 disc = (4 * A**3 + 27 * B**2) % p
                 if disc == 0:
                     continue
-                N, pts = count_points(p, A, B)
+                pts = curve_points_mod_p(p, A, B)
+                N = len(pts) + 1
                 a = p + 1 - N
                 hasse = abs(a) <= 2 * math.sqrt(p) + 1e-9
                 # roots of T^2 - a T + p = (T-alpha)(T-beta)
