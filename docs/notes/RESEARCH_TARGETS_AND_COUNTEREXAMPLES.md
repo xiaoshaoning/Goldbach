@@ -317,3 +317,17 @@ Thus the naive coefficient-space Fourier/Koszul differential is not
 available; remaining possibilities are multiplicative/t-adic character
 analysis (existing Witt layer), discriminant-sheaf cohomology, or a new
 arithmetic pairing of squarefree fibers on homology.
+
+
+## 11. Routes 1-3 attempted one by one
+
+See `THREE_ROUTES_1_2_3_ATTEMPTS.md`:
+1. multiplicative/t-adic characters: bounded-conductor theorem and exact
+   expansion; top-conductor dominance/dense Fourier block growing-L and
+   compression;
+2. discriminant-sheaf/Betti: Stickelberger exact, actual sums square-root
+   scale, but Deligne/GX Betti bounds grow `10^1`--`10^19` over actual
+   sums; no uniform Betti vanishing;
+3. arithmetic pairing: arbitrary pairing tautologically leaves `|S(Q)|`;
+   natural gcd-graph leaves `2`--`12` extra unmatched classes and often has
+   no edges.

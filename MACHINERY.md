@@ -60,6 +60,8 @@ of the cohomological/homological/tensor tools ("the hen").
   chain map),
   `scripts/ff_coeff_fourier_probe.py` (coefficient-space translation/Fourier
   obstruction probe),
+  `scripts/ff_fiber_matching_probe.py` (fiber-homology arithmetic matching
+  probe),
   `scripts/ff_witt_conductor_probe.py` (conductor stratification of the
   Witt-character layer),
   `scripts/general_ufd_local_complex_probe.py` (multivariate F_3[x,y]

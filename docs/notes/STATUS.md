@@ -667,3 +667,5 @@ CROSS-DIFF CANONICAL OBSTRUCTION (latest): `CROSS_DIFFERENTIAL_OBSTRUCTION.md` r
 
 COEFF-FOURIER OBSTRUCTION (latest): `COEFF_FOURIER_OBSTRUCTION.md` + `ff_coeff_fourier_probe.py`: translation h->h+c changes fiber Betti rank 14/27 pairs (F3 Q=t4,D2); Euler-trace DFT all 9 frequencies nonzero; naive coefficient-space Fourier/Koszul differential unavailable due varying rank/no sparse support; remaining routes t-adic/multiplicative chars, discriminant sheaf, or new homology pairing.
 
+ROUTES 1-3 ATTEMPTED (latest): `THREE_ROUTES_1_2_3_ATTEMPTS.md`: R1 t-adic exact/bounded-conductor theorem but top conductor dense; R2 discriminant-sheaf probes Stickelberger0 mismatch, actual |S|/q^{D/2} 0-2.24, Deligne bound 10-1e4x, GX1e12-1e19x; R3 added ff_fiber_matching_probe.py: arbitrary pairing leaves |S|, gcd graph often empty/leaves 2-12 extra unmatched. None closes T1/T2/T3b.
+
