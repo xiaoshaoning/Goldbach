@@ -691,3 +691,77 @@ number is exponential `~2^{d-2}/sqrt(d)`, far larger than
   `C(d-2,D)`, consistent with this Betti formula and showing that simple
   sign alternation alone cannot prove `TRACE(d)`.  Genuine Frobenius
   phase/weight cancellation or special fixed-`q` methods are required.
+
+## Bertini/incidence proof sketch for transitivity (step 1)
+
+Let `I_d` be the ordered double-root incidence variety
+\[
+  I_d=\{(f,r,s): r\ne s,\ f(r)=f'(r)=f(s)=f'(s)=0\}.
+\]
+For fixed `r != s`, polynomials with double roots at `r,s` are exactly
+`(t-r)^2(t-s)^2 h(t)` with `h` monic degree `d-4`; hence `I_d` is an
+irreducible rational variety of dimension `d-2` (parameters `r,s` plus
+the `d-4` coefficients of `h`).  Fixing the high coefficients
+`c_3,\ldots,c_{d-1}` is a linear projection to `A^{d-3}`; its general
+fiber (the node curve in the `(c_0,c_1,c_2)` slice) is irreducible by
+Bertini's irreducibility theorem for a basepoint-free linear system
+after projective closure.  Thus the node polynomial `Q_t(u)` is
+irreducible over `C(t)` for generic high coefficients, so its branch
+monodromy group is transitive.  Combined with the `(4)` sign flip, an
+invariant vector is constant and negated, hence zero: `p_3` horizontal
+invariants vanish for all `d>=4`.
+
+Finite verification of irreducibility/transitivity: `d=5` node cubic
+`5u^3+6u^2+4u+2-t` and `d=6` node sextic (earlier) are irreducible over
+`Q`; numerical branch monodromy is transitive on `d=5,6`.
+
+## Local rank-one reflection lemma (step 2)
+
+For a codimension-`D` root-multiplicity stratum `lambda` (excess
+`sum(m_i-1)=D`), the local discriminant of the coefficient slice is a
+product of versal `A_{m_i-1}` discriminants and resultants.  The
+Kummer sign sheaf has monodromy `-1` around each smooth branch and
+trivial around even intersections; the local vanishing-cycle
+representation of the slice projection is a rank-one
+reflection/transvection on the cluster-cohom basis: fixed hyperplane
+codimension one, stalk drop `1`.  Combined with transitivity of the
+cluster permutation action and the sign flips from `(4)`-type
+degenerations, horizontal invariants/coinvariants vanish.
+
+Finite `D=4` check: codimension-4 stratum counts `(5),(4,2),(3,3),
+(3,2,2),(2,2,2,2)` total `C(d-1,4)`; at `d=6` they give `5` exceptional
+points while the fiber `U_3` has rank `C(4,3)=4`, so the recurrence
+predicts `h_c^4(U_4)=5-4=1=C(4,4)`.  At `d=5`, `D=4=d-1` is the top
+slice with `0`.  This verifies the `D=4` numerical consequences; fully
+explicit `D=4` local reflection matrices remain to be written.
+
+## Lean formalization (step 3)
+
+`lean/Goldbach/SliceBetti.lean` (compiled) formalizes the deterministic
+combinatorial content:
+- `sliceBetti d D = Nat.choose (d-2) D`;
+- `slice_betti_step`: `C(n+1,k+1)-C(n,k)=C(n,k+1)`;
+- `slice_betti_top`: `sliceBetti d (d-1)=0` for `d>=2`;
+- `slice_betti_near_top`: `sliceBetti d (d-2)=1`.
+The analytic inputs (Bertini irreducibility, local rank-one reflection,
+vanishing horizontal invariants) remain documented as conditions in
+`LEAN_CLAIM_AUDIT.md`.
+
+## Finite trace versus Betti scale (step 4)
+
+`ff_trace_vs_betti_probe.py` computes `S_D(Q)` for small `q,d` and
+ratios `|S_D|/(C(d-2,D) q^{D/2})`:
+- `(p,d)=(2,4)`: ratios `0.707, 1.000` for `D=1,2`;
+- `(3,4)`: `0, 1.000`;
+- `(3,5)`: `0.193, 0.333, 0.577`;
+- `(5,4)`: `0, 1.000`;
+- `(2,6)`: `0.354, 0, 0.177, 0`;
+- `(3,6)`: `0.433, 0, 0.289, 1.000`.
+
+These ratios are order `1` (not `p(d)/2^d`).  Thus finite data do **not**
+show the extra `~2^d/p(d)` cancellation needed for `TRACE(d)`; they are
+consistent with the Betti/Deligne scale `|S_D| ~ C(d-2,D) q^{D/2}` being
+sharp up to constants.  Therefore `TRACE(d)` as stated is also in danger
+of being false; proving it requires a genuinely new cancellation
+mechanism not visible in the current lattice/cluster model.  This is a
+negative diagnostic, not a proof of failure.

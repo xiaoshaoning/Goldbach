@@ -97,6 +97,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ff_coprime_uabs_probe.py` | finite Coprime-UABS ratios for all Q,k,D in F3[t] deg<=4 and F5[t] deg<=3 | F3 max ratios 1.33-1.73; F5 2.24-3.20; no finite counterexample |
 | `scripts/ff_braid_sign_betti_probe.py` | Orlik–Solomon sign-isotypic Betti for full braid config d=2..5; Hilbert dims correct, all sign Betti 0 | finite diagnostic |
 | `scripts/ff_actual_R_betti_probe.py` | actual U2 Betti h_c2=C(d-2,2)+1_{d odd}, h_c3=1_{d odd}, d=3..8 | formulas pass |
+| `scripts/ff_trace_vs_betti_probe.py` | finite-field trace |S_D| versus C(d-2,D)q^{D/2} ratios small q,d | diagnostic |
 | `scripts/ff_slice_betti_formula_probe.py` | checks inductive formula h_c^D(U_D)=C(d-2,D), d<=9 | identities pass |
 | `scripts/ff_U3_betti_probe.py` | checks h_c^3(U3)=C(d-2,3)=C(d-1,3)-C(d-2,2), d=4..9 | pass |
 | `scripts/ff_p3_d6_node_monodromy_probe.py` | numerical p3 monodromy on d=6 six-node subspace; 6 branches+3 sign flips, rank6, invariants0 | pass |

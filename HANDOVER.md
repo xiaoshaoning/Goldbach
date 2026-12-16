@@ -409,3 +409,5 @@ the folder to a local disk first, or run
    Corrected invariant/coinvariant confusion; actual U2 Betti h_c2=C(d-2,2),h_c3=0. Added d=6 p3 node monodromy script (rank6, invariants0).
 
    General slice Betti formula C(d-2,D) formulated/checked D=1..3; middle exponential => subexp Betti target false conditionally; TRACE(d) remains. D=4 predictions d5=0,d6=1.
+
+   Bertini/local-reflection sketches; Lean SliceBetti compiled; trace-vs-Betti ratios order1 warning.

@@ -63,3 +63,13 @@ inference steps are Lean-verified. The analytic theorems and no-go statements
 listed above are not currently Lean-proved; they cannot honestly be marked
 as machine-verified. A complete Lean formalization of the paper's analytic
 core would be a major separate formalization project.
+
+## Slice Betti combinatorial formulas (`SliceBetti.lean`)
+
+- `sliceBetti d D = Nat.choose (d-2) D`.
+- `slice_betti_step`: `C(n+1,k+1) - C(n,k) = C(n,k+1)` (Lean-verified).
+- `slice_betti_top`: `sliceBetti d (d-1)=0` for `d>=2` (Lean-verified).
+- `slice_betti_near_top`: `sliceBetti d (d-2)=1` (Lean-verified).
+Conditional analytic inputs not formalized: Bertini irreducibility of
+node curve, local rank-one reflection/transvection lemma, vanishing
+horizontal invariants, and the trace-cancellation target `TRACE(d)`.
