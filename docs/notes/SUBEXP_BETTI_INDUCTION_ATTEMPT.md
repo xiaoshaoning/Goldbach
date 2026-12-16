@@ -597,3 +597,97 @@ Since the six-node subspace has dimension `6=C(d-2,2)`, equal to the
 entire `H_c^2(U_2,L)`, the actual `p_3` horizontal invariants are `0`
 for `d=6` as well.  This extends the direct `p_3` result from
 `d=4,5` to `d=6`.
+
+## General p_3 invariant argument (conditional on transitivity)
+
+After the invariant/coinvariant correction, `H_c^2(U_2,L)` has dimension
+`N=C(d-2,2)`, equal to the number of nodes, so the node subspace is the
+whole cohomology.  The node monodromy around codimension-3 exceptional
+values is a signed permutation representation:
+
+1. **Transpositions:** branch values of the node polynomial `Q_t(u)`
+   induce transpositions of node coordinates.  If the monodromy
+   permutation group on the `N` nodes is transitive (equivalently
+   `Q_t(u)` is irreducible over `C(t)` for generic high coefficients),
+   an invariant vector has all coordinates equal.
+2. **Sign flip:** a `(4)` quadruple-root exceptional loop flips the sign
+   of the node with `r=s` (`Delta=(r-s)^2` vanishes).  Hence an invariant
+   vector satisfies `c=-c`, so `c=0`.
+
+Therefore, **conditional on transitivity of the node-branch monodromy**,
+`p_3` horizontal invariants vanish for all `d>=4`.  Finite checks:
+`d=5` (three nodes, transpositions + sign flips) and `d=6` (six nodes,
+six transposition branches + three sign flips) give rank `N` and
+invariants `0`.  Proving transitivity/irreducibility of `Q_t(u)` in
+general is the remaining algebraic step.
+
+## Inductive Betti formula for U_D
+
+Assume for `p_D: U_D -> A^1`:
+- generic fiber `U_{D-1}` has cohom concentrated in degree `D-1` with
+  rank `r=C(d-2,D-1)`;
+- there are `s=C(d-1,D)` codimension-`D` exceptional values, each with a
+  rank-one local vanishing cycle (stalk drop `1`);
+- horizontal invariants/coinvariants vanish (self-dual signed
+  permutation monodromy).
+
+Then the middle-extension sheaf `K` on `A^1` has Euler characteristic
+`r-s`, and vanishing horizontal invariants give only `H_c^1(A^1,K)`
+of dimension `s-r`.  Using
+\[
+  \binom{d-1}{D}-\binom{d-2}{D-1}=\binom{d-2}{D},
+\]
+we obtain by induction
+\[
+  h_c^D(U_D,L)=\binom{d-2}{D},\qquad
+  h_c^i(U_D,L)=0\ \ (i\ne D),\qquad 0\le D\le d-1.
+\]
+Base `D=1`: `h_c^1=d-2=C(d-2,1)`; `D=2` was verified directly
+(`h_c^2=C(d-2,2)`).  `ff_U3_betti_probe.py` verifies the `D=3` step
+`h_c^3=C(d-2,3)` (including `d=4` giving `0`, the top slice), and
+`ff_slice_betti_formula_probe.py` checks the identities through `d=9`.
+
+Boundary checks:
+- `D=d-1`: `C(d-2,d-1)=0`, matching exact translation/top-slice
+  vanishing;
+- `D=d-2`: `C(d-2,d-2)=1`;
+- middle `D~d/2`: `C(d-2,D)~2^{d-2}/sqrt(d)`, **exponential**.
+
+## D=4 and higher: cluster monodromy extension
+
+For `D=4`, the fiber `U_3` has predicted rank `C(d-2,3)` (degree 3) and
+codimension-4 exceptional strata count `C(d-1,4)`.  The same
+signed-permutation/reflection mechanism is expected:
+- codimension-4 partitions `(5),(4,2),(3,3),(3,2,2),(2,2,2,2)`
+  intersect the slice in `C(d-1,4)` points;
+- local monodromy acts on the cluster/node cohom by rank-one
+  reflections/transpositions plus sign flips;
+- self-duality plus transitivity/sign-flip gives zero horizontal
+  invariants, and induction yields `h_c^4(U_4)=C(d-2,4)`.
+
+Finite checks already available: `D=4,d=5` gives `C(3,4)=0` (top slice
+`D=d-1`), `D=4,d=6` gives `C(4,4)=1`, matching the stratum count
+`5` minus fiber rank `C(4,3)=4`.  The higher-cluster local monodromy
+calculation (explicit `D=4` signed/reflection matrices) is the next
+finite verification.
+
+## Reassessment of the subexponential Betti target and TRACE(d)
+
+Under the inductive formula `B(U_D,L)=C(d-2,D)`, the middle-`D` Betti
+number is exponential `~2^{d-2}/sqrt(d)`, far larger than
+`p(d)d^C=exp(O(sqrt d))`.  Thus:
+
+- the **subexponential Betti target is false** (conditionally on the
+  vanishing-horizontal/rank-one-reflection induction, verified at
+  `D=1,2,3`);
+- only Frobenius trace cancellation can save the FF argument; the
+  required target remains
+  \[
+    \mathrm{TRACE}(d):\quad |S_D(Q;k)|\le q^{D/2}p(d)d^C,
+  \]
+  equivalently cancellation by a factor `~2^d/p(d)` relative to the
+  Betti/Deligne bound;
+- the alternating codimension-stratum sign model earlier gave exactly
+  `C(d-2,D)`, consistent with this Betti formula and showing that simple
+  sign alternation alone cannot prove `TRACE(d)`.  Genuine Frobenius
+  phase/weight cancellation or special fixed-`q` methods are required.
