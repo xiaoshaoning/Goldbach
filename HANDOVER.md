@@ -647,3 +647,5 @@ the folder to a local disk first, or run
    Added pointwise shift-coefficient bound target/probe; max|A_s|~O(T log) supported.
 
    Added shift Gaussian/D_s probe; pointwise A_s splits into D_s scale and maximal incoherence over shifts.
+
+   Short-height T=5..100 scan: D_s/T² grows up to18, E_norm ~phi/T; S_norm and pointwise A_s remain moderate.

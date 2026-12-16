@@ -197,3 +197,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `lean/Goldbach/AC2RatioBound.lean` | added deterministic averaged-moduli Cauchy step `ac2_summed_maxdev_bound` | lake env lean exits 0 |
 | `scripts/ac2_shift_max_probe.py` | pointwise max_s |A_s|/(Tlog(qT)) cached q=29..53; avg .28-.60, max 1.04, decreases T | finite diagnostic pass |
 | `scripts/ac2_shift_gaussian_probe.py` | shift |A_s|^2/D_s stats q=29..53 T=100; max/√(2logφ) 0.78-1.22, avg ratio 1.5-3 | finite diagnostic pass |
+| `scripts/ac2_short_height_probe.py` | T=5..100, q=29..53 short-height probe; E_norm grows ~phi/T, D_s/T2 up to18, S_norm ~1-3.6, max |A_s|/(Tlog)<=1.74 | finite diagnostic pass |

@@ -962,3 +962,5 @@ AC2 AVG AUTOCORR T-SCALING (latest): T*S_avg_norm roughly constant ~29-33 actual
 AC2 SHIFT MAX TARGET (latest): pointwise |A_s|<<Tlog^C would give L1/triangle AC2; cached q=29..53 max |A_s|/(Tlog)<=1.04, avg .28-.60 decreasing T. Still needs cancellation across i in A_s (Cauchy loses sqrt phi). Finite diagnostic only.
 
 AC2 SHIFT GAUSSIAN (latest): max_s |A_s|/sqrt(D_s) tracks sqrt(2log phi) (ratio .78-1.22), avg |A|²/D 1.5-3; pointwise shift target splits into D_s<=T²polylog + maximal incoherence max A_s²/D_s<=log(qT). Finite diagnostic only.
+
+AC2 SHORT HEIGHT (latest): T=5..100 q=29..53; E_norm grows ~phi/T, D_s/T² up to18 (rules out D_s target if q>>T), S_norm stays ~1-3.6, max |A_s|/(Tlog)<=1.74; direct pointwise/A_s and averaged S routes more viable. Finite diagnostic only.
