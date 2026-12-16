@@ -1495,3 +1495,45 @@ formula must be recomputed.
 
 **Step 5 (fallback).**  Fallback routes unchanged: analytic FF,
 Z-side Twin Type II, AC2/OFF-CHAR, growing-shift Goldbach.
+
+## Additional rank probes and Betti-formula revision (steps 1-5)
+
+**D=3,d=7,p=2.**  Generic `Q=t^7+t^6`, `D=3` extension traces for
+`n=1..5`:
+\[
+  S_3=2,\ -4,\ -40,\ 48,\ 352.
+\]
+The predicted old rank would be `C(5,3)=10`; five terms are insufficient
+to determine recurrence order, but the sequence is nondegenerate.
+
+**D=4,d=8,p=3.**  Generic `Q=t^8+t^7`, `D=4`:
+\[
+  S_4(F_3)=9,\qquad S_4(F_9)=117.
+\]
+Normalized by `q^2`: `1.0, 1.44` (`O(1)`).  More terms/C computation are
+needed for rank/characteristic polynomial.  The candidate rank pattern
+`C(d-4,2)` would predict `6` at `d=8`, versus old `C(6,4)=15`.
+
+**Betti formula status.**  Known generic ranks:
+- `D=2`: `d=4->1, d=5->3` (`C(d-2,2)`);
+- `D=3`: `d=6->4` (`C(d-2,3)`);
+- `D=4`: `d=5->0, d=6->1, d=7->3` (matches `C(d-4,2)` on these points,
+  not old `C(d-2,4)=5` at d=7).
+There is no uniform `C(d-2,D)` formula across D; a corrected formula (or
+degree-dependent correction) is still to be determined.  The Lean
+`SliceBetti.lean` only proves the combinatorial recurrence; it is now
+explicitly marked **conditional/obsolete for actual slice Betti** until a
+corrected rank formula is established.
+
+**Trace status.**  All new sequences have normalized traces `O(1)`
+(`p=3,d=8,D=4`: 1.0,1.44; `p=2,d=7,D=3`: normalized max ~4.4? for
+`n=5` `352/32^{3/2}=1.94`).  `TRACE` scaling still survives; the
+Betti/cohom-degree formula does not.
+
+**Next targets.**
+1. More terms for `D=3,d=7` and `D=4,d=8` (C/OpenMP) to recover ranks
+   and test `C(d-4,2)`/other corrections.
+2. Recompute full cohom degrees/topological Betti formula for `D=4`.
+3. Construct geometric `D=4,d=6` cluster matrices with corrected rank.
+4. If no clean formula emerges, pivot to fallback analytic FF/Z-side
+   routes.

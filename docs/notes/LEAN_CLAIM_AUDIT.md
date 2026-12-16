@@ -73,3 +73,9 @@ core would be a major separate formalization project.
 Conditional analytic inputs not formalized: Bertini irreducibility of
 node curve, local rank-one reflection/transvection lemma, vanishing
 horizontal invariants, and the trace-cancellation target `TRACE(d)`.
+
+**UPDATE:** The formula `sliceBetti d D = C(d-2,D)` in `SliceBetti.lean`
+is now known to fail for actual slice cohomology at `D=4,d=7` (observed
+rank 3, formula predicts 5).  The Lean theorems remain valid as
+combinatorial identities/conditional recurrence, but must not be cited
+as the actual Betti formula until a corrected rank formula is proved.
