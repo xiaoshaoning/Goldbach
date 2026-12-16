@@ -1,0 +1,203 @@
+# What new mathematics can the invented function-field cohomology produce?
+
+The invented object is:
+- for monic `f in F_q[t]`, the order complex `Delta(P_f)` of proper divisors;
+- for an affine slice, `C_j(Q)=direct sum_{h in M_D} tilde C_j(Delta(P_{Q-h}))`;
+- its Euler trace is `S(Q)=sum_{h in M_D} mu(Q-h)`,
+- and we have the Stickelberger crosscut to the rank-one discriminant sheaf,
+  the divisor-switching identity, the affine-fibration recursion, and the
+  t-adic/Witt-character expansion over
+  `G=(F_q[t]/t^L)^x = H x U`.
+
+Below are concrete new products that can be extracted, separated into
+(1) new exact theorems/structures, (2) new conjectures with testable
+consequences, and (3) applications/extensions.
+
+## 1. New exact construction: a coprime-restricted local complex
+
+The main function-field gap is the coprime condition `(k,z)=1` in Lemma BC:
+`mu(kz)=mu(k)mu(z)` only when coprime.  We can model the restricted
+Mobius weight `mu(f) * 1_{(f,k)=1}` cohomologically.
+
+For a prime `P` and fixed squarefree `k`, define a local complex of Q-vector
+spaces:
+- if `P | k`:  `C_P(k) = [ Q --id--> Q ]` (two terms, differential identity);
+- if `P ∤ k`:  `C_P(k) = Q[1]` (one-dimensional in homological degree 1).
+
+For squarefree `f` with prime factors `S`, set
+    C(f;k) := tensor_{P in S} C_P(k).
+Then:
+- if `(f,k) > 1`, some factor is acyclic, hence `C(f;k)` is acyclic and
+  its Euler characteristic is 0;
+- if `(f,k)=1`, all factors are `Q[1]`, so `C(f;k)` is `Q` in degree
+  `omega(f)` and has Euler characteristic `(-1)^{omega(f)}=mu(f)`.
+Therefore
+    chi(C(f;k)) = mu(f) * 1_{(f,k)=1}.
+Equivalently, this is a chain-level inclusion-exclusion / derived tensor
+model of the coprime-restricted Mobius function.  Summing over the slice,
+    C^{cop}_bullet(Q;k) := direct sum_{h in M_D} C(Q-h;k)
+has Euler characteristic
+    chi = sum_{h in M_D} mu(Q-h) * 1_{(Q-h,k)=1}.
+
+This is a genuine new chain model adapted to the exact coprimality condition
+of Lemma BC, unlike the unconstrained order complex.  Its chain dimension is
+`2^{omega(k∩f)}` times the order-complex rank, so naive size worsens; the
+point is that it gives the correct object for a relative vanishing / local
+acyclic resolution theorem.
+
+**New theorem target (Coprime-UABS).**  There is `C=C(q)` such that for all
+monic `Q,k` and `D`,
+    | sum_{h in M_D, (Q-h,k)=1} mu(Q-h) | <= C q^{D/2}.
+More generally one can put `Lambda(a+kh)` in the weight and work with the
+relative open discriminant sheaf on the locus `(Q-h,k)=1`.
+
+**Possible proof architecture.**  The local complexes `C_P(k)` are Koszul-type
+resolutions of the open condition `f not≡0 mod P` for `P|k`; globally they
+correspond to sheaf cohomology on the complement of the hyperplane
+`f mod P = 0` inside the discriminant complement.  One can try:
+1. a relative Lefschetz/Weil bound for the pair
+   `(discriminant complement, hyperplanes f mod P=0)`;
+2. a spectral sequence whose `E_2` terms are the local complexes; the
+   `omega(k)` factors are acyclic and only the complement contributes;
+3. uniform Betti/vanishing estimates for this relative open family.
+This is a more precise algebraic object than the failed termwise
+inclusion-exclusion in the notes, and can be tested finite-fieldwise.
+
+## 2. New exact theorem: divisor-switching and affine-fibration package
+
+The identity
+    S(Q) = - sum_{D < deg g < d} mu(g) N_Q(g)
+    N_Q(g) = #{h in M_D : g | Q-h}
+and, for `D >= d/2`, the affine-bundle recursion
+    S(Q) = - sum_{s=1}^{d-D-1} sum_{w in M_s}
+             sum_{deg u < D-s} mu(g_0(w)+u)
+are exact new combinatorial identities with a cohomological proof
+(order-complex boundary + degree cutoff).  They can be formalized in Lean
+and used as a basis for:
+- new algorithms for Mobius sums on affine slices (switch between low/high
+  divisor ranges depending on `D`);
+- an exact recurrence for the **homology Euler trace** that may admit a
+  transfer/spectral analysis;
+- a finite-field testbed for conjectures on critical-cell counts.
+
+The `t`-adic/Witt-character layer adds another exact theorem:
+for `f=Q-h` with `f(0) != 0` and `L=d-D+1`,
+    B(R) = sum_{s in H} a_d(sR)
+         = (1/|U|) sum_{Lambda in U^v} conj(Lambda(R)) c_d(Lambda),
+    c_d(Lambda) = [z^d] 1/L(z,Lambda),
+with `U=1+t F_q[t]/t^L` a finite p-group of Witt-vector characters, and
+Plancherel
+    (1/|U|) sum_{Lambda} |c_d(Lambda)|^2
+      = (1/|U|) sum_{R' in U} |B(R')|^2.
+These are new exact identities at the level of truncated polynomial rings
+(not available in the standard discriminant-sheaf formulation); finite
+Plancherel probes show square-root-scale behavior.
+
+## 3. New conjectures and testable invariants
+
+### Conjecture A: Uniform slice Betti/vanishing
+Let `U_D = A^D \ {Disc=0}` be the fixed-high-coefficient slice and
+`L_chi` the rank-one Kummer sheaf.  Then a uniform bound
+    sum_i dim H_c^i(U_D, L_chi) = O(d^{o(1)})  (or O(1))
+would imply the UABS bound `|S_D(k)| << q^{D/2}` by Deligne's trace formula
+(up to the `Lambda` divisor expansion).  Equivalently, the invented chain
+complex `C_bullet(Q)` admits a **uniform small model** (uniformly bounded
+Betti ranks) with the same Euler trace.
+This is sharper than "degree `d` discriminant Betti bounds are `O(d^D)`" and
+can be tested by finite homology/rank computations over small `F_q`.
+
+### Conjecture B: Uniform Witt-character average (L-infinity)
+For fixed odd prime power `q`, there exist `C(q), c0>0` such that for all
+`L,d` and nonzero fixed residue `R in U`,
+    |B(R)| <= C(q) q^{d/2} / something?
+Equivalently, a uniform L-infinity bound for the reciprocal L-coefficient
+average over characters of `(F_q[t]/t^L)^x` with `L` growing.  A `C(q)`
+square-root bound would prove UABS (via the reciprocal valuation split and
+`v_t=1` reduction).  The current per-character Weil/binomial bound is
+exponential in `d`; Plancherel only gives `L^2`.  Possible tools:
+- Arthur--Selberg/Plancherel on the p-group `U` plus a large-sieve;
+- uniform monodromy of Artin--Schreier--Witt sheaves with varying conductor;
+- Dwork splitting/Frobenius-lift estimates uniform in `L`;
+- relative/cohomological version of the local complex in section 1.
+
+### Conjecture C: Glued total complex / cross-fiber differential
+In `C_j(Q)=direct sum_h C_j(P_{Q-h})`, there is no differential between
+different `h`.  One can try to glue fibers along common divisors: consider
+the poset/chain complex of pairs `(h,d)` with `d | Q-h`, ordered by
+common-divisor incidence.  Does it admit a cross-`h` differential whose
+Euler characteristic is still `S(Q)` and whose homology is much smaller?
+If yes, this would be a genuinely new topological object (a family
+complex) and would make small-model/Vanishing conjecture plausible.
+
+## 4. Other problems where the new cohomology can produce results
+
+1. **Coprime-restricted sieve/Möbius sums** over F_q[t] (not only Lemma BC):
+   the local complex `C(f;k)` models any squarefree sieve condition
+   `(f,k)=1`, generalizes to several forbidden primes/linear forms, and gives
+   relative discriminant-sheaf targets.
+2. **Higher-genus function fields / Dedekind domains:** replace `F_q[t]` by
+   the coordinate ring of a curve or a Dedekind domain; the divisor order
+   complex now uses prime ideals; the class group gives nonprincipal ideals
+   and a new local-system/twist; the Euler identity becomes a model of the
+   ideal Möbius function `mu(a)`, with class-group characters in the crosscut.
+   This could yield new exact identities and a cohomological formulation of
+   prime-pair/Goldbach over function fields of higher genus.
+3. **Polynomial rings in several variables:** divisor complexes of
+   multivariate polynomials and irreducible factorisations; the order complex
+   is the Boolean/partition complex of irreducible factors; Euler
+   characteristic models multivariate Möbius and can connect to
+   Stanley--Reisner/configuration-space topology.
+4. **Multiple linear forms (`mu * mu` and `Lambda * mu`):** tensor products
+   of local complexes produce a flag/simplicial model for squarefree
+   conditions on several forms `f_i(w)`; the determinant relation
+   `a_1 b_2 - a_2 b_1 = const` of Gou--Wang--Xu is a natural relation
+   between such complexes.  A Betti-vanishing conjecture for this product
+   complex would give a new route to their discriminant-cohomology tail and
+   may improve constants if a small-model theorem holds.
+5. **Generalized UABS / affine-box trace:** the exact affine-fibration
+   recursion applies to any `Lambda`-divisor slice; one can formulate
+   uniform trace conjectures for other affine-linear families and study them
+   with the same cohomological invariants.
+6. **Computational/Lean combinatorics:** the chain complex, local complexes
+   `C(f;k)`, Euler identities, divisor-switching and affine-fibration
+   recursions are finite algebraic objects suitable for exhaustive
+   verification and new exact finite tables; this can produce new
+   combinatorial identities and counterexample searches even before an
+   analytic proof.
+
+## 5. What is genuinely new vs known
+
+Already in the classical theory:
+- `mu(f) = chi(Disc f)` (Stickelberger);
+- `Delta(P_f) ≃ S^{r-2}` and `tilde chi = mu(f)` (classical poset topology);
+- Deligne/Weil bounds for discriminant sheaves;
+- character orthogonality/Fourier inversion and Plancherel.
+
+New in our construction:
+1. the explicit **affine-box chain complex** `C_bullet(Q)` and its exact
+   divisor-switching/affine-fibration identity;
+2. the **coprime-restricted local complex** `C(f;k)` modeling
+   `mu(f)1_{(f,k)=1}` at chain level (new candidate for Lemma BC);
+3. the **Witt-character t-adic expansion** of the affine-box Mobius sum
+   (`B(R)`, `c_d(Lambda)=[z^d]1/L`) and its Plancherel/valuation split;
+4. the **uniform small-model/Betti and uniform Witt-character L-infinity**
+   conjectures as exact cohomological formulations of UABS;
+5. the **family/gluing question** for a cross-`h` differential, a genuinely
+   new topological construction to investigate.
+
+## 6. Suggested next steps
+
+1. Verify the local-complex identity `chi(C(f;k))=mu(f)1_{(f,k)=1}` and
+   its slice sum in Lean/finite code; test `C_f` homology for small `f,k`.
+2. Run finite homology/Betti computations for the fixed-high slice `U_D`
+   and for `C_bullet(Q;k)` to see critical-cell growth and formulate a sharp
+   Betti conjecture.
+3. Try to construct the glued family complex (pairs `(h,d)`), compute its
+   Euler characteristic and homology on small cases; look for a natural
+   cross-`h` differential.
+4. Investigate the Witt-character average via sheaf/monodromy or p-group
+   Fourier analysis; even a proof for `L <= c p` or restricted conductors
+   would be a new theorem.
+5. Extend the local-complex construction to higher-genus function fields and
+   multivariate polynomial rings, where class-group/configuration topology
+   may yield new exact results independent of the analytic bounds.

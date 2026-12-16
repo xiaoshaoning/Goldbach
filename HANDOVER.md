@@ -359,3 +359,4 @@ the folder to a local disk first, or run
    Added COHOMOLOGY_BROADER_APPLICATIONS.md survey of broader applications/extensions.
    Expanded invented incidence/exterior homology in both cohomology_theories and goldbach_full.
    Corrected target and added full invented FF Mobius incidence cohomology + t-adic/Witt-character layer to both papers.
+   Added NEW_COHOMOLOGY_PRODUCTS.md: concrete new cohomological constructions/conjectures/extensions from invented FF cohomology.

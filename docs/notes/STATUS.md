@@ -631,3 +631,5 @@ FF INVENTED COHOMOLOGY ADDED (latest): added detailed section on invented functi
 
 FF INVENTED LEAN PASS (latest): added `lean/Goldbach/FFInventedCohomology.lean` verifying finite abelian-group MulChar orthogonality, pair orthogonality, Fourier inversion, and scalar-line sum definition/identity for the invented FF/Witt-character layer; papers/README/ENFORCERS updated.
 
+NEW COHOMOLOGY PRODUCTS (latest): `NEW_COHOMOLOGY_PRODUCTS.md` proposes new outputs from invented FF cohomology: coprime-restricted local complex C(f;k)=tensor C_P(k) with chi=mu(f)1_(f,k)=1 (new Lemma BC model), divisor-switching/affine-fibration exact package, Witt-character expansion identities, conjectures (uniform slice Betti/small-model, uniform Witt L-infinity, glued cross-h complex), extensions to higher-genus/Dedekind/multivariate/multiple forms, and next steps.
+
