@@ -719,6 +719,172 @@ deterministic incidence identities used in the proof,
 \]
 are Lean-verified in \texttt{Deterministic.lean}.
 
+\subsubsection{Chain complex, homology, and the M\"obius trace}\label{subsec:invented-chain}
+
+Let $P_n=\{d:d\mid n,\ 1<d<n\}$ with the divisibility order, and let
+$\Delta(P_n)$ be its order complex: a $k$-simplex is a strict chain
+$d_0<d_1<\cdots<d_k$ in $P_n$.  Let $C_k(P_n;\Q)$ be the free $\Q$-vector
+space on these chains and let $\partial_k$ be the alternating face boundary,
+\[
+  \partial_k(d_0<\cdots<d_k)
+  =\sum_{i=0}^{k}(-1)^i(d_0<\cdots<\widehat{d_i}<\cdots<d_k).
+\]
+The homology $\widetilde H_*(\Delta(P_n);\Q)$ of the augmented complex is a
+genuine simplicial homology theory of the arithmetic poset.
+
+\begin{proposition}[Homotopy type and M\"obius number]\label{prop:invented-homotopy}
+If $n=p_1\cdots p_r$ is squarefree with $r\ge2$ prime factors, then
+\[
+  \Delta(P_n)\simeq S^{r-2},\qquad
+  \widetilde H_i(\Delta(P_n);\Q)=
+  \begin{cases}\Q,&i=r-2,\\0,&i\ne r-2.\end{cases}
+\]
+If $n$ is not squarefree (and $n$ is not a prime power of exponent $1$),
+then $\Delta(P_n)$ is contractible and all reduced homology vanishes.  In
+all cases
+\[
+  \widetilde\chi(\Delta(P_n))
+  =\sum_i(-1)^i\dim_\Q\widetilde H_i(\Delta(P_n);\Q)
+  =\mu(n).
+\]
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+For squarefree $n$, the divisor lattice is the Boolean lattice $B_r$; its
+proper part is the barycentric subdivision of the boundary of the
+$(r-1)$-simplex, hence homeomorphic to $S^{r-2}$.  For non-squarefree $n$,
+the divisor lattice is a product of chains $C_{v_p(n)+1}$; its proper part
+is shellable/Cohen--Macaulay and its top reduced homology has rank
+$|\mu(n)|=0$ (Hall's formula), so it is contractible.  The Euler
+characteristic identity is Hall's theorem:
+\[
+  \widetilde\chi(\Delta(P_n))
+  =\sum_{\hat0\le d_1\le\cdots\le d_k\le\hat1}(-1)^{k-1}
+  =\mu_P(\hat0,\hat1)=\mu(n).
+\]
+A direct finite verification over small $n$ confirms the homology ranks.
+\end{proof}
+
+\begin{theorem}[Hall/incidence-algebra identity]\label{thm:hall}
+For any finite locally finite poset $P$ with minimum $\hat0$, maximum
+$\hat1$, and M\"obius function $\mu_P$, the order complex of the open
+interval has reduced Euler characteristic $\mu_P(\hat0,\hat1)$.  Equivalently,
+for the divisor lattice of $n$,
+\[
+  \sum_{d\mid n}\mu(d)=
+  \begin{cases}1,&n=1,\\0,&n>1,\end{cases}
+  \qquad
+  \sum_{\substack{d\mid n\\d\le m}}\mu(d)=
+  \begin{cases}1,&m=1,\\0,&m>1.\end{cases}
+\]
+\end{theorem}
+
+The chain groups $C_k(P_n;\Q)$ have large ranks (the number of strict
+divisibility chains), while the homology is concentrated in one dimension
+with rank one for squarefree $n$ and zero for nonsquarefree $n$.  This is the
+central mismatch: the **homology** is tiny, but the natural basis of chain
+classes is indexed by all squarefree divisors; there is no natural
+differential coupling different integers $n$ in an interval.
+
+\subsubsection{Exterior presentation and the prime-suspension operators}
+
+When $n$ is squarefree, the unique top homology class of
+$\Delta(P_n)$ may be identified with
+\[
+  [n]=e_{p_1}\wedge\cdots\wedge e_{p_r}\in\Lambda^r(V),
+\]
+where $V$ has basis $e_p$ indexed by primes and $\Lambda^*(V)$ is the
+exterior algebra.  The identification is compatible with the sign
+$(-1)^{r-2}=\mu(n)$ and with the chain boundary (which is zero in top
+degree).  We extend by $[n]=0$ for nonsquarefree $n$, obtaining a linear
+embedding of the squarefree divisor homology into $\Lambda^*(V)$.
+
+The operators on this model are:
+\begin{align*}
+  T_p([m])&=\begin{cases}e_p\wedge[m]=[pm],&p\nmid m,\\0,&p\mid m,\end{cases}
+  &&\text{(prime suspension; }T_p^2=0\text{)},\\
+  L(e_p)&=(\log p)e_p,\quad L([m])=\log(m)[m],
+  &&\text{(log-weight derivation)},\\
+  D([m]q^m)&=m[m]q^m,\quad D=q\frac{d}{dq},
+  &&\text{(degree grading)},\\
+  \rho_s([m])&=m^{-s},
+  &&\text{(multiplicative crosscut)}.
+\end{align*}
+They satisfy the exact identities
+\[
+  D T_p=p\,T_pD,\qquad
+  L T_p-T_pL=(\log p)T_p,\qquad
+  \rho_s(\mathcal V)=\frac1{\zeta(s)},
+\]
+where $\mathcal V=\prod_p(1-e_p)=\sum_{m\ {\rm sqfree}}\mu(m)[m]$.
+For the full chain complex, the augmentation
+$\varepsilon_0([m])=\mu(m)$ is the alternating trace of the homology;
+$\rho_s$ is a linear functional on the squarefree part of homology, not an
+algebra homomorphism on $\Lambda^*(V)$ because $e_p\wedge e_p=0$ whereas
+$p^{-s}p^{-s}\ne0$.
+
+\subsubsection{Comparison with \'etale cohomology and missing Weil axioms}
+
+The two constructions share the formal shape of a cohomology theory
+(functorial chain groups, boundary maps, graded homology, trace/crosscut
+functionals), but they differ fundamentally:
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm}
+                >{\raggedright\arraybackslash}p{5.4cm}
+                >{\raggedright\arraybackslash}p{5.4cm}}
+\toprule
+Feature & \'Etale cohomology over $\F_q$ & Invented incidence/exterior model \\
+\midrule
+Base object & finite-type $\F_q$-schemes with \'etale site & divisibility posets $P_n$ and exterior algebra $\Lambda^*(V)$ \\
+Coefficients & constructible $\ell$-adic sheaves & $\Q$-vector spaces on chains/prime symbols \\
+Frobenius & canonical $\Frob_q$ with weights and purity & no Frobenius; only formal $T_p$ and grading $D$ \\
+Trace formula & Grothendieck--Lefschetz for points & Hall/Euler characteristic and crosscut $\rho_s$ \\
+Finiteness & finite-dimensional $H_c^i$ for sheaves of finite type & infinite exterior algebra; chain ranks grow with $n$ \\
+Functoriality & six functors, base change, K\"unneth, duality & poset inclusion/prime-suspension maps; no six functors or duality \\
+Analytic output & square-root cancellation from purity & exact identities/bookkeeping; no analytic saving \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus the invented object is a **simplicial/incidence homology of arithmetic
+posets with an exterior presentation**, not a Weil cohomology theory: it
+lacks a site/Grothendieck formalism, a Frobenius trace formula, purity,
+Poincar\'e duality, K\"unneth, finite-dimensionality, and an additive
+six-functor convolution.  It is exact for the multiplicative M\"obius
+structure, which is why it maps to $1/\zeta(s)$ and explains the parity
+sign, but it cannot by itself produce the analytic bounds needed over $\Z$.
+
+\subsubsection{Affine-fibration recursion and spectral sequence}
+
+For $D\ge d/2$ and monic $Q$ of degree $d$, put $L=d-D$ and for
+$1\le s\le d-D-1$, $w\in\M_s$, let $g_0(w)$ be the unique monic degree
+$d-s$ solution of the top $d-D$ coefficient matching for $Q-h=g w$, and
+sum over $u$ of degree $<D-s$:
+\[
+  S(Q)=\sum_{h\in\M_D}\mu(Q-h)
+  =-\sum_{s=1}^{d-D-1}\sum_{w\in\M_s}\sum_{\deg u<D-s}
+     \mu(g_0(w)+u).
+\]
+This exact affine-fibration recursion can be organized as a Leray-type
+spectral sequence
+\[
+  E_2^{p,q}=H^p(\text{base }w;\mathcal H^q(\text{fiber }u))
+  \Longrightarrow H^{p+q}(\text{total}),
+\]
+with the Euler-characteristic sum being the alternating sum of strata.
+A bound on the trace would require either:
+\begin{itemize}
+\item all higher differentials kill the high-rank terms (a new
+  vanishing/small-model theorem), or
+\item uniform Frobenius/phase cancellation on $E_2$, which is precisely the
+  missing analytic two-point/M\"obius cancellation input.
+\end{itemize}
+The finite homology probes show the total chain/homology rank is much
+larger than the Euler characteristic; the cancellation is purely in the
+alternating trace until such differentials are constructed.
+
 \subsection{The twisted fixed-modulus model}\label{sec:twisted-coh}
 
 For fixed modulus $q$, let $G_q=(\Z/q\Z)^\times$ and define

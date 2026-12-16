@@ -357,3 +357,4 @@ the folder to a local disk first, or run
    Added docs/paper/cohomology_theories.tex/pdf survey of cohomological/homological models.
    goldbach_full now self-contained 25 pages with cohomology details and Appendices A-D proofs; no internal note/paper dependency.
    Added COHOMOLOGY_BROADER_APPLICATIONS.md survey of broader applications/extensions.
+   Expanded invented incidence/exterior homology in both cohomology_theories and goldbach_full.

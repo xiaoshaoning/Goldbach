@@ -625,3 +625,5 @@ LEAN CLAIM AUDIT (latest): added `FullClaims.lean` (rational R/gcd implications)
 
 COHOMOLOGY BROAD APPLICATIONS (latest): `COHOMOLOGY_BROADER_APPLICATIONS.md` surveys broader uses: finite-field etale/Weil (already broad: trace functions, character sums, function fields); order complexes/general poset Mobius topology, matroids/arrangements/Stanley-Reisner; exterior free-fermion/squarefree sieve/Redheffer; twisted cyclotomic finite Fourier/Hecke L models; Dwork-Cartier p-adic/modular; tensor excess-template; explicit formula/compression; research feasibility table; no RH/Goldbach/parity claims.
 
+INVENTED COHOMOLOGY EXPANDED (latest): both `cohomology_theories.tex/pdf` (13pp) and `goldbach_full.tex/pdf` (28pp) now have detailed treatment of invented incidence/exterior homology: chain complex & reduced homology, homotopy type theorem (squarefree sphere/non-squarefree contractible), Hall/Mobius theorem proof sketch, exterior presentation, T_p/L/D/rho_s identities, comparison table with etale + missing Weil axioms, affine-fibration spectral sequence.
+
