@@ -471,3 +471,5 @@ the folder to a local disk first, or run
    Extended TChar probe (max ratio 2.53 at p3 n7); twisted Vaughan/cross/twin fallback attempts documented.
 
    TChar scaling extended to n=9; twisted Rankin-Selberg/cross large-sieve attempts documented.
+
+   All-k cross-character probe completed; FF averaged S2 on hold; pivot to Z-side Twin Type II/AC2.

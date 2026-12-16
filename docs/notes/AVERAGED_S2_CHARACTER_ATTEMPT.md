@@ -245,3 +245,66 @@ large-sieve identity, pivot to independent fronts:
 - fixed-`q` residual 4515 fields (new idea required);
 - twin analytic slicing only with a genuinely new Fourier/character
   treatment of the AP congruence.
+
+## All-squarefree-k finite check (step 1)
+
+`ff_cross_allk_probe.py` sums over ALL monic squarefree `k` of degree
+`e` for generic `F=t^n+t^{n-1}+1` over `F_3`, without enumerating
+characters: for each `k`,
+`diag_char = (1/phi(k)) sum_{a unit} |sum_{x==a}w(x)|^2`,
+`cross = |T_F(k)|^2 - diag_char`.
+
+Observed:
+```
+p n e #k   S2/q^n   diag/q^n  cross/q^n  cross/S2
+3 4 1  2    0.099     0.302     -0.204    -2.062
+3 4 2  4    0.185     0.523     -0.338    -1.825
+3 5 1  2    0.070     0.267     -0.198    -2.824
+3 5 2  4    0.893     0.767      0.126     0.141
+3 6 2  3    1.016     1.087     -0.070    -0.069
+3 6 3 11    0.384     0.659     -0.274    -0.715
+```
+All `S2/q^n` are `O(1)` (max 1.016); `cross/q^n` is mostly negative
+and smaller than or comparable to diagonal, and `cross/S2` is between
+-2.8 and +0.14.  This supports the target decomposition and shows that
+cross characters often produce strong negative cancellation; still no
+proof.
+
+## Twisted bilinear expansion (step 2)
+
+Using the exact FF divisor identity
+`Lambda(x) = -sum_{c|x} mu(c) deg c` gives
+\[
+  C_k(\chi) = -\sum_c \mu(c)\deg c\,\chi(c)
+     \sum_{\deg y<n-\deg c} \chi(y)\mu(F-cy),
+\]
+with `c` restricted to `(c,k)=1` (otherwise `\chi(c)=0`).  This is a
+twisted bilinear sum with conductor `deg k~n/2`; inner sum still has
+multiplicative character `χ(y)` and shifted `μ(F-cy)`.  The character
+twist destroys polynomial-linear-form structure, and summing over `c`
+does not bound the inner sums by Weil/Deligne without a new twisted
+large-sieve input.
+
+## Kuznetsov/Petersson target (step 3)
+
+The exact cross estimate is
+\[
+  \mathrm{Cross}=\sum_{\deg k=e}\frac1{\phi(k)^2}
+   \sum_{\chi\ne\psi}\bar\chi(F)\psi(F)C_k(\chi)\overline{C_k(\psi)}
+   \ll q^{n+o(n)}.
+\]
+Finite all-k data show Cross is often negative and at most ~0.3 q^n in
+the tested range, but no dual family/formula for the fixed phase
+`\bar\chi(F)\psi(F)` is known.  This remains the missing large-sieve/
+Kuznetsov theorem.
+
+## Decision: pivot to Z-side Twin Type II / AC2 (steps 4-5)
+
+Since `TChar` and the cross large-sieve identity remain unproved after
+the finite checks and twisted-bilinear analysis, the FF averaged-`S2`
+route is on hold.  Pivot to independent fronts:
+- Z-side Twin Type II: sign-preserving weighted LWW/QY operator for
+  `km-dl=h` with Möbius weights, or minor-arc Kloosterman;
+- AC2/OFF-CHAR: pair-correlation with sharp `T` / maximal bound;
+- fallback fixed-`q` residual 4515 fields only with a new idea.
+Maintenance: enforcers/Lean clean; commit locally; no push.

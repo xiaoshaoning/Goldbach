@@ -786,3 +786,5 @@ TCHAR PROBE (latest): ff_tchar_probe.py p3 n3-5, p5 n3-4: max|C_k(chi)|/q^{n/2}<
 TCHAR EXTENDED + ATTEMPTS (latest): p3 n6/7,e3 max ratios2.455/2.532; p5 n5,e2 1.645; still moderate, cross large negative. Twisted Vaughan leads same twisted bilinear obstruction; cross needs Kuznetsov; twin y=x+h still m1=e; pivot options listed. No proof.
 
 TCHAR N8-N9 + STEPS (latest): p3 n8/9 e3 max ratios2.020/3.136, |T_F|0.513/1.593; still polynomial/moderate. Twisted L/Rankin-Selberg lacks FF shifted-convolution input; cross target exact, needs Kuznetsov with fixed phase; pivot options listed. No proof.
+
+ALL-K CROSS PROBE (latest): ff_cross_allk_probe.py p3 n4-6 S2/qn O1 max1.016; cross mostly negative/comparable; supports decomposition but no proof. Twisted bilinear stuck at character twist; decision: FF averaged S2 on hold, pivot Z-side Twin Type II/AC2.
