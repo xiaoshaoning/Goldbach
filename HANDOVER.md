@@ -691,3 +691,5 @@ the folder to a local disk first, or run
    Wide logx scan 5..1000: no larger resonances; logx0 coherent artifact.
 
    Empirical zero-density check supports Ddiag zero-count bound.
+
+   Added AC2_PROOF_ARCHITECTURE.md consolidating reductions and remaining R1-R3.

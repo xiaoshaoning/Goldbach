@@ -1006,3 +1006,5 @@ AC2 SHELL LOGX WARNING (latest): shell diagonal dominance only at large L=logx; 
 AC2 LOGX RESONANCE (latest): scan logx 5..1000 q43,47,53 T100; max maxdev/(phiT)<=1.31 at logx5, avg .53-.55; no larger resonance; logx0 coherent x=1 artifact. Finite diagnostic only.
 
 AC2 ZERO DENSITY (latest): cached q29..53 T100 max2 zeros per unit interval (avg1.03-1.05), far below O(log qT); Ddiag zero-count bound has room. Finite diagnostic only.
+
+AC2 PROOF ARCHITECTURE (latest): consolidated deterministic reductions, RMS+MAX targets, R1(Dcross)/R2(Cq/E~D)/R3(Gaussian max) remaining conjectures; no proof yet.

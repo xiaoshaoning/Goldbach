@@ -218,3 +218,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_dyadic_distance_probe.py` | dense logx shell probe; small L coherent shell norms >> full D, large L>=25 shell ratio <=0.1 | finite diagnostic pass |
 | `scripts/ac2_logx_resonance_probe.py` | logx 5..1000 grid q=43,47,53 T=100; max maxdev/(phiT)<=1.31, avg .53-.55, no larger resonance; logx0 coherent artifact | finite diagnostic pass |
 | `scripts/ac2_zero_density_check.py` | empirical zero density q=29..53 T=100; max2 zeros/unit interval, avg1.03-1.05, <<log(qT) | finite diagnostic pass |
+| `docs/notes/AC2_PROOF_ARCHITECTURE.md` | consolidated proven reductions, finite evidence, remaining R1-R3 targets | documentation pass |
