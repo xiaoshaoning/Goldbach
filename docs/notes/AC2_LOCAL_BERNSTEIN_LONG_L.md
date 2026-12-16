@@ -52,3 +52,12 @@ Same centers {1000,10000,50000,100000}, dl=0.05, shell (0.5,1]:
 
 The local Bernstein constant and local-average/Ddiag stability persist
 for q=47,53.
+
+## q=53 shells (1,2] and (2,4]
+
+Same large-L centers, dl=0.05:
+- shell (1,2]: worst max/(b*localavg)=0.524, localavg/Ddiag=0.935-1.076;
+- shell (2,4]: worst max/(b*localavg)=0.256, localavg/Ddiag=1.015-1.086.
+
+All shells q=43,47,53 show Bernstein ratios <=~1.07 and local
+averages within ~14% of Ddiag at large L.

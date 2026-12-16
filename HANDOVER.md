@@ -731,3 +731,5 @@ the folder to a local disk first, or run
    Shell maximization q47/53 ratios 1.155/1.132.
 
    Local Bernstein q47/53 confirms.
+
+   Local Bernstein q53 shells 1-2,2-4 confirmed.
