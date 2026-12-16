@@ -964,3 +964,5 @@ AC2 SHIFT MAX TARGET (latest): pointwise |A_s|<<Tlog^C would give L1/triangle AC
 AC2 SHIFT GAUSSIAN (latest): max_s |A_s|/sqrt(D_s) tracks sqrt(2log phi) (ratio .78-1.22), avg |A|²/D 1.5-3; pointwise shift target splits into D_s<=T²polylog + maximal incoherence max A_s²/D_s<=log(qT). Finite diagnostic only.
 
 AC2 SHORT HEIGHT (latest): T=5..100 q=29..53; E_norm grows ~phi/T, D_s/T² up to18 (rules out D_s target if q>>T), S_norm stays ~1-3.6, max |A_s|/(Tlog)<=1.74; direct pointwise/A_s and averaged S routes more viable. Finite diagnostic only.
+
+AC2 SHIFT WINDOW (latest): sharp/Fejer/Gauss A_s pointwise scan q=43,47,53 T=100 dense logx; sharp max |A_s|/(Tlog)<=0.781, smoothing reduces scale 2-3x but same structure. Finite diagnostic only.

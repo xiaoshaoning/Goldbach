@@ -649,3 +649,5 @@ the folder to a local disk first, or run
    Added shift Gaussian/D_s probe; pointwise A_s splits into D_s scale and maximal incoherence over shifts.
 
    Short-height T=5..100 scan: D_s/T² grows up to18, E_norm ~phi/T; S_norm and pointwise A_s remain moderate.
+
+   Windowed pointwise A_s scan: sharp max <=0.781, smoothing reduces scale but not structure.
