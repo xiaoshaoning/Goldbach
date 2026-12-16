@@ -1018,3 +1018,5 @@ AC2 SUP T PROBE (latest): cumulative max over T'<=100 attained at T'=100 in all 
 AC2 SUBGAUSSIAN TARGET (latest): formulated (SG) mean exp(tZ)<=exp(Ct^2); finite logMGF/t^2 .39-1.54, maxZ 2.8-5.5 consistent; would imply R3 maxdev<=sqrt(log phi)RMS if proven. Finite diagnostic only.
 
 AC2 MGF LEAN (latest): added Lean ac2_mgf_max_bound; deterministic MGF->max bridge verified, analytic (SG) remains external.
+
+AC2 LOCAL BERNSTEIN LONG L (latest): L centers <=1e5 q43; max/(b*localavg)<=1.031; localavg/Ddiag .965-1.072; supports local Bernstein + long-L equidistribution architecture. Finite diagnostic only.

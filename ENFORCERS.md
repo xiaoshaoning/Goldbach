@@ -224,3 +224,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_sup_T_probe.py` | T' cumulative max q=43,47,53 T=100; cumulative max attained at T'=100 in all cases | finite diagnostic pass |
 | `scripts/ac2_mgf_probe.py` | empirical MGF proxy logMGF/t^2 q=43,47,53 T=5,25,100; range .39-1.54, maxZ 2.8-5.5 | finite diagnostic pass |
 | `lean/Goldbach/AC2RatioBound.lean` | added deterministic `ac2_mgf_max_bound` (MGF bound implies z_a <= (log N + C t^2)/t) | lake env lean exits 0 |
+| `scripts/ac2_local_bernstein_longL.py` | local Bernstein at L centers up to1e5 q43; max/(b*localavg)<=1.031, localavg/Ddiag .965-1.072 | finite diagnostic pass |
