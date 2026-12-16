@@ -58,3 +58,26 @@ Cached q=29..53, T=25..100, logx=25/100:
   `sum_h |R_h|` (or its square / additive energy) via character
   orthogonality/Type III; this is equivalent to controlling the DFT max
   of A_s without losing the sqrt(phi) Cauchy factor.
+
+## Diagonal/cross and lag concentration of `sum_h |R_h|`
+
+`scripts/ac2_autocorr_decomp.py` splits `R_h` into diagonal (`i=j`) and
+cross (`i≠j`) character-pair contributions and measures lag concentration
+for q=43,47,53, T=100:
+
+| logx | q | `sum|R|/(phiT)^2` | diag frac | cross frac | lag≤5 frac | lag≤10 frac |
+|---:|---:|---:|---:|---:|---:|---:|
+| 25 | 43 | 0.586 | 0.137 | 0.863 | 0.309 | 0.643 |
+| 25 | 47 | 0.556 | 0.119 | 0.881 | 0.209 | 0.426 |
+| 25 | 53 | 1.247 | 0.074 | 0.926 | 0.233 | 0.463 |
+| 100 | 43 | 0.317 | 0.223 | 0.777 | 0.237 | 0.464 |
+| 100 | 47 | 0.289 | 0.188 | 0.812 | 0.137 | 0.427 |
+| 100 | 53 | 0.300 | 0.190 | 0.810 | 0.179 | 0.330 |
+
+Findings:
+- cross-character pairs (`i≠j`) dominate `sum_h |R_h|` (78-93%), so row-wise
+  autocorrelation is insufficient;
+- autocorrelation energy is spread over many shifts (lags <=10 carry only
+  33-64%), so no finite-lag truncation suffices;
+- the autocorrelation target remains a collective two-shift / four-character
+  Type III problem.

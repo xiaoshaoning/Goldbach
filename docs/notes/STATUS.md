@@ -950,3 +950,5 @@ AC2 L1 TARGET (latest): deterministic maxdev<=L1=sum|A_s| Lean-verified (ac2_rat
 AC2 DFT STRUCTURE (latest): F_a-A0 is DFT of A_s at discrete log t_a (prime q); Hermitian symmetry exact, L1/L2 random-like, logx25 partial phase coherence/autocorr correlates with outlier; logx100 near random. Need DFT max/autocorr/additive-energy bound. Finite diagnostic only.
 
 AC2 AUTOCORR TARGET (latest): exact DFT identity gives maxdev<=sqrt(sum_h|R_h|); finite q=29..53 T=25..100 bound tight (maxdev/bound~0.9-1.0), sum|R_h|/(phi^2T^2)<=1.29; new sufficient target sum|R_h|<<phi^2T^2log^C. Finite diagnostic only.
+
+AC2 AUTOCORR DECOMP (latest): sum|R_h| dominated by cross character pairs 78-93%, spread across lags (<=10 gives 33-64%); no row/local-lag reduction. Finite diagnostic only.
