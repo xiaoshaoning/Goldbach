@@ -900,3 +900,5 @@ COHOMOLOGY FIVE TOOLS TRIED (latest): Q finite group H^>0=0; Fp H1 Heisenberg di
 MATROID THEORY AC2 (latest): discrete log linearizes mr=ns to rank1 congruence matroid; incidence Boolean/divisor Betti huge; finite-field Orlik-Solomon gives trivial Frobenius weights, no Λ/zero kernel; KL/Chow/Bergman organize strata only. No AC2 bound.
 
 RMT NORMALIZATION (latest): CUE surrogate q11 T30 gives normalized K_off ~0.12 (range .077-.205 for lx10; .091-.156 lx100) matching actual .162/.099 and scale T²log². Problems: independent spectra vs character relations; small-q pre-asymptotic; ensemble avg vs uniform; L-zero repulsion unproved; Lambda/parity absent; no determinantal kernel.
+
+RMT HYBRIDS AC2 (latest): with random multiplicative, CFKRS factors, BDHT/BV, Montgomery, Chowla/sieve, Toeplitz/GMC; normalize/explain finite q growth but all heuristic/no deterministic uniform bound. Blockers unchanged.

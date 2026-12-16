@@ -585,3 +585,5 @@ the folder to a local disk first, or run
    Considered matroid/Orlik-Solomon theory for AC2; rank1 linear congruence/incidence bookkeeping only, no zero-pair bound.
 
    CUE surrogate gives normalization ~0.12 for K_off and matches q11 finite data; identified 7 RMT-to-arithmetic problems.
+
+   Tried six RMT hybrids for AC2; normalization improved, proof still absent.
