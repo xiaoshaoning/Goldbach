@@ -100,3 +100,50 @@ gauss      0.336            0.789   0.877   0.794   1.60-2.67
   windows, which reduces the boundary constant.  No proof of a uniform
   maximal/windowed estimate exists; zero repulsion/maximal large sieve
   still missing.
+
+## Historical tools tried one by one (steps 1-4)
+
+### 1. Montgomery--Vaughan / Gallagher maximal large sieve
+For a dyadic block `T' in [T,2T]`, `F_{q,a}(x,T')` is a finite
+exponential polynomial in `log x` with frequencies `g1-g2` from zeros
+`|g_i|<=T'`.  The maximal inequality
+`sup_{T'<=T} |P(T')|` can be reduced to block maxima using Gallagher's
+lemma, provided one controls
+`int |P|^2` by `(length + delta^{-1}) sum |coeff|^2`, where `delta` is
+the minimal separation of the frequencies.  Without an unconditional
+lower bound on zero gaps `delta`, the dual large-sieve term `delta^{-1}`
+is not controlled; and the inequality gives only `O(phi(q)T)`-type
+bounds with constant losses, not the required `max_a` log-saving.
+Conclusion: MV/Gallagher supplies the maximal-`T'` framework, but the
+unconditional zero-separation input is missing.
+
+### 2. Guth--Maynard large-value estimates
+Guth--Maynard improves large-value counts for ordinary Dirichlet
+polynomials `sum_{n<=N} a_n n^{-it}`.  Our `F_{q,a}(x,T)` is a
+second-moment/explicit-formula trigonometric polynomial in `log x`
+with frequencies coming from zero pairs, not a Dirichlet polynomial of
+bounded coefficient length; applying large-value estimates would require
+first converting it into a Dirichlet polynomial of length `e^{O(T)}`
+and loses the required uniformity.  No direct improvement; relevant
+only if a Dirichlet-polynomial representation of the zero-pair kernel
+is found.
+
+### 3. Zero repulsion / pair correlation
+`ac2_zero_repulsion_probe.py` finds zeros of Dirichlet L-functions mod
+`q=5,7,11` in `|Im|<=30` and reports minimum gaps:
+- q=5: min gaps ~1.17-1.25 vs `2pi/log(qT)=1.25`;
+- q=7: ~1.07-1.26 vs 1.18;
+- q=11: ~0.84-1.14 vs 1.08.
+The sampled zeros are separated at the expected scale, confirming
+repulsion numerically, but this is finite/computational; unconditional
+pair-correlation/zero-repulsion for Dirichlet L-functions at this
+microscopic scale is not proved (Montgomery conditional on RH/GRH;
+zero-density only controls larger boxes).
+
+### 4. Averaged formulation avoiding max_a / microscopic pairs
+Averaging `F_{q,a}` over `a mod q` by character orthogonality removes
+cross-character terms but still leaves same-character zero-pair kernels
+`K_{ii}`; it does not remove the pair correlation at `g1-g2 ~ 1/T`.
+Moreover the original AC2 target requires `max_a`, not an average over
+`a`; replacing max by average changes the theorem and does not imply
+`C2^strong`.  No alternative formulation eliminates both difficulties.

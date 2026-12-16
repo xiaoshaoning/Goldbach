@@ -505,3 +505,5 @@ the folder to a local disk first, or run
    Consolidated Z-side negative diagnostics; fresh target AC2/C2strong dyadic maximal estimate.
 
    AC2 dyadic/Fejer/Gauss window probe added; smoothing reduces max/(phi T) 3-4x but max/avg remains ~1.5-2.9.
+
+   Tried MV/Gallagher, Guth-Maynard, zero repulsion, averaged formulation for AC2; none proves maximal bound.

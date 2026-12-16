@@ -820,3 +820,5 @@ AVG CHOWLA / RAMANUJAN WEIGHTS (latest): w_Q max~2.6Q rms~.5Q mean~.35Q; average
 Z DIAGNOSTIC CONSOLIDATION (latest): summary note Z_DIAGNOSTIC_CONSOLIDATION.md covers QY subspace split/scaling, Farey moment/error/Chowla weight mismatch, AC2, growing-q. Fresh active target chosen: AC2/C2strong dyadic maximal estimate; finite tuning otherwise paused.
 
 AC2 MULTISCALE WINDOW PROBE (latest): q11 T<=30; Fejer max/(phi T) reduced ~3-4x (0.44 vs1.31 sharp), Gauss ~0.7-0.88; max/avg 1.5-2.9; cumulative max dominated by T'=T. Supports windowed C2strong but proof/maximal large sieve still missing.
+
+AC2 HISTORICAL TOOLS (latest): MV/Gallagher needs zero gap delta control/max constant; Guth-Maynard needs Dirichlet polynomial form; zero-gap probe q5/7/11 min gaps ~0.84-1.26 near 2pi/log(qT) numerically but no unconditional proof; max_a cannot be replaced by average. No proof.
