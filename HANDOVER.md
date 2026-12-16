@@ -659,3 +659,5 @@ the folder to a local disk first, or run
    Added frequency-dependent autocorrelation probe after Fourier factorization.
 
    IBP diagnostic: xi cancellation factor ~3 but derivative loses ~T, so IBP route fails.
+
+   Identified scaling failure of all l1/l2/A_s/S sufficient targets in q>>T^2; direct max random scaling sqrt(log phi/T) remains plausible.

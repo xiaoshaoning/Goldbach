@@ -974,3 +974,5 @@ AC2 FOURIER FACTOR (latest): Kij=int e^{-2|xi|} A_i(xi) conj A_j(xi), A_i single
 AC2 FOURIER AUTOCORR (latest): fixed-xi C_s/E .51-.63, C/(sqrt phi E) .07-.10; weighted abs integral vs A_s loss factor2-3; need xi oscillation/large sieve. Finite diagnostic only.
 
 AC2 FOURIER IBP (latest): signed/abs xi-cancellation factor .28-.40, but derivative/abs ~60-85 (T scale); naive IBP loses T and fails. Need arithmetic character cancellation. Finite diagnostic only.
+
+AC2 SUFFICIENT TARGET LIMITS (latest): random scaling shows E/Eq~phi/T, S_norm~sqrt(phi)/T, A_s~sqrt(phi T), D_s~phi T: all l1/l2/A_s/S targets fail asymptotically for q>>>T^2; direct max Gaussian-extreme prediction sqrt(log phi/T)<<1 fits data ~3-8 constant. Need direct maximal/TypeIII, not sufficient intermediate targets.
