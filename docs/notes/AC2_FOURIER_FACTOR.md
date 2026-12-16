@@ -16,11 +16,9 @@ Then
 \]
 and
 \[
- A_s=2\pi?\quad\text{(exact)}
- =\int_{\mathbb R}e^{-2|\xi|}
-   \sum_i A_i(\xi)\overline{A_{i+s}(\xi)}\,d\xi,
+ A_s=\int_{\mathbb R}e^{-2|\xi|}
+   \sum_i A_i(\xi)\overline{A_{i+s}(\xi)}\,d\xi .
 \]
-where the second formula has no extra factor (just the integral).
 
 `scripts/ac2_fourier_factor_probe.py` validates the quadrature against
 direct zero-pair K and tests frequency truncation `|xi|<=X`:
