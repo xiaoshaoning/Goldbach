@@ -70,3 +70,50 @@ moduli.  Standard Farey large sieve / BDHT controls only diagonal/
 variance terms or requires a prime/μ correlation input.  No proof of the
 uniform `Q<=Y^{θ'}` error bound is available; this is the concrete
 analytic target identified by the finite Farey probe.
+
+## Exact diagonal error probe (steps 1-5)
+
+`twisted_mu_farey_error_probe.py` computes
+`D(Q)=(sum mu^2)(sum_{q=2..Q} phi(q))` and `Err=A(Q)-D(Q)`:
+- Y=10000, Q=39 (~Y^0.40): Err/D=0.0022; Q=83 (~Y^0.48): 0.0360;
+- Y=20000, Q=52: Err/D=-0.0026; Q=116: -0.0012;
+- Y=40000, Q=69: Err/D=-0.0592; Q=161: -0.0363.
+`|Err|/(Q^2Y)` is 0.0002-0.011; sign varies with Y,Q.
+Thus diagonal `D(Q)~18/pi^4 Q^2 Y` is robust up to a few percent in this
+finite range, but the data do not yet establish a `log^{-A}` error
+decay; the bounded relative error is at the percent level.
+
+**Comparison with classical Farey large sieve.**
+The standard large-sieve inequality gives
+`A(Q) <= (Y + Q^2) sum mu(n)^2 ~ (Y+Q^2)Y`, which is only an
+`O(Q^2Y)` upper bound and does not isolate or improve the diagonal
+constant `18/pi^4 Q^2Y`.  It cannot produce the required
+`Q^2Y/log^A Y` error without extra cancellation.
+
+**Ramanujan-sum expansion.**
+Expanding `A(Q)` in Ramanujan sums gives
+\[
+  \mathrm{Err}(Q,Y)
+  =\sum_{h\ne0}\Bigl(\sum_{n\le Y}\mu(n)\mu(n+h)\Bigr)
+    \Bigl(\sum_{q\le Q}c_q(h)\Bigr)
+\]
+(with boundary truncation).  Thus a uniform error bound would control
+two-point Möbius correlations with Ramanujan weights over growing
+moduli; this is a parity-sensitive object related to Chowla/BDHT for μ.
+Elementary bounds on `c_q(h)` plus the large sieve give only the
+constant-order `Q^2Y` bound; no log-saving proof is available.
+
+**Connection to Twin Type II.**
+If one proved
+`Err(Q,Y)<<Q^2Y/log^A Y` uniformly for `Q<=Y^{θ'}` (`θ'<1/2`), it could
+be inserted as the averaged minor-arc second moment in the circle-method
+decomposition of `T3W`; combined with the explicit `S` main subspace and
+residual signed cancellation it would bypass the pointwise Davenport/
+`q^{1/2}` obstruction.  Still needed: the actual weighted test-function
+form of the minor-arc sum and the parity-sensitive off-diagonal bound.
+
+**Status / pivot.**  The finite Farey moment strongly supports diagonal
+dominance, but proving the required off-diagonal error appears to
+require a μ×μ Chowla/parity input (or stronger BDHT for μ).  We record
+this as an obstruction and pivot away from finite Farey tuning unless a
+new parity-breaking analytic idea is available.

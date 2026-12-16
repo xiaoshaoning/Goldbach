@@ -497,3 +497,5 @@ the folder to a local disk first, or run
    Growing-q twisted mu FFT probe completed (square-root-like); AC2 finite scan rechecked.
 
    Farey-averaged twisted-mu moment probe matches diagonal 18/pi^4; BDHT target formulated.
+
+   Farey error probe completed; offdiag reduces to parity-sensitive μ×μ correlations; route on hold.
