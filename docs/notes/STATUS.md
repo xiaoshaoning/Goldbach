@@ -663,3 +663,5 @@ TWO-FIBER MV PROBE (latest): added ff_two_fiber_mv_probe.py; common-divisor inte
 
 CROSS DIFFERENTIAL TOY SUCCESS (latest): scripts/ff_cross_differential_probe.py builds actual F3 order complexes S1 (f=t3+2t) and S0 (f=t3+t), defines odd chain map φ edge->(1,-1), verifies chain-map and d²=0; homology direct (0,1,1) -> cross (0,0,0), Euler0 preserved. Proves algebraic feasibility; uniform arithmetic global φ remains open.
 
+CROSS-DIFF CANONICAL OBSTRUCTION (latest): `CROSS_DIFFERENTIAL_OBSTRUCTION.md` records that natural common-divisor/poset chain maps are induced through cones and zero on reduced homology; toy arbitrary lift cancels classes but is noncanonical; translation/scaling/factor deletion/affine h-shift do not preserve divisor complexes. T3b needs a canonical coefficient-space Fourier/Koszul operator.
+

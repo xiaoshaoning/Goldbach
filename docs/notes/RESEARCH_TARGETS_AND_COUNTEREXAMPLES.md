@@ -287,3 +287,16 @@ Euler trace.  It is only a two-fiber toy model: the open problem is to
 construct a **uniform, arithmetic, globally compatible** family of chain
 maps `phi_{h,h'}` for all boxes `Q,D` without arbitrary choices and with
 controlled total rank/complexity.
+
+
+## 9. Canonical chain-map obstruction
+
+A degree `-1` toy chain map between two actual `F_q` order complexes
+(`S^1 -> S^0`) can cancel the two top homology classes while preserving
+Euler (`ff_cross_differential_probe.py`), but it is not canonical.  Any
+natural map factoring through the common-divisor subcomplex is induced
+through a cone, hence zero on reduced homology.  Translation/scaling,
+factor deletion, multiplication by a factor, and affine shifts of `h`
+do not preserve divisor intervals between same-degree fibers.  Therefore
+T3b cannot be achieved by a natural common-divisor/poset map; a new
+coefficient-space Fourier/Koszul operator is required.
