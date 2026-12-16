@@ -28,7 +28,7 @@ E_q \ll \varphi(q)\,T^2\log^C(qT)
 \]
 and adding the diagonal bound
 \[
-A_0=\frac1{\varphi(q)}\sum_i K_{i,i}\ll T\log^{O(1)}(qT)
+A_0=\frac1{\varphi(q)}\sum_{a\bmod q}F_{q,a}=\sum_i K_{i,i}\ll \varphi(q)T\log^{O(1)}(qT)
 \]
 gives `max_a F_{q,a} << phi(q) T x^eps`.
 

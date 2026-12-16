@@ -625,3 +625,5 @@ the folder to a local disk first, or run
    Shift profile shows D_s uniform, D_norm~phi/T and E_norm~phi/T; Cauchy second-moment target only viable if T large vs phi.
 
    Added high-moment tail probe: logx25 heavy-tailed outlier residues; Gaussian-tail route unsupported.
+
+   Added outlier residue probe; outliers are collective shift phase alignment, not sparse pairs.
