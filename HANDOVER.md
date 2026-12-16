@@ -705,3 +705,5 @@ the folder to a local disk first, or run
    Added Lean ac2_mgf_max_bound for sub-Gaussian maximum bridge.
 
    Local Bernstein at large L matches Ddiag within 7%, constant ~1.
+
+   Frequency coincidence probe: exact repeats rare 1%, Dlong/Ddiag~1.024.
