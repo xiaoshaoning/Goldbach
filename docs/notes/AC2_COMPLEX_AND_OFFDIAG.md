@@ -653,3 +653,66 @@ points: total fourth moments do not isolate the subtracted window,
 dispersion lacks a bilinear variable, and Montgomery's compact-support
 theorem cannot be made uniform with the exponentially small Fourier tail
 required by the Lorentzian kernel.
+
+## Internal-structure methods tried one by one
+
+### 1. Averaging over moduli q
+`ac2_offdiag_q_average_probe.py` already sums `||K_off||^2` over
+q=5,7,11,13; range `off2/(T^2log^2(qT))<=0.16`, cumulative <=0.084.
+Analytically, summing `mr==ns mod q` over q converts the congruence to
+divisor weights of `mr-ns`.  Standard large-sieve/BDHT controls second
+moments of prime sums in AP but not this four-prime product congruence;
+no proof.
+
+### 2. Principal/induced/primitive/real character splitting
+`ac2_principal_real_probe.py` (q=5,7,11,T=30):
+- `|K_{0,0}|` principal-principal contribution ~`5.8` (logx=10) or
+  `5.1` (logx=100), nearly independent q;
+- `max|F-K_{0,0}|` almost equals `maxF` (e.g. q=11: 393.6 total vs
+  `K_{0,0}=5.8`, remainder 387.8);
+- contribution involving the real character (index n/2) is significant
+  but not dominant: max ~32.7 (q5), 84.2 (q7), 132.3 (q11) at logx=10.
+Thus principal term is tiny/constant; real/order-2 characters are not
+the sole source of the max—the complex complex terms dominate.  No
+reduction to a smaller character class.
+
+### 3. Conductor strata
+For prime q, every nonprincipal character is primitive; only the
+principal character is imprimitive (conductor 1).  Thus conductor
+splitting cannot reduce the main nonprincipal terms for prime q;
+composite q would require a separate family/conductor analysis, which
+does not remove the primitive primitive complex cross terms.  No proof.
+
+### 4. Functional-equation/conjugation symmetry
+Zeros of `chi` and `bar chi` are conjugate; `K_{ij}` obeys conjugate
+symmetry and `K` is PSD.  This reduces storage/turnover but does not
+cancel the off-diagonal Gram energy: the finite ratios above are
+computed after using the symmetry, and the `q`-dependent growth remains.
+No new bound.
+
+### 5. Prime-power residue / short-window decomposition
+Explicit formula turns `P_r(t)` into prime-power sums localized in
+`|log n -t|<=1/T`.  Splitting prime powers into primes/squares/higher
+powers and using the short ratio window does not remove the product
+congruence `mr==ns`; the prime-prime four-variable part is still
+parity-sensitive.  No proof.
+
+### 6. q,T regime splitting
+For q small vs T, zero counts `N~T log(qT)` are large; for q large vs T,
+fewer zeros but `q^2` character pairs still enter.  Splitting does not
+yield a regime where trivial zero-counting suffices: unit-interval
+zero-counting gives `||K_off||^2<=phi(q)^2 T^2 log^4(qT)`, missing the
+target by `phi(q)^2`.  No regime closes.
+
+### 7. Mean values / moments over q
+Summing complete-family fourth moments over `q<=Q` might average errors,
+but standard fourth-moment theorems are for central L-values/fixed t,
+not the short-window zero kernel; and the subtracted diagonal is still
+needed.  No proof.
+
+**Outcome.** All seven internal-structure ideas leave the same core
+unproved quantity: the subtracted complete-family short-window
+off-diagonal fourth moment / four-prime product-congruence estimate.
+Principal/real/conductor splitting is quantitatively insufficient;
+moduli averaging and q,T splitting do not remove the parity-sensitive
+product term.  AC2 remains paused.

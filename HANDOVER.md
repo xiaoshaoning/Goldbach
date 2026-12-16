@@ -533,3 +533,5 @@ the folder to a local disk first, or run
    Tried three closing routes for AC2 offdiag target; all blocked quantitatively.
 
    Tried spectral 4th moment, dispersion/Kloosterman, Montgomery repulsion one by one; quantitative obstructions recorded.
+
+   Tried seven AC2 internal-structure methods; all leave same parity-sensitive four-prime moment.
