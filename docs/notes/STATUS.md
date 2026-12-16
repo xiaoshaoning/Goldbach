@@ -681,3 +681,5 @@ MORSE/VANISHING/EULER ATTEMPTS (latest): appended to L4_AND_BETTI_ATTEMPTS §3-5
 
 STRATIFICATION/WEIGHT/VANISHING ATTEMPTS (latest): `STRATIFICATION_AND_WEIGHT_ATTEMPTS.md`; observation: subexponential Betti B(U_D,L)<=exp(o(d)) suffices for FF (gives q^{d/2+o(d)} saving); multiplicity partitions p(d)=exp(o(d)) natural target, but stratum config cohomology/non-NC monodromy uncontrolled. Poincare duality pairs i,2D-i same sign reciprocal weights q^D/alpha, no automatic trace cancellation; deck involution splits but original trace. Coordinate-slice Morse/Lefschetz blocked; formulate V_subexp/Morse-subexp conjectures.
 
+SUBEXP BETTI INDUCTION (latest): `SUBEXP_BETTI_INDUCTION_ATTEMPT.md`; target p(d)d^C natural from braid/config partition homology; suggested perverse middle-extension induction over root multiplicity strata; obstacles: fixed coordinate slice non-generic, discriminant non-NC monodromy, configuration local-system cohomology, D-uniformity. No proof.
+

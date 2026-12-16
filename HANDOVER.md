@@ -385,3 +385,4 @@ the folder to a local disk first, or run
    Added L4_AND_BETTI_ATTEMPTS.md; fourth-moment tails and uniform Betti analysis.
    Appended Morse/vanishing/Euler analysis: Artin vanishing i<D recorded; remaining gaps.
    Added STRATIFICATION_AND_WEIGHT_ATTEMPTS.md: subexp Betti target, Poincare/deck cancellation obstruction, partition-stratification Morse conjecture.
+   Added SUBEXP_BETTI_INDUCTION_ATTEMPT.md: partition-stratification/braid route and obstacles.
