@@ -631,3 +631,5 @@ the folder to a local disk first, or run
    Added dense-logx phase envelope probe; no fixed outlier residue, logx5 coherent regime, spikes at q53 logx15/25.
 
    Recorded L1 target and T-scaling; added Lean triangle bound ac2_ratio_l1_bound.
+
+   Added DFT structure probe: F_a is DFT of A_s; logx25 partial phase coherence, logx100 random-like.

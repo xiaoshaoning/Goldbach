@@ -946,3 +946,5 @@ AC2 OUTLIER PROBE (latest): worst residue decomposes collectively: top5 characte
 AC2 PHASE ENVELOPE (latest): dense logx q43,47,53 T100; logx5 coherent regime max~2.57, logx>=10 max<=2.28, maxdev/L1<=0.79, no fixed outlier residue; spikes at specific logx; L1 target possible but hard. Finite diagnostic only.
 
 AC2 L1 TARGET (latest): deterministic maxdev<=L1=sum|A_s| Lean-verified (ac2_ratio_l1_bound); cached L1_norm decreases 2.1->1.06-1.25 with T=25->100, maxdev/L1<=0.79; l1 target sufficient but loses phase cancellation. Finite diagnostic only.
+
+AC2 DFT STRUCTURE (latest): F_a-A0 is DFT of A_s at discrete log t_a (prime q); Hermitian symmetry exact, L1/L2 random-like, logx25 partial phase coherence/autocorr correlates with outlier; logx100 near random. Need DFT max/autocorr/additive-energy bound. Finite diagnostic only.

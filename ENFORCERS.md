@@ -190,3 +190,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_phase_envelope_probe.py` | dense-logx envelope q=43,47,53 T=100; logx5 coherent max 2.4-2.57/L1~3; logx>=10 max<=2.28, maxdev/L1<=0.79 | finite diagnostic pass |
 | `scripts/ac2_a_norm_summary.py` | now reports L1_norm too; q=29..53 T=25..100 L1/(phiT) decreases 2.0-2.1->1.06-1.25, <=sqrt(E_norm) | finite diagnostic pass |
 | `lean/Goldbach/AC2RatioBound.lean` | added deterministic triangle bound `ac2_ratio_l1_bound` | lake env lean exits 0 |
+| `scripts/ac2_dft_structure_probe.py` | DFT phase/autocorr structure q=43,47,53 T=100; Hermitian exact, L1/L2 random-like, phase coherence .54 at logx25 vs .04-.13 logx100 | finite diagnostic pass |
