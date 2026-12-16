@@ -587,3 +587,5 @@ the folder to a local disk first, or run
    CUE surrogate gives normalization ~0.12 for K_off and matches q11 finite data; identified 7 RMT-to-arithmetic problems.
 
    Tried six RMT hybrids for AC2; normalization improved, proof still absent.
+
+   Identified primitive AC2 core as Type III bilinear prime sum; surveyed weapons, none closes it.
