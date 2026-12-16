@@ -361,3 +361,4 @@ the folder to a local disk first, or run
    Corrected target and added full invented FF Mobius incidence cohomology + t-adic/Witt-character layer to both papers.
    Added NEW_COHOMOLOGY_PRODUCTS.md: concrete new cohomological constructions/conjectures/extensions from invented FF cohomology.
    Reorganized entry around MACHINERY.md; implemented/local-complex step1 Python+Lean.
+   Step2: added ff_family_complex_probe.py and recorded finite chain/homology/Euler compression ratios.

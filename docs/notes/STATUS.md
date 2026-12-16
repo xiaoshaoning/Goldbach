@@ -635,3 +635,5 @@ NEW COHOMOLOGY PRODUCTS (latest): `NEW_COHOMOLOGY_PRODUCTS.md` proposes new outp
 
 MACHINERY REORG + STEP1 (latest): created MACHINERY.md hen-first index; implemented/verified coprime-restricted local complex C(f;k): scripts/ff_local_complex_probe.py (1926 (f,k) pairs in F_3[t],F_5[t], exact chain matrices/homology/Euler 0 mismatches) and Lean FFLocalComplex.lean (Euler product/status identities); updated README/ENFORCERS/papers.
 
+STEP2 FAMILY COMPLEX PROBE (latest): scripts/ff_family_complex_probe.py computes finite chain/homology/Euler compression ratios: F3 chain/hom~8, |Euler|/abs~0.024-0.037; F5 chain/hom~3, |Euler|/abs~0.03-0.12; coprime local complex C^cop avg chain/hom~2.5 (F3)/1.64 (F5), max9/4. Shows family homology rank ~q^D and Euler cancellation much stronger than homology compression; cross-h differential/small model needed.
+

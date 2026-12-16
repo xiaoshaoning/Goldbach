@@ -201,3 +201,28 @@ New in our construction:
 5. Extend the local-complex construction to higher-genus function fields and
    multivariate polynomial rings, where class-group/configuration topology
    may yield new exact results independent of the analytic bounds.
+
+
+## 7. Step 2: finite Betti/compression observations
+
+`scripts/ff_family_complex_probe.py` computes, for small `F_3[t]` (`d<=4`)
+and `F_5[t]` (`d<=3`), the family complex `C_bullet(Q)` and the coprime
+local complex `C^cop_bullet(Q;k)`:
+
+- `F_3[t]`: average chain dimension ~5.4-5.5, average homology rank
+  ~0.68-0.69 (`#squarefree Q-h`), ratio `chain/hom ~8`; signed Euler
+  cancellation `|sum mu|/sum|mu|` is ~0.024-0.037 (factor ~27-42).
+- `F_5[t]`: average chain dimension ~2.5-2.6, average homology rank
+  ~0.81-0.83, ratio `chain/hom ~3.0-3.2`; `|sum mu|/sum|mu|` is
+  ~0.032-0.120.
+- Coprime local complex `C^cop(Q;k)`: `F_3` average chain dimension 5.95,
+  homology rank 2.35 (max chain/hom 9); `F_5` average chain dimension 10.75,
+  homology rank 6.56 (max ratio 4).
+
+Consequences: (i) the family direct-sum complex has homology rank linear in
+`q^D` (number of squarefree fibers), not a small model, and Euler
+cancellation is much stronger than homology compression; (ii) the coprime
+local complex has modest chain/hom ratio on small boxes but still grows with
+bad prime factors, and its Euler cancellation remains comparable.  This
+quantifies the need for a **cross-h differential** or a genuine small-model
+theorem; it is not supplied by per-fiber Morse reduction.

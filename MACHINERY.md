@@ -49,6 +49,8 @@ of the cohomological/homological/tensor tools ("the hen").
 
 - Python probes: `scripts/ff_local_complex_probe.py` (1926 pairs in
   `F_3[t], F_5[t]`, chain homology/Euler, 0 mismatches),
+  `scripts/ff_family_complex_probe.py` (slice chain/homology/Euler
+  compression ratios and coprime local complex tables),
   `scripts/ff_aoki_check.py`, `scripts/ff_universality.py`,
   `scripts/tadic_character_probe.py`, etc. (see `ENFORCERS.md`).
 - Lean 4 files in `lean/Goldbach/`:
