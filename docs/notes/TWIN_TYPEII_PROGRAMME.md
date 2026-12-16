@@ -326,3 +326,18 @@ was therefore not a stable asymptotic decay; it reflects truncation/
 boundary fluctuations of the simplified finite model.  The true smoothed
 `W` normalization is essential before drawing conclusions about the QY
 main term.  Residual signed cancellation remains very strong, however.
+
+## W-model equivalence check (step 1 clarification)
+
+The QY probes already use the actual finite-prime band weight
+`W(N)=sum_{a|N} c_a` (`P1={5,7}, P2={11,13,17}, rho=0.5`): entries
+`(a,c_a)` are exactly the divisor expansion of `W(ar)`.  Running
+`lww_qy_weight_probe.py` (N=5000,K=30) gives the same entries/ratios
+(max Cauchy ratio 0.850) and confirms the `H_a(r)`/`F_a(r)` identity.
+Thus the N=160k oscillation with K is not caused by using a "simplified"
+instead of actual W; it is caused by the sharp `K` cutoff and finite
+band truncation.
+
+Therefore the needed next refinement is a **smoothed/dyadic K cutoff**
+(LWW Prop 4.6 style) rather than a different W model.  The W expansion
+itself is already exact for the chosen bands.

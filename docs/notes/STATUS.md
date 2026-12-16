@@ -804,3 +804,5 @@ QY MAIN ENTRY PROBE (latest): a=77,91,119 (7*11,7*13,7*17) each ~1/3 T3W and sam
 QY LARGE-N SCALING (latest): N40k/80k; T3W/N and main/N decrease strongly for fixed K (K160 -3.3 -> -0.059), residual signed/abs tiny; residual ranks frac1~.46-.61 frac2~.68-.75. Finite trend supports possible smoothed o(N) cancellation; no proof.
 
 QY N=160K CHECK (latest): main/N not decaying monotonically: +1.08,+1.47,-0.85,-2.69 for K80/160/320/640; earlier decrease was boundary fluctuation. True W smoothing needed. Residual s/a <5e-5 still.
+
+QY W-EQUIVALENCE (latest): lww_qy_weight_probe confirms qy probes already use exact W(N)=Σ c_a for bands; N160k K-oscillation is sharp K cutoff/finite band artifact, not missing W. Next test smoothed/dyadic K cutoff.

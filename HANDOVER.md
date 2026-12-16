@@ -489,3 +489,5 @@ the folder to a local disk first, or run
    Large-N QY scaling shows main/N decreasing strongly; residual cancellation very strong.
 
    N=160k QY main/N oscillates with K; simplified model not asymptotically decaying; need actual W smoothing.
+
+   Confirmed QY probes use actual finite-band W; oscillation from sharp K cutoff.
