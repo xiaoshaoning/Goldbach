@@ -657,3 +657,5 @@ the folder to a local disk first, or run
    Validated Fourier factorization of Lorentzian kernel; low frequencies |xi|<=1-2 dominate.
 
    Added frequency-dependent autocorrelation probe after Fourier factorization.
+
+   IBP diagnostic: xi cancellation factor ~3 but derivative loses ~T, so IBP route fails.
