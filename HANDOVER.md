@@ -495,3 +495,5 @@ the folder to a local disk first, or run
    Smoothed K cutoff test: oscillation persists N160k; finite-band model insufficient; pivot/reformulate.
 
    Growing-q twisted mu FFT probe completed (square-root-like); AC2 finite scan rechecked.
+
+   Farey-averaged twisted-mu moment probe matches diagonal 18/pi^4; BDHT target formulated.
