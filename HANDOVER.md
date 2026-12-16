@@ -619,3 +619,5 @@ the folder to a local disk first, or run
    Added ac2_moment_analysis.py: cached q<=43 moments show Gaussian-extreme fluctuations; fourth-moment envelope has phi^{1/4} loss.
 
    Ran q47,53 T100 and cached T-scaling; promoted ratio-Fourier E_q target, added Lean deterministic second-moment-to-max theorem.
+
+   Decomposed E_q into Frobenius D_q + cross C_q from cache; both ~phi T^2, cross comparable.
