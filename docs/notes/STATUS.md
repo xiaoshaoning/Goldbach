@@ -986,3 +986,5 @@ AC2 RMS DECOMP (latest): D/(phi^2T)~1.8-2.3 constant, C/(phi^2T)0.9-4.4, E 2.9-6
 AC2 D ENERGY DIAG (latest): D_q=||Koff||² dominated by phase-free zero-pair diagonal Ddiag (Ddiag/D .83-1.04); zero counting gives Ddiag<<phi²T log²; remaining D_cross/C_q need oscillation/character orthogonality. Finite diagnostic only.
 
 AC2 DCROSS (latest): dense logx D_cross/D -0.44..+0.36, positive logx5, negative logx10; D within .65-1.55 Ddiag; needs oscillation estimate. Finite diagnostic only.
+
+AC2 E/D RATIO (latest): logx5 E/D 6.6-9.7 coherent, logx>=10 1.38-3.30; finite supports E~D constant but rank-one PSD counterexample means arithmetic cancellation needed. Finite diagnostic only.

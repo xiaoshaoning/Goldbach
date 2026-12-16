@@ -80,3 +80,16 @@ Findings:
 - no few-shift reduction is possible; proving
   `E_q << φ² T log^C` requires controlling both D_q and the collective
   cross-shift term C_q.
+
+## Dense-logx E_q/D_q ratio
+
+`scripts/ac2_ed_ratio_probe.py` (cached q=43,47,53, T=100):
+- at logx=5: E/D = 6.65, 9.66, 9.54 (coherent phase);
+- at logx in {10,15,25,40,60,100,150,200}: E/D = 1.38-3.30.
+
+Thus cross-shift interference `C_q=E_q-D_q` is comparable to D_q (within
+factor ~3) at large logx, while at very small logx=5 it can inflate E/D by
+up to ~10.  A proof of `E_q <= C D_q` (up to logs) at large logx would
+combine with the Ddiag bound to give the RMS target; finite data support a
+constant-size ratio at logx>=10 but no deterministic proof (rank-one PSD
+matrices can have unbounded E/D, so arithmetic cancellation is needed).

@@ -671,3 +671,5 @@ the folder to a local disk first, or run
    Found D_q dominated by zero-pair diagonal with trivial zero-count bound phi²T log²; cross interference remains.
 
    Dense logx D_cross probe: interference oscillates +/-0.4D; Ddiag baseline.
+
+   Dense logx E/D ratio probe; logx>=10 O(1), logx5 inflated.

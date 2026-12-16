@@ -208,3 +208,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_rms_decomp_probe.py` | per-q E/(phi^2T) 2.9-6.5, D/(phi^2T) 1.8-2.3 constant, C 0.9-4.4, effective shifts ~phi/2 | finite diagnostic pass |
 | `scripts/ac2_d_energy_probe.py` | D_q vs positive zero-pair diagonal q=43,47,53 T=100; Ddiag/D 0.83-1.04, zero-count bound Ddiag<<phi^2 T log^2 | finite diagnostic pass |
 | `scripts/ac2_dcross_probe.py` | dense logx D_cross probe q=43,47,53 T=100; Dcross/D -0.44..+0.36, large-logx mostly smaller | finite diagnostic pass |
+| `scripts/ac2_ed_ratio_probe.py` | dense logx E/D, C/D q=43,47,53 T=100; logx5 E/D 6.6-9.7, logx>=10 1.38-3.30 | finite diagnostic pass |
