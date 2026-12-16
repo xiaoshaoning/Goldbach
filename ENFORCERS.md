@@ -95,6 +95,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/elliptic_affine_ideal_probe.py` | finite affine elliptic curve ideal-zeta/Mobius probe over F_5: closed-point counts, zeta=P_E/(1-pT), Mobius coefficients and direct squarefree counts | zeta equality through degree 6 True; b1=-8,b2=19 match; #E(F5)=9 |
 | `scripts/elliptic_curve_machinery_probe.py` | finite elliptic-curve Frobenius/Hasse checks: all nonsingular short Weierstrass over F_3,F_5,F_7 | checked 68 curves, failures=0 (Hasse, H^1 root weight, trace formula) |
 | `scripts/ff_coprime_uabs_probe.py` | finite Coprime-UABS ratios for all Q,k,D in F3[t] deg<=4 and F5[t] deg<=3 | F3 max ratios 1.33-1.73; F5 2.24-3.20; no finite counterexample |
+| `scripts/ff_discriminant_degree_probe.py` | symbolic check of discriminant degree in c0 (d-1) and (c0,c1) (<=2d-2), d<=5 | conditions pass for d=2..5 |
 | `scripts/ff_local_complex_probe.py` | finite verification of coprime-restricted local complex `C(f;k)` Euler/homology on F_3[t],F_5[t] (`1926` pairs) | `p=3 maxdeg=3: 1120 pairs, mismatches=0; p=5 maxdeg=2: 806 pairs, mismatches=0` |
 | `lean/Goldbach/FFLocalComplex.lean` | Lean 4.36 Euler characteristic of coprime-restricted local complex `C(f;k)`; acyclic bad primes and `(-1)^omega` squarefree-coprime sign | `lake env lean` exits 0 |
 | `lean/Goldbach/FFInventedCohomology.lean` | Lean 4.36 multiplicative-character orthogonality and Fourier inversion on finite abelian groups; scalar-line sum identity for invented FF/Witt layer | `lake env lean` exits 0 |

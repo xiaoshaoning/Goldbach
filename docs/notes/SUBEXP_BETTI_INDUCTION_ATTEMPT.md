@@ -92,3 +92,35 @@ No proof yet.  This note records the most plausible weakened Betti target
 (`p(d)d^C`), its natural braid/partition interpretation, and the precise
 obstacles: non-normal-crossing monodromy, coordinate-slice non-genericity,
 and configuration-space local-system cohomology.
+
+
+## Explicit low-D base cases
+
+### D=1: exact curve calculation
+With h=t+a and f=Q-t-a=R-a, `Disc(R-a)` is a polynomial in `a` of degree
+`d-1` (verified symbolically in `ff_discriminant_degree_probe.py`).
+Thus `U_1=A^1\{zeros}` has at most `d-1` punctures; the rank-one Kummer
+local system is tame with monodromy `+-1`.  Since `U_1` is a smooth affine
+curve, Artin vanishing leaves only `H_c^1` (and `H_c^2` only if the local
+system is globally trivial), giving
+\[
+  B(U_1,L_chi)\le d.
+\]
+This is uniform in `d`, polynomial, and directly verifies the low-D base.
+
+### D=2: plane curve complement
+With `h=t^2+a_1 t+a_0`, `Disc(f)` is a polynomial in `(a_0,a_1)` of total
+degree `<=2d-2` (symbolic check).  Thus `U_2` is the complement of a plane
+affine curve of degree `O(d)`.  Standard plane-curve/Lefschetz bounds for
+its complement with rank-one Kummer sheaf give
+\[
+  B(U_2,L_chi)\le C d^2.
+\]
+Again polynomial in `d` with fixed exponent, consistent with the bounded-D
+theorem.
+
+The induction difficulty begins at D growing: combining the D=1 and D=2
+degree calculations recursively via pencils in the newest coefficient
+reproduces `d^D` unless one exploits vanishing-cycle cancellation across
+the root-multiplicity strata (the partition-scale induction proposed
+above).

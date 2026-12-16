@@ -386,3 +386,4 @@ the folder to a local disk first, or run
    Appended Morse/vanishing/Euler analysis: Artin vanishing i<D recorded; remaining gaps.
    Added STRATIFICATION_AND_WEIGHT_ATTEMPTS.md: subexp Betti target, Poincare/deck cancellation obstruction, partition-stratification Morse conjecture.
    Added SUBEXP_BETTI_INDUCTION_ATTEMPT.md: partition-stratification/braid route and obstacles.
+   Low-D base: symbolic discriminant degree probe; D1 Betti<=d, D2<=Cd^2.
