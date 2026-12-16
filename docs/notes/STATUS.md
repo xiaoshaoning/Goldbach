@@ -653,3 +653,5 @@ ELLIPTIC CLASS CHARACTER PROBE (latest): scripts/elliptic_class_character_probe.
 
 RESEARCH TARGETS & COUNTEREXAMPLES (latest): `RESEARCH_TARGETS_AND_COUNTEREXAMPLES.md` focuses T1 Coprime-UABS, T2 Witt-uniform L-infinity (normalized q^{(d-L)/2}), T3 uniform slice Betti/small-model/cross-h; counterexamples C1 naive gluing fails (2/9 matches; 308 vs -3), C2 per-fiber Morse impossible (#squarefree ~q^D), C3 conductor truncation fails (top conductor ~100%), C4 coprime local complex exponential chain dimension; implications/proof routes/next experiments recorded.
 
+COPIME-UABS FINITE SCALING (latest): scripts/ff_coprime_uabs_probe.py checks all Q,k,D: F3 max ratios 1.33-1.73 (deg<=4), F5 2.24-3.20 (deg<=3), no trend/counterexample. Finite only.
+

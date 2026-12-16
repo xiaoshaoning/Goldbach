@@ -370,3 +370,4 @@ the folder to a local disk first, or run
    Added elliptic_affine_ideal_probe.py and elliptic affine ideal-zeta/Mobius/class-group section.
    Added elliptic_class_character_probe.py: class-group C9 twisted Hecke/Mobius verification.
    Added RESEARCH_TARGETS_AND_COUNTEREXAMPLES.md with T1/T2/T3 and C1-C4.
+   Added ff_coprime_uabs_probe.py finite scaling (no counterexample).

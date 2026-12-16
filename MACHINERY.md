@@ -62,6 +62,7 @@ of the cohomological/homological/tensor tools ("the hen").
   zeta/Mobius and class-group checks),
   `scripts/elliptic_class_character_probe.py` (class-group character
   twisted Hecke/Mobius and Fourier inversion probe),
+  `scripts/ff_coprime_uabs_probe.py` (finite Coprime-UABS scaling probe).
   `scripts/ff_aoki_check.py`, `scripts/ff_universality.py`,
   `scripts/tadic_character_probe.py`, etc. (see `ENFORCERS.md`).
 - Lean 4 files in `lean/Goldbach/`:

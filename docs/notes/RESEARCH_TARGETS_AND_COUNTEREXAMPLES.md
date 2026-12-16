@@ -174,3 +174,19 @@ cohomology vanishing theorem.
    and class-group characters; look for a restricted `g=1` theorem.
 5. Formalize T1/T2/T3 as Lean definitions/propositions (with analytic
    inputs as conditions) so future proof progress is machine-checkable.
+
+
+## 5. Finite scaling probe for T1 (Coprime-UABS)
+
+`scripts/ff_coprime_uabs_probe.py` enumerates all monic `Q` of degree
+`<=4` in `F_3[t]` and `<=3` in `F_5[t]`, all monic squarefree `k` up to
+that degree, and all boxes `D`, computing
+`|S_D^{cop}(Q;k)| / q^{D/2}`.
+
+Results:
+- `F_3`: maximum ratios per `deg Q` are `1.732, 1.333, 1.732, 1.333`
+  (`492, 2214, 8856, 33210` checks), no growth trend.
+- `F_5`: maxima `2.236, 3.200, 2.504` (`1260, 9450, 63000` checks).
+
+These finite ratios are consistent with T1 (constant/polynomial loss) and
+show no counterexample up to these ranges.  They cannot prove uniformity.
