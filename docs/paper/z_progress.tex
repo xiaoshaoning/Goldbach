@@ -11,6 +11,9 @@ spectral reductions, distribution obstructions, and numerical evidence}
 \newcommand{\Lam}{\Lambda}
 \newcommand{\bZ}{\mathbb{Z}}
 
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+
 \begin{document}
 \maketitle
 
@@ -359,6 +362,40 @@ one-sided monotone valuations, whereas linear forms in $\mu$ need signed
 two-point cancellation.
 \end{itemize}
 Hence the tensor-geometry route is closed for both $\bZ$ targets.
+
+\section{Galois action, tensor Frobenius, and cohomology absorption}
+
+The tensor-geometry proof uses Frobenius in three separate roles: the local
+Fermat map $x\mapsto x^p\bmod p$ creates divisibility, an auxiliary Dwork
+$q$-power map creates multiplicity, and a Galois Frobenius class $h$ in a fixed
+extension $K/\Q$ selects primes.  Over $\Q$ there is no canonical Frobenius
+element or finite-field purity bound; moreover $\mu(n)$ is not the trace of a
+finite-dimensional Galois representation.  For Dirichlet characters mod $q$,
+the quotient $(\Z/q\Z)^\times$ is abelian, so conjugacy classes are singletons;
+Galois averaging gives only the average over $a\bmod q$, not the $\max_a$
+condition required by AC2.
+
+The fixed-$q$ cyclotomic Frobenius can nevertheless be absorbed algebraically
+into the invented exterior incidence model by
+\[
+  C_{\Z,q}=\Lambda^*(V)\otimes_{\Q}\Q[G_q]^\vee,\qquad
+  T_{p,\chi}=\chi(p)T_p,\qquad
+  \rho_{s,\chi}([m]\otimes\chi)=\chi(m)m^{-s},
+\]
+which satisfies $\rho_{s,\chi}(T_{p,\chi}U)=\chi(p)p^{-s}\rho_{s,\chi}(U)$,
+$\rho_{s,\chi}(\prod_p(1-\chi(p)e_p)\otimes\chi)=1/L(s,\chi)$, and
+$D T_{p,\chi}=p\,T_{p,\chi}D$.  Local squarefree Fermat action is partially
+absorbed by $T_p$ and $D T_p=pT_pD$.
+
+However, auxiliary Dwork/Adams multiplicity requires divided powers and a
+Frobenius lift (absent where $T_p^2=0$), the crosscut is multiplicative and
+cannot encode additive Goldbach convolution or the signed two-point kernel
+$K(\chi_1,\chi_2)$, and the exterior model remains infinite-rank with no
+small-model/Betti bound.  Thus the absorbed fixed-$q$ Frobenius yields no new
+estimate for AC2/OFF-CHAR, twisted $\mathrm{EH}_\mu$, Twin Type II, or the
+Li--Liu norm problem; it only reorganizes the abelian character bookkeeping and
+sharpens the obstructions.  The corresponding deterministic identities are
+machine-checked in the accompanying Lean formalization.
 
 \section{Summary of status}
 

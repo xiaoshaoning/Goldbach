@@ -24,6 +24,9 @@ unconditional asymptotics, conditional exact thresholds, and a boundary erratum}
 \small\texttt{xiaoshaoning@foxmail.com}}
 \date{2026-12-16}
 
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+
 \begin{document}
 \maketitle
 
@@ -798,6 +801,40 @@ computation for $q=3$ gives $2$ exceptions in degree $3$, $3$ in degree $4$, $3$
 degree $5$, $1$ in degree $6$, and none in degrees $7,8$; for $q=5$ none up to
 degree $5$. These lie far below the threshold of Theorem~\ref{thm:main}.
 \end{remark}
+
+\section{Galois/cohomological scope for improving the thresholds}
+
+Frobenius action is already the mechanism behind the function-field proof:
+$\mu(f)$ is the discriminant/Frobenius sign, and Deligne purity gives the
+square-root cancellation in the linear-forms estimates.  Further Galois or
+cohomological input can only sharpen the uniform bounds in two places.
+
+First, in the exact-degree form of SS22 Proposition~4.3 one has
+\[
+  E_1\le \frac{37}{38}n,\qquad E_2\le \frac{75}{38}n,\qquad
+  R_{\mathrm{actual}}=112
+\]
+at the worst point $\theta'=9/19$, $\delta=1/38$, $D=10n/19$, $s=n/2$.
+To reach the threshold $q>75353\,p^2$ jointly with Bagshaw, one needs
+$R<\sqrt{75353}/e\approx100.985$ (even $R=101$ is already too large for the
+rational bound $e<2.7183$).  Lowering $R$ from $112$ to $100.98$ would require
+a common discriminant factor of degree at least $29n/100$; the individual
+degree bounds do not rule this out, but no uniform gcd-overlap or exact-Betti
+bound is currently proved.  The twin-prime loss
+$\tilde\epsilon,\tilde\delta<1/\alpha_0$ comes from the range hypothesis of
+SS22 Theorem~4.5, not from a deficiency of Frobenius purity.
+
+Second, the fixed-$q$ cyclotomic Frobenius can be absorbed algebraically into
+the Z-side twisted exterior model by
+$C_{\Z,q}=\Lambda^*(V)\otimes\Q[G_q]^\vee$ with
+$T_{p,\chi}=\chi(p)T_p$ and crosscut $\chi(m)m^{-s}$, giving
+$\rho(T_{p,\chi}U)=\chi(p)p^{-s}\rho(U)$ and
+$\rho(\prod_p(1-\chi(p)e_p)\otimes\chi)=1/L(s,\chi)$; local squarefree
+Fermat action is partially represented by $T_p$ and $D T_p=pT_pD$.  This
+absorption is only formal bookkeeping: it does not supply a small-model/Betti
+bound, growing-modulus uniformity, the divided-power/Dwork sector needed for
+higher multiplicities, or additive convolution.  The corresponding arithmetic
+and operator identities are checked in the accompanying Lean formalization.
 
 \section{Numerical checks of the auxiliary lemmas}
 

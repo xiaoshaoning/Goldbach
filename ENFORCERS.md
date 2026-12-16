@@ -77,3 +77,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `lean/Goldbach/PaperSkeleton.lean` | Lean 4.36 transfer positivity, QY parameterization, determinant gcd split, exact-degree factor 112 | `lake env lean` exits 0 |
 | `lean/Goldbach/Arguments.lean` | Lean 4.36 Goldbach/twin conditional chains, rational exponent saving, machine-checked residual counts 4515 | `lake env lean` exits 0 |
 | `lean/Goldbach/GaloisResults.lean` | Lean 4.36 abelian conjugacy obstruction and rational arithmetic for exact-degree/gcd overlap route (`R=112`, gcd saving `29/100` gives `R=100.98`, threshold check) | `lake env lean` exits 0 |
+| `lean/Goldbach/CohomologyFrobenius.lean` | Lean 4.36 twisted Euler-product/crosscut, twisted shift eigenvalue, `D T_p = p T_p D`, and `T_p^2=0` squarefree exterior identities | `lake env lean` exits 0 |

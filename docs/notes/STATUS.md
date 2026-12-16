@@ -606,3 +606,6 @@ TENSOR-FROBENIUS CANDIDATES (latest): `TENSOR_FROBENIUS_CANDIDATES.md` classifie
 
 Z COHOMOLOGY ABSORPTION (latest): `Z_COHOMOLOGY_FROBENIUS_ABSORPTION.md` analyzes absorbing tensor Frobenius into Z cohomology. Fixed-q cyclotomic Frobenius IS absorbed algebraically via twisted exterior C_{Z,q}=Lambda^*⊗Q[G_q]^dual with T_{p,chi}=chi(p)T_p, crosscut rho_{s,chi}([m])=chi(m)m^{-s} -> 1/L(s,chi); local Frobenius partially via T_p/D; Dwork/Adams need divided-power sector+frobenius lift (not absorbed); tensor-square only algebraic, no additive/Hermitian convolution. No small model/purity/max_a/twisted EH gain.
 ADDED to Z_COHOMOLOGY_FROBENIUS_ABSORPTION §9: gap scorecard; absorbed fixed-q model gives twisted Euler product/L-prime bookkeeping only, closes no gaps (AC2 max_a/pair correlation, twisted EH_mu additive convolution, Twin TypeII, Goldbach h=N, Li-Liu norm all unchanged).
+
+PAPERS+LEAN FROBENIUS UPDATE (latest): all three PDFs updated with Galois action/tensor Frobenius/Z-cohomology twisted absorption, gap scorecard, FF exact-degree/gcd 29/100 route; added lean/Goldbach/CohomologyFrobenius.lean verifying twisted Euler product, twisted shift eigenvalue, D T_p=p T_p D, T_p^2=0.
+

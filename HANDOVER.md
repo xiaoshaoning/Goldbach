@@ -351,3 +351,4 @@ the folder to a local disk first, or run
    Added GaloisResults.lean verifying Galois/overlap arithmetic; full paper section updated.
    Added TENSOR_FROBENIUS_CANDIDATES.md: no single Frobenius candidate closes gaps; candidate roles assessed.
    Added Z_COHOMOLOGY_FROBENIUS_ABSORPTION.md: fixed-q cyclotomic Frobenius absorbed by twisted exterior model; Dwork/Adams/additive convolution not.
+   Papers updated with Galois/Frobenius/cohomology sections; added CohomologyFrobenius.lean.

@@ -30,6 +30,8 @@ Theorems, Remaining Gaps, Numerical Enforcers, and Lean Verification}
 \author{Shaoning Xiao\\[2pt]\small\texttt{xiaoshaoning@foxmail.com}}
 \date{2026-12-16}
 
+\newcommand{\Q}{\mathbb{Q}}
+
 \begin{document}
 \maketitle
 
@@ -531,6 +533,100 @@ larger than the direct $T_3W$.
   the coefficient summation over all $k\le N^{\theta'}$.
 \end{itemize}
 
+\section{Galois action, tensor Frobenius, and Z-cohomology}\label{sec:galois}
+
+\subsection{What Galois action does in the function field}
+
+Over $\Fq$ the Frobenius generates $\operatorname{Gal}(\bar\Fq/\Fq)$.
+For squarefree $f$, $\mu(f)$ is the sign of the Frobenius permutation of the
+roots, hence the quadratic character of the discriminant; the substitution
+$f=r+s^p$ makes the derivative independent of $s$, and Deligne/Weil purity gives
+square-root cancellation.  The three roles of Frobenius in arithmetic tensor
+geometry are: (i) the local Fermat map $x\mapsto x^p\bmod p$ producing
+divisibility; (ii) an auxiliary-prime Dwork power map producing multiplicity;
+and (iii) a Galois Frobenius class $h$ in a fixed extension $K/\Q$ selecting
+primes.
+
+Over $\Q$ there is no canonical Frobenius element, only conjugacy classes at
+primes, and no finite-field purity theorem.  Moreover $\mu(n)$ is not the trace
+of a finite-dimensional Galois representation: $1/\zeta(s)$ has an infinite
+Euler product.  For Dirichlet characters mod $q$, the Galois quotient
+$(\Z/q\Z)^\times$ is abelian, so every conjugacy class is a singleton; Galois
+averaging gives the average over $a\bmod q$, whereas AC2 requires the
+$\max_a$ bound.  This is the group-theoretic form of OFF-CHAR.
+
+\subsection{Frobenius candidates and their limits}
+
+The local Fermat map is already used at every prime in tensor geometry, but it
+does not select a residue class $p\equiv a\pmod q$.  The arithmetic Frobenius
+$\sigma_a\in\operatorname{Gal}(\Q(\zeta_q)/\Q)$ is the correct tag for a fixed
+modulus $q$, but a uniform average over $q\le Q$ requires the compositum
+$\Q(\zeta_M)$ with $M=\operatorname{lcm}_{q\le Q}q$, of degree at least
+$\exp(cQ)$, and a union of Frobenius classes cannot be fed to a single tag
+test.  Auxiliary Dwork multiplicity cannot see an excess $x^{-\theta}$ with
+$\theta>1/2$, since $m\,x^{-\theta}\le x^{1/2-\theta-\varepsilon}\to0$ for
+$m\le x^{1/2-\varepsilon}$.  Adams operations, complex conjugation, Hecke
+operators, and the tensor-square Frobenius
+$\rho_{\chi_1}\otimes\rho_{\chi_2}^{-1}$ either act only diagonally/on
+multiplicative Euler products or lack a finite conductor/signed two-point
+functional.  The additive equation $x+y=N$ has trivial finite-field
+cohomology.
+
+\subsection{Absorption into the Z-side exterior model}
+
+Let $\Lambda^*(V)$ be the exterior algebra on prime symbols with prime
+suspension $T_p([m])=[pm]$ (and $0$ if $p\mid m$), grading $D=q\,d/dq$, and
+crosscut $\rho_s([m])=m^{-s}$.  For a fixed modulus $q$ define the twisted
+complex
+\[
+  C_{\Z,q}=\Lambda^*(V)\otimes_{\Q}\Q[G_q]^\vee,\qquad
+  G_q=(\Z/q\Z)^\times,
+\]
+with $T_{p,\chi}=\chi(p)T_p$ and
+\[
+  \rho_{s,\chi}([m]\otimes\chi)=\chi(m)m^{-s}.
+\]
+Then
+\[
+  \rho_{s,\chi}\bigl(T_{p,\chi}U\bigr)
+  =\chi(p)p^{-s}\rho_{s,\chi}(U),\qquad
+  \rho_{s,\chi}\Bigl(\prod_p(1-\chi(p)e_p)\otimes\chi\Bigr)=\frac1{L(s,\chi)},
+\]
+and $D T_{p,\chi}=p\,T_{p,\chi}D$.  Thus the fixed-$q$ cyclotomic Frobenius
+is absorbed algebraically as a character twist of prime suspension; the local
+squarefree Fermat operation is partially absorbed by $T_p$ and
+$D T_p=pT_pD$.
+
+The absorption does not give analytic estimates:
+\begin{itemize}
+\item auxiliary Dwork/$q$-power and Adams operations require divided powers
+  $p^k$ and a Frobenius lift, absent from $\Lambda^*(V)$ (where $T_p^2=0$);
+\item the crosscut is multiplicative, so it cannot represent the additive
+  convolution needed for Goldbach or the signed two-point kernel $K(\chi_1,\chi_2)$;
+\item the model is infinite-rank with no small-model/Betti bound; for growing
+  $q$ the coefficient algebra has dimension $\sum_{q\le Q}\varphi(q)\asymp Q^2$,
+  and the abelian group has singleton conjugacy classes;
+\item no finite-dimensional object has trace $\mu$ or captures prime powers
+  $\Lambda$ and the additive equation.
+\end{itemize}
+Consequently the absorbed model reorganizes the fixed-$q$ Dirichlet-character
+bookkeeping and sharpens the obstructions, but closes none of the gaps
+(AC2/OFF-CHAR, twisted $\mathrm{EH}_\mu$, Twin Type II, Goldbach growing
+shift, or the FF exact-threshold boundary estimate).
+
+\subsection{Can Galois action improve the function-field thresholds?}
+
+In the exact-degree SS22 bound one has $R_{\mathrm{actual}}=112$ at
+$\theta'=9/19$, with $E_1\le 37n/38$ and $E_2\le 75n/38$.  Reaching
+$q>75353\,p^2$ requires a degree factor below
+$\sqrt{75353}/e\approx100.985$; even $R=101$ is too large for the rational
+bound $e<2.7183$, and lowering $R$ to $100.98$ requires a common discriminant
+factor of normalized degree at least $29/100$.  Whether such a gcd overlap
+holds uniformly (or whether exact Betti ranks improve the degree bound) is an
+open algebraic-geometry question.  The twin-prime restriction
+$\tilde\epsilon,\tilde\delta<1/\alpha_0$ comes from the range hypothesis of
+SS22 Theorem~4.5, not from Frobenius purity.
+
 \section{Numerical enforcers and reproducibility}
 
 All verification scripts pass syntax checks and the baseline suite is
@@ -615,6 +711,11 @@ argument chains:
   residual intervals ($4497+13+2+1+1+1=4515$).
 \end{itemize}
 
+\texttt{lean/Goldbach/CohomologyFrobenius.lean} verifies the twisted
+exterior algebra identities:
+finite twisted Euler-product/crosscut identity, the twisted shift eigenvalue
+relation, $D T_p=pT_pD$, and $T_p^2=0$ in the squarefree sector.
+
 \texttt{lean/Goldbach/GaloisResults.lean} verifies the deterministic
 Galois/overlap deductions:
 \begin{itemize}
@@ -639,6 +740,7 @@ lake env lean lean/Goldbach/Deterministic.lean
 lake env lean lean/Goldbach/PaperSkeleton.lean
 lake env lean lean/Goldbach/Arguments.lean
 lake env lean lean/Goldbach/GaloisResults.lean
+lake env lean lean/Goldbach/CohomologyFrobenius.lean
 \end{verbatim}
 All three files compile with exit code 0. The remote-URL notices printed
 by Lake are non-fatal dependency configuration warnings.
