@@ -196,3 +196,31 @@ small arithmetic subspace.  The next step is to isolate this subspace
 (spanned by divisors involving prime 7 with P2 primes), compute its
 contribution explicitly, and test whether the orthogonal residual has
 smaller rank/operator norm and preserves signed cancellation.
+
+## Split main arithmetic subspace S from residual (step 1 follow-up)
+
+`qy_split_subspace_probe.py` takes
+`S={77,91,119,1001,1309,1547,17017}` (the persistent top-mode support)
+and splits `G=G_main+G_rem`, `Qr=Qr_main+Qr_rem+2 cross`.
+Results:
+- N=10000:
+  - K=40: `T3W=-3.723e4`, main `-3.727e4`, rem `+38.5`;
+    `Qr=8.159e7`, main `8.123e7`, rem `2.30e5`, cross `6.21e4`;
+  - K=80: main T3W `-4.44e4` vs total `-4.55e4`, rem `-1.11e3`;
+    Qr main `9.43e7`/total `9.53e7`;
+  - K=160: main T3W `-3.57e4`/total `-3.81e4`, rem `-2.32e3`;
+    Qr main `5.31e7`/total `5.49e7`.
+- N=20000:
+  - K=40: main `-5.30e4` vs total `-5.21e4`, rem `+9.41e2`;
+    Qr main `3.269e8`/total `3.284e8`, rem `1.13e6`;
+  - K=80: main `-6.02e4`/total `-6.23e4`, rem `-2.15e3`;
+    Qr main `1.904e8`/total `1.929e8`, rem `1.82e6`;
+  - K=160: main `-6.12e4`/total `-6.56e4`, rem `-4.47e3`;
+    Qr main `1.113e8`/total `1.143e8`, rem `2.82e6`.
+
+The residual `Qr` is only ~0.2-2.5% of total, and `T3W_rem` is much
+smaller than `T3W_main`, though residual top eigen-fraction is still
+0.60-0.78 of its own small matrix.  The main subspace is explicit and
+fixed (`S`), so the next step is an analytic Type I evaluation of
+`T3W_main` plus a residual bound (or test whether residual signed/abs
+ratio is favorable).

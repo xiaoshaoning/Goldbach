@@ -794,3 +794,5 @@ Z-SIDE PROBES (latest): qy_r_cauchy signed/abs .026-.072, T3W²/(R Qr)<=.146; ma
 QY RANK1 MODE (latest): qy_rank1_mode_probe N5000 K40; top2 modes carry 99.78% Qr; top eigenvector not proportional c_a (cos.391) or ones, supported on a=77,91,119; dominant arithmetic subset mode, not smooth. Need larger N/K rank scaling.
 
 QY RANK SCALING (latest): qy_rank_scaling_probe N10k/20k K40..320; top mode fraction .85-.96 of Qr, support consistently a=77,91,119 (7*11,7*13,7*17); not finite artifact. Need main-term/subspace subtraction and residual test.
+
+QY SUBSPACE SPLIT (latest): fixed S={77,91,119,1001,1309,1547,17017} carries ~97-99% Qr and T3W_main≈T3W; residual Qr only .2-2.5% total, rem T3W small; residual eigen frac .60-.78 of small block. Next analytic Type I main + residual.

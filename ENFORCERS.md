@@ -15,6 +15,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/sl2_weighted_graph_probe.py` | constrained SL2 determinant graph h=2,K=15,B=40,U=V=5,Z=3 weighted parity | 31 vertices,0 edges/cycles, ratio0.183 |
 | `scripts/sl2_determinant_graph_probe.py` | finite SL2 determinant-h matrix graph under elementary moves, box B=12 | 226 vertices,1 component,cycle rank143,boundary43% |
 | `scripts/twin_typeii_homology_probe.py` | tensor incidence chain model [d]⊗[m] for determinant tuples; verifies parity trace = T3W and boundary test | mismatch0, ranks even88/odd82, boundary preserved0/512 |
+| `scripts/qy_split_subspace_probe.py` | split QY matrix main S vs residual; main ~97-99% Qr, residual small | diagnostic |
 | `scripts/qy_rank_scaling_probe.py` | QY eigenmode scaling N=10k/20k K<=320; persistent support a=77,91,119 | diagnostic |
 | `scripts/qy_rank1_mode_probe.py` | dominant eigenmode analysis of QY matrix M=GG^T; top2 carry 99.78% Qr | diagnostic |
 | `scripts/qy_matrix_operator_probe.py` | finite sign-preserving QY matrix M=GG^T over band divisors; norms/eigenvalues K=10..80 N=5000 | PSD, spectral radius 1.6e6→1.4e7, no negative modes |

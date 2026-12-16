@@ -479,3 +479,5 @@ the folder to a local disk first, or run
    QY matrix dominant mode analysis: top2 modes 99.78% Qr, arithmetic support a=77,91,119.
 
    QY scaling N=10k/20k K<=320: dominant arithmetic mode support a=77,91,119 persists.
+
+   Split QY main arithmetic subspace S from residual; main dominates Qr/T3W, residual small but low-rank.
