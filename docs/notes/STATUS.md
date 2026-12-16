@@ -818,3 +818,5 @@ FAREY ERROR PROBE (latest): A-D Err/D within few% (sign varies) for Y10k-40k Q<=
 AVG CHOWLA / RAMANUJAN WEIGHTS (latest): w_Q max~2.6Q rms~.5Q mean~.35Q; averaged absolute Chowla gives Q Y^2/L^C vs target Q^2Y/L^A short by Y/Q~Y^.52; need weighted/second-moment (four-point) Chowla. Route blocked; pivot away.
 
 Z DIAGNOSTIC CONSOLIDATION (latest): summary note Z_DIAGNOSTIC_CONSOLIDATION.md covers QY subspace split/scaling, Farey moment/error/Chowla weight mismatch, AC2, growing-q. Fresh active target chosen: AC2/C2strong dyadic maximal estimate; finite tuning otherwise paused.
+
+AC2 MULTISCALE WINDOW PROBE (latest): q11 T<=30; Fejer max/(phi T) reduced ~3-4x (0.44 vs1.31 sharp), Gauss ~0.7-0.88; max/avg 1.5-2.9; cumulative max dominated by T'=T. Supports windowed C2strong but proof/maximal large sieve still missing.

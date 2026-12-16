@@ -503,3 +503,5 @@ the folder to a local disk first, or run
    Averaged-Chowla/Ramanujan weight analysis: absolute averaged Chowla short by Y/Q; weighted/4-point needed; route on hold.
 
    Consolidated Z-side negative diagnostics; fresh target AC2/C2strong dyadic maximal estimate.
+
+   AC2 dyadic/Fejer/Gauss window probe added; smoothing reduces max/(phi T) 3-4x but max/avg remains ~1.5-2.9.

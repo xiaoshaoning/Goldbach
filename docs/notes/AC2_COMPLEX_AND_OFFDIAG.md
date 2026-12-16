@@ -78,3 +78,25 @@ Conclusion: step 1 confirms the large-x phase suppression across complex
 characters at prime moduli; step 2 identifies the exact remaining
 hypothesis OFF-CHAR, which is beyond current Montgomery-Vaughan/large-sieve
 methods and essentially a two-point Lambda correlation in AP.
+
+## Dyadic/Gabor window probe (`ac2_multiscale_probe.py`)
+
+For q=11, characters mod q, zeros up to Tmax=30, windows in gamma:
+sharp `|g|<=T`; Fejer `max(0,1-|g|/T)`; Gauss `exp(-(g/T)^2)`.
+Results (logx=10; logx=100 similar):
+```
+window   T=4 max/(phi T)   T=8     T=16    T=30   max/avg range
+sharp      0.755            1.768   1.219   1.312   1.48-2.95
+fejer      0.067            0.266   0.439   0.444   1.81-2.61
+gauss      0.336            0.789   0.877   0.794   1.60-2.67
+```
+- Smoothing strongly reduces the absolute `max/(phi T)` (Fejer by a
+  factor ~3-4), while `max/avg` stays ~1.5-2.9.
+- The cumulative maximal over `T'<=T` on this grid is dominated by the
+  largest `T'=T` for every window (no larger intermediate spike at this
+  small sample).
+- This supports using a smoothed/windowed version of `C2^strong`:
+  `max_a F_{q,a}^{window}(x,T) << phi(q) T x^eps` with Fejer/Gabor
+  windows, which reduces the boundary constant.  No proof of a uniform
+  maximal/windowed estimate exists; zero repulsion/maximal large sieve
+  still missing.

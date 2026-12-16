@@ -76,6 +76,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `lean/OAI/NumberTheory/TwoPoint/Basic.lean` | Lean 4.30 local check (Mathlib at /d/lean/mathlib4): Liouville affine dilation/ordered identities, `LiouvilleLogSaving` statement | `lake env lean` exits 0 |
 | `scripts/ac2_dirichlet_family_probe.py` | finite real-character Dirichlet family mod 8,12,24, T<=60; weighted pair-correlation F_{q,a}(x,T) | large-x max/(phi T)~1.0-1.8, max/avg~1.2-1.7 |
 | `scripts/ac2_complex_char_probe.py` | finite all-character prime moduli q=5,7,11, T=30; weighted F_{q,a}(x,T) | log x=0 max/avg up to 8.95; log x=10,100 ratio 1.2-1.8 |
+| `scripts/ac2_multiscale_probe.py` | AC2 dyadic/FEJ/Gauss window max probe q=11 T<=30 | diagnostic |
 | `scripts/ac2_complex_logx_scan.py` | finite q=11,T=30 scan over 104 log x values | only log x=0 has ratio 8.95; sampled log x>=2 ratio 1.2-1.8 up to 1000 |
 | `scripts/twin_circle_rational_probe.py` | finite rational Fourier probe of F_K,G=A*W at N=3000,K=40,h=2 | major q<=20 max|Fhat|=0.273 l1; minor random q rms|Fhat|=143.1 |
 | `scripts/numeric_utils.py` | shared integer sieve helper (`sieve_mu_lam_spf`, `sieve_mu`) used by finite probes | helper module (no standalone test) |
