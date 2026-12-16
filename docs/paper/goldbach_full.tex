@@ -604,6 +604,158 @@ finite-dimensional Galois representation: $1/\zeta(s)$ has an infinite Euler
 product whereas Artin $L$-functions come from finite-dimensional
 representations.
 
+\subsection{Invented function-field M\"obius incidence cohomology and the Witt-character layer}\label{sec:ff-invented}
+
+This is the cohomological construction invented specifically for the
+function-field Goldbach input over $\Fqt$ (not the later integer analogue).
+For a monic $f\in\Fqt$, let
+\[
+  P_f=\{g\in\Fqt\text{ monic}:1<g<f,\ g\mid f\}
+\]
+with the divisibility order, and let $\Delta(P_f)$ be its order complex.
+For squarefree $f$ with $r=\omega(f)$ irreducible factors,
+$\Delta(P_f)\simeq S^{r-2}$ and the reduced Euler characteristic is
+$\mu(f)=(-1)^r$; for nonsquarefree $f$ the reduced homology vanishes and
+$\widetilde\chi=0$.
+
+For the affine box $f=Q-h$ ($h\in\M_D$), define the chain complex
+\[
+  C_j(Q):=\bigoplus_{h\in\M_D}\widetilde C_j(\Delta(P_{Q-h})),
+\]
+with fiberwise incidence differential.  Its Euler characteristic is the
+M\"obius slice sum
+\[
+  \widetilde\chi(C_\bullet(Q))
+  =\sum_{h\in\M_D}\mu(Q-h)=S(Q).
+\]
+This is a finite $\Q$-chain complex, realizable as the incidence homology of
+the open divisor posets.
+
+\paragraph{Stickelberger/crosscut map to \'etale cohomology.}
+By Stickelberger's theorem, for squarefree $f$ of degree $d$,
+\[
+  \mu(f)=(-1)^d\chi_2(\operatorname{Disc}(f))
+\]
+(and both sides vanish when $\operatorname{Disc}(f)=0$).  Thus the top
+incidence homology class maps to the rank-one quadratic/Kummer local system
+$\mathcal L_\chi$ on the discriminant double cover
+$U=\mathbb A^D\setminus\{\operatorname{Disc}=0\}$.  Equivalently, the chain
+complex $C_\bullet(Q)$ is a combinatorial resolution of the discriminant
+sheaf with Frobenius trace $S(Q)$; under this crosscut map its Euler
+characteristic agrees with the alternating trace of Frobenius on
+$H_c^*(U,\mathcal L_\chi)$.
+
+\paragraph{Divisor switching and affine-fibration recursion.}
+For $D<d$, the degree-cutoff identity gives
+\[
+  S(Q)=-\sum_{\substack{D<\deg g<d}}\mu(g)\,N_Q(g),
+  \qquad
+  N_Q(g)=\#\{h\in\M_D:g\mid Q-h\},
+\]
+where $N_Q(g)=q^{D-r}$ for $r=\deg g\le D$ and is $0$ or $1$ for $r>D$
+(the unique remainder).  When $D\ge d/2$, the high-degree strata form affine
+bundles: for $s=d-\deg g$ ($1\le s\le d-D-1$) and $w\in\M_s$, there is a
+unique monic $g_0(w)$ of degree $d-s$ matching the top $d-D$ coefficients
+of $Q-h$, and $u$ ranges over degree $<D-s$; hence
+\[
+  S(Q)=-\sum_{s=1}^{d-D-1}\sum_{w\in\M_s}
+        \sum_{\deg u<D-s}\mu(g_0(w)+u).
+\]
+This recursion is exact (verified finitely on $\F_3$ and $\F_5$); separate
+bounds on the inner boxes lose a factor $q^{(d-D)/2}$ or $q^s$, so the
+joint cancellation remains the missing input.
+
+\paragraph{Reciprocal/t-adic reduction and the Witt-character layer.}
+For $f\in\M_d$ with $f(0)\ne0$, the reciprocal
+$g(t)=t^d f(1/t)/f(0)$ is monic of degree $d$ with $\mu(g)=\mu(f)$; for
+$v_t(f)=1$ one has $\mu(f)=-\mu(t^{-1}f)$ up to degree drop, and
+$v_t(f)\ge2$ gives $\mu(f)=0$.  For the slice $f=Q-h$ with $f(0)\ne0$,
+writing $L=d-D+1$, the condition becomes a congruence modulo $t^L$ with
+residue $sR(t)$ ($s\in H=\F_q^\times$, $R$ a fixed unit) in the truncated
+unit group
+\[
+  G=(\F_q[t]/t^L)^\times=H\times U,\qquad
+  H=\F_q^\times,\quad U=1+t\F_q[t]/t^L,
+\]
+where $U$ is a finite abelian $p$-group of order $q^{L-1}$, and for $L>p$
+its characters are genuinely wildly ramified **Witt-vector
+(Artin--Schreier--Witt) characters** (the truncated logarithm gives an
+additive identification only for $L\le p$).
+
+Set, for $r\in G$,
+\[
+  a_d(r):=\sum_{\substack{g\in\M_d\\ g\equiv r\ (\mathrm{mod}\ t^L)}}\mu(g),
+  \qquad
+  B(R'):=\sum_{s\in H}a_d(sR')\quad(R'\in U).
+\]
+The $v_t=0$ part of the affine-box M\"obius sum is exactly $B(R)$.
+By character orthogonality on $U$,
+\[
+  B(R)=\frac{1}{|U|}\sum_{\Lambda\in U^\vee}
+     \overline{\Lambda(R)}\,c_d(\Lambda),
+  \qquad
+  c_d(\Lambda)=[z^d]\frac1{L(z,\Lambda)},
+\]
+where $L(z,\Lambda)$ is the Dirichlet $L$-function of the Witt-vector
+character $\Lambda$ mod $t^L$.  Since the roots of $L(z,\Lambda)$ have
+absolute value $\sqrt q$ (for nonprincipal primitive $\Lambda$), the
+reciprocal coefficient satisfies the per-character bound
+\[
+  |c_d(\Lambda)|
+  =\left|[z^d]\prod_{i=1}^{M}\frac1{1-\alpha_i z}\right|
+  \le \binom{d+M-1}{M-1}q^{d/2},\qquad M=O(L).
+\]
+The binomial factor $(d+M-1)^{M-1}$ is exponential in $d$, so the
+orthogonality average over $q^{L-1}$ characters does not directly yield
+$q^{D/2}$.  The missing theorem is a fixed-$q$ uniform average/cancellation
+over the growing-conductor Witt-character group $U^\vee$ (equivalently, a
+uniform trace bound on the $t^L$ slice).  Sawin's equidistribution theorem
+for Witt-vector Dirichlet characters takes a fixed conductor $L$ and
+$q\to\infty$, and does not supply uniformity in growing $L$ at fixed $q$.
+Plancherel gives only the $L^2$ norm of $B$:
+\[
+  \frac{1}{|U|}\sum_{\Lambda\in U^\vee}|c_d(\Lambda)|^2
+  =\frac{1}{|U|}\sum_{R'\in U}|B(R')|^2,
+\]
+not the pointwise bound at the fixed residue $R$.
+
+\paragraph{The invented UABS target.}
+Motivated by this chain model, the invented **Uniform Affine-Box Square-root**
+hypothesis is: for fixed $q$ there is $C=C(q)$ such that for all monic $F$,
+squarefree $k$ of degree $e$, and $0\le D<d=n-e$,
+\[
+  |S_D(k)|\le C\,q^{D/2},\qquad
+  S_D(k)=\sum_{h\in\M_D}\Lambda(a+kh)\mu(k(Q-h)),
+\]
+which would imply $|W_F(k)|\le C_1q^{d/2}$ and
+$S_2(F,e)\le C_1^2q^n$.  Finite probes over $\F_3,\F_5,\F_7$ give
+constants of order $5$--$6$, and finite Plancherel probes on the Witt
+character group give square-root-scale RMS values consistent with the
+hypothesis.  They do not prove uniformity in $d,L$.
+
+\paragraph{Why the invented model does not yet prove UABS.}
+\begin{enumerate}
+\item The naive chain homology rank is large: each squarefree $Q-h$
+  contributes a class in degree $\omega(Q-h)-2$, of order $q^D$, while the
+  needed bound is on the alternating Euler trace.
+\item The crosscut maps the model to the same rank-one discriminant sheaf
+  $H_c^*(U,\mathcal L_\chi)$; standard Deligne/Weil bounds give
+  $B(U,\mathcal L)\,q^{D/2}$ with $B(U,\mathcal L)=O(d^D)$, and no smaller
+  uniform Betti bound is known for the fixed-high-coefficient slice.
+\item The $t$-adic/Witt-character average needs uniformity in conductor
+  $L\sim d/2$ at fixed $q$; Plancherel is $L^2$, not pointwise, and
+  Sawin's Witt-vector equidistribution is fixed $L$, $q\to\infty$.
+\item No differential/small-model matching compresses $C_\bullet(Q)$ to
+  $\operatorname{poly}(d)$ dimensions with the same Frobenius trace; the
+  affine-fibration recursion and divisor switching are exact but lose a
+  power when bounded termwise.
+\end{enumerate}
+Thus the invented function-field cohomology is a genuine finite chain model
+with exact Euler trace and a concrete map to \'etale cohomology, and its
+$t$-adic layer naturally lives over Witt-vector characters; its remaining
+gap is precisely a uniform small-model/Witt-character-average theorem.
+
+
 \subsection{Analytic and Dwork--Cartier structures over $\Z$}\label{sec:analytic-coh}
 
 On the zero side, the relevant object is the pair-correlation functional

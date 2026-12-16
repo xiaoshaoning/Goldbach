@@ -358,3 +358,4 @@ the folder to a local disk first, or run
    goldbach_full now self-contained 25 pages with cohomology details and Appendices A-D proofs; no internal note/paper dependency.
    Added COHOMOLOGY_BROADER_APPLICATIONS.md survey of broader applications/extensions.
    Expanded invented incidence/exterior homology in both cohomology_theories and goldbach_full.
+   Corrected target and added full invented FF Mobius incidence cohomology + t-adic/Witt-character layer to both papers.

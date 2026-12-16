@@ -627,3 +627,5 @@ COHOMOLOGY BROAD APPLICATIONS (latest): `COHOMOLOGY_BROADER_APPLICATIONS.md` sur
 
 INVENTED COHOMOLOGY EXPANDED (latest): both `cohomology_theories.tex/pdf` (13pp) and `goldbach_full.tex/pdf` (28pp) now have detailed treatment of invented incidence/exterior homology: chain complex & reduced homology, homotopy type theorem (squarefree sphere/non-squarefree contractible), Hall/Mobius theorem proof sketch, exterior presentation, T_p/L/D/rho_s identities, comparison table with etale + missing Weil axioms, affine-fibration spectral sequence.
 
+FF INVENTED COHOMOLOGY ADDED (latest): added detailed section on invented function-field Mobius incidence cohomology over F_q[t] in both cohomology_theories (15pp) and goldbach_full (30pp): chain complex C_•(Q)=⊕_h C~_•(Δ(P_{Q-h})), Euler trace, Stickelberger map to discriminant Kummer sheaf H_c^*(U,L), divisor switching/affine fibration recursion; t-adic/reciprocal reduction G=H×U, function B(R')=Σ_{s∈H}a_d(sR'), Witt-vector/Artin-Schreier-Witt characters mod t^L, L-functions c_d(Λ)=[z^d]1/L(z,Λ), Plancherel/per-character binomial bound, missing uniform growing-conductor average; UABS target and finite probes.
+
