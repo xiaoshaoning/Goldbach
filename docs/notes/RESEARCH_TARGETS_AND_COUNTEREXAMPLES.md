@@ -255,3 +255,35 @@ gluing (§6) compresses: the natural intersection subcomplexes carry no
 reduced homology to glue.  Any homological compression must use a
 non-topological chain map (spectral/Fourier operator) between fibers, not
 just common-divisor identifications.
+
+
+## 8. Non-topological cross differential: toy two-fiber success
+
+Since natural common-divisor gluing is homologically trivial, the only
+route for T3b is a non-split chain map between fiber complexes.  A toy
+example verifies this is algebraically possible on actual order complexes.
+
+`scripts/ff_cross_differential_probe.py` uses `F_3[t]`, `Q=t^3+t^2`,
+and two slices:
+- `h=t^2+t`: `f=t^3+2t` squarefree with 3 linear factors,
+  `Delta(P_f) ~ S^1`; chain dims `C_-1=1,C0=6,C1=6`,
+  homology `(H_-1,H0,H1)=(0,0,1)`;
+- `h'=t^2+2t`: `f'=t^3+t` squarefree with 2 factors,
+  `Delta(P_{f'}) ~ S^0`; chain dims `C_-1=1,C0=2,C1=0`,
+  homology `(0,1,0)`.
+
+Define a degree `-1` chain map `phi: F_f -> F_{f'}[1]` by sending one
+edge of the `S^1` cycle to the reduced cycle `(1,-1)` in `C_0(F_{f'})`
+(other edges map to 0).  Then:
+- chain-map condition `d_B phi_1 + phi_0 d_A = 0` holds;
+- the total differential `d = diag(d_f,d_f') + phi` satisfies `d^2=0`;
+- direct-sum homology `(H_-1,H0,H1)=(0,1,1)`;
+- with `phi`, homology becomes `(0,0,0)`;
+- Euler characteristic remains `0` in both cases.
+
+This proves the algebraic feasibility of a non-topological cross-fiber
+differential that cancels consecutive sphere classes while preserving the
+Euler trace.  It is only a two-fiber toy model: the open problem is to
+construct a **uniform, arithmetic, globally compatible** family of chain
+maps `phi_{h,h'}` for all boxes `Q,D` without arbitrary choices and with
+controlled total rank/complexity.

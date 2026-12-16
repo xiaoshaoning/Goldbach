@@ -661,3 +661,5 @@ STEP1 CECH RESOLUTION PROBE (latest): added ff_cech_mv_probe.py; exact Cech reso
 
 TWO-FIBER MV PROBE (latest): added ff_two_fiber_mv_probe.py; common-divisor intersection always has maximum gcd g (nonconstant) -> cone, reduced homology0; MV mapping cone Euler=sum mu, homology=direct sum no reduction. F3 Q=t3,D2 9/36 nonconst gcd all cones. Natural common-divisor gluing homologically trivial; compression needs non-topological spectral/Fourier chain map.
 
+CROSS DIFFERENTIAL TOY SUCCESS (latest): scripts/ff_cross_differential_probe.py builds actual F3 order complexes S1 (f=t3+2t) and S0 (f=t3+t), defines odd chain map φ edge->(1,-1), verifies chain-map and d²=0; homology direct (0,1,1) -> cross (0,0,0), Euler0 preserved. Proves algebraic feasibility; uniform arithmetic global φ remains open.
+

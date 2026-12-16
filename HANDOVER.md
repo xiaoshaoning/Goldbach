@@ -375,3 +375,4 @@ the folder to a local disk first, or run
    Review pass: deduplicated elliptic helpers/series, docs/index cleanup; all probes/Lean/enforcers pass.
    Step1 Cech resolution probe: exact Euler/homology but exponential expansion; non-split differential still missing.
    Added ff_two_fiber_mv_probe.py: common-divisor intersections are cones, MV gluing homologically trivial.
+   Added ff_cross_differential_probe.py toy non-topological differential kills two sphere classes, Euler preserved.
