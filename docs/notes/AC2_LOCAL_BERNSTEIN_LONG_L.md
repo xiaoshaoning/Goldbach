@@ -43,3 +43,12 @@ The local Bernstein constant remains <=1.07, and local averages vary by
 about -7% to +22% relative to Ddiag across large-L centers.  No large
 sporadic local-average spike appears among 20 random centers; deterministic
 uniform control of local averages remains the analytic gap.
+
+## Moduli q=47,53
+
+Same centers {1000,10000,50000,100000}, dl=0.05, shell (0.5,1]:
+- q=47: worst max/(b*localavg)=1.041, localavg/Ddiag=0.969-1.025;
+- q=53: worst max/(b*localavg)=1.039, localavg/Ddiag=1.016-1.072.
+
+The local Bernstein constant and local-average/Ddiag stability persist
+for q=47,53.

@@ -729,3 +729,5 @@ the folder to a local disk first, or run
    Added Lean conditional endpoint algebra ac2_conditional_endpoint_bound.
 
    Shell maximization q47/53 ratios 1.155/1.132.
+
+   Local Bernstein q47/53 confirms.
