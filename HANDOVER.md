@@ -365,3 +365,4 @@ the folder to a local disk first, or run
    Step3: added ff_glued_complex_probe.py; naive glued complex fails Euler preservation; Cech/MV correction needed.
    Step4: added ff_witt_conductor_probe.py; top-conductor dominates, truncation fails.
    Step5: generalized local complex to Dedekind/multivariate UFDs; added general_ufd_local_complex_probe.py (0 mismatches).
+   Investigated elliptic-curve applications; added ELLIPTIC_CURVE_MACHINERY.md and finite curve probe.

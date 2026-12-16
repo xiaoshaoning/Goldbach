@@ -56,6 +56,8 @@ of the cohomological/homological/tensor tools ("the hen").
   Witt-character layer),
   `scripts/general_ufd_local_complex_probe.py` (multivariate F_3[x,y]
   extension of the local complex),
+  `scripts/elliptic_curve_machinery_probe.py` (elliptic-curve Frobenius /
+  Hasse checks),
   `scripts/ff_aoki_check.py`, `scripts/ff_universality.py`,
   `scripts/tadic_character_probe.py`, etc. (see `ENFORCERS.md`).
 - Lean 4 files in `lean/Goldbach/`:

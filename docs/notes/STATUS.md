@@ -643,3 +643,5 @@ STEP4 CONDUCTOR PROBE (latest): scripts/ff_witt_conductor_probe.py computes K_L-
 
 STEP5 GENERALIZATION (latest): extended local complex/Euler model to Dedekind domains (ideal factorization, class group independent topology) and multivariate UFDs. Added general_ufd_local_complex_probe.py verifying F_3[x,y] degree<=2: 132132 (f,k) pairs, 0 mismatches. Analytic Frobenius/Hecke bounds remain extra requirement; FFLocalComplex Lean theorem applies verbatim to arbitrary exponent/share lists.
 
+ELLIPTIC CURVE MACHINERY (latest): `ELLIPTIC_CURVE_MACHINERY.md` + `elliptic_curve_machinery_probe.py`: etale/Weil H^1 purity/trace applies (68 curves F3/F5/F7 Hasse/weight/trace 0 failures); ideal/divisor local complex extends to affine elliptic curve coordinate ring with class-group independent Euler identity; finite abelian Fourier/orthogonality applies to E(F_q),E[n] but GL2 Frobenius nonabelian; CM case splits via Hecke characters; no direct Goldbach/twin parity gap closure.
+
