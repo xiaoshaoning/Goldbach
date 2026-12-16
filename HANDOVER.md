@@ -389,3 +389,4 @@ the folder to a local disk first, or run
    Low-D base: symbolic discriminant degree probe; D1 Betti<=d, D2<=Cd^2.
    Full braid sign Betti probe: acyclic for d=2..5, so slice target must use relative cohom not total braid homology.
    Relative VC(d) target formulated; slice projection degree probe added.
+   D=2 critical-value degree d(d-2) verified; polynomial count documented.

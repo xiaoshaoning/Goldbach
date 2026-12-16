@@ -96,6 +96,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/elliptic_curve_machinery_probe.py` | finite elliptic-curve Frobenius/Hasse checks: all nonsingular short Weierstrass over F_3,F_5,F_7 | checked 68 curves, failures=0 (Hasse, H^1 root weight, trace formula) |
 | `scripts/ff_coprime_uabs_probe.py` | finite Coprime-UABS ratios for all Q,k,D in F3[t] deg<=4 and F5[t] deg<=3 | F3 max ratios 1.33-1.73; F5 2.24-3.20; no finite counterexample |
 | `scripts/ff_braid_sign_betti_probe.py` | Orlik–Solomon sign-isotypic Betti for full braid config d=2..5; Hilbert dims correct, all sign Betti 0 | finite diagnostic |
+| `scripts/ff_slice_strata_probe.py` | symbolic D=2 critical-value resultant degree d(d-2) for d=3..5 | 3,8,15 pass |
 | `scripts/ff_slice_projection_probe.py` | symbolic degree of Disc in each coefficient (d-1 for c0, d for i>=1), d<=5 | conditions pass for d=2..5 |
 | `scripts/ff_discriminant_degree_probe.py` | symbolic check of discriminant degree in c0 (d-1) and (c0,c1) (<=2d-2), d<=5 | conditions pass for d=2..5 |
 | `scripts/ff_local_complex_probe.py` | finite verification of coprime-restricted local complex `C(f;k)` Euler/homology on F_3[t],F_5[t] (`1926` pairs) | `p=3 maxdeg=3: 1120 pairs, mismatches=0; p=5 maxdeg=2: 806 pairs, mismatches=0` |

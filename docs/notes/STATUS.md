@@ -689,3 +689,5 @@ FULL BRAID SIGN BETTI (latest): ff_braid_sign_betti_probe.py computes Orlik-Solo
 
 RELATIVE VANISHING-CYCLE TARGET (latest): ff_slice_projection_probe.py checks deg_{c0}Disc=d-1, deg_{ci}Disc=d (i>=1). Formulated VC(d): sum over critical values of projection p_D of Betti of vanishing cycles <= C p(d)d^C; induction would give subexp Betti; naive bound yields d^D. Needs critical-value cancellation via root-multiplicity strata.
 
+VC D2 CRITICAL VALUES (latest): ff_slice_strata_probe.py: critical-value resultant degree in c1 is d(d-2) for d=3,4,5 (3,8,15), polynomial O(d^2); naive VC still costs O(d^2)*fiber Betti; need partition-stratum cancellation over critical values.
+

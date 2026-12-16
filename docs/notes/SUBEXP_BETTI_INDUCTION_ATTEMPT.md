@@ -210,3 +210,24 @@ cluster/partition data.
 
 This relative `VC(d)` condition is now the precise target replacing the
 naive full-space partition-Hilbert-series hope.
+
+
+## D=2 critical values: polynomial count and multiplicity interpretation
+
+For `D=2`, fix generic high coefficients `c_2,...,c_{d-1}` and let
+`Disc(c_0,c_1)` be the discriminant in the two low coefficients.  The
+projection to `c_1` has critical locus
+`Disc=0`, `dDisc/dc_0=0`; eliminating `c_0` gives a univariate polynomial
+in `c_1` of degree
+\[
+  d(d-2) \qquad (d=3,4,5:\ 3,8,15),
+\]
+verified symbolically in `ff_slice_strata_probe.py`.  Thus the number of
+critical values is polynomial (`O(d^2)`), confirming that a naive
+vanishing-cycle bound still costs `O(d^2)` times fiber Betti and is not
+enough by itself for `VC(d)`.  The critical points correspond to root
+collisions of higher multiplicity (e.g. a triple root or two double
+roots), i.e. to **partition strata** of `d`; the desired `VC(d)` must show
+that the total vanishing-cycle cohomology over all these polynomial-many
+values grows only at partition scale, rather than each value costing a
+full `d^{D-1}` fiber bound.
