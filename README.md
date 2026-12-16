@@ -19,6 +19,10 @@ Research repository by **Shaoning Xiao** (<xiaoshaoning@foxmail.com>).
   Euler-product lemmas.
 - `docs/paper/z_progress.pdf` — Z-side status: Li--Liu reduction, finite-model
   operator norms, function-field non-transfer, remaining inputs.
+- `docs/paper/cohomology_theories.pdf` — survey/reference on the cohomological
+  and homological models used: finite-field 'etale/Weil cohomology, analytic
+  explicit-formula/Dwork--Cartier structures, integer incidence/exterior
+  homology, twisted fixed-modulus model, and tensor-geometry functionals.
 
 ## Repository layout
 

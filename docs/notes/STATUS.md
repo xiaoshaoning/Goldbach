@@ -613,3 +613,5 @@ NUMBER-FIELD EVIDENCE (latest): `NUMBER_FIELD_GOLDBACH_EVIDENCE.md` + `scripts/n
 
 ZHANG/TAO/MAYNARD APPLICABILITY (latest): `ZHANG_TAO_MAYNARD_APPLICABILITY.md` reviews Zhang bounded gaps/smooth-moduli distribution, Maynard multidimensional sieve, Tao/MRT log-averaged Chowla; none fills AC2/OFF-CHAR (no all-moduli max_a/sharp-T pair correlation), twisted EH_mu/Twin TypeII (sieve nonnegative/parity, log-average loses pointwise AP/growing modulus/shift), or FF exact boundary; only partial distribution/averaged analogies.
 
+COHOMOLOGY PAPER (latest): `docs/paper/cohomology_theories.tex/pdf` (10 pages) surveys all cohomology/homology/tensor theories used (finite-field etale/Weil, analytic Dwork-Cartier/explicit formula/Li-Liu, integer order-complex/exterior homology, twisted C_{Z,q}, tensor H/J/P), maps, identities (Z_sheaf Stickelberger, rho_s V=1/zeta, rho_{s,chi}=1/L), gap analysis, Lean verification scope.
+
