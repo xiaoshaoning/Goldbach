@@ -1050,3 +1050,5 @@ AC2 LOCAL BERNSTEIN q47/53 (latest): q47/53 shell .5-1; Bernstein<=1.041, locala
 AC2 LOCAL BERNSTEIN q53 shells (latest): 1-2/2-4 ratios .524/.256, localavg/Ddiag .935-1.086; consistent all q43,47,53 shells.
 
 AC2 CONDITIONAL POINTWISE LEAN (latest): added ac2_conditional_pointwise_bound combining RMS sum bound, pointwise MGF/K bound, KL<=TX² -> normSq<= (NTX)^2; compiled.
+
+AC2 ALMOST PERIODIC RESONANCE (latest): Kronecker coherent ceiling Dcoh/Ddiag 65-235; finite L<=1e6 scans miss huge-L alignments; x^eps could absorb if Diophantine scale controlled, currently no input. Finite diagnostic only.
