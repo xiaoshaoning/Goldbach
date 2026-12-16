@@ -1026,3 +1026,5 @@ AC2 FREQUENCY COINCIDENCE (latest): per-pair shell frequencies repeated ~1% mult
 AC2 LOCAL AVG DISTRIBUTION (latest): 20 random large-L centers q43; localavg/Ddiag .93-1.22, Bernstein<=1.068; no huge spike. Finite diagnostic only.
 
 AC2 LOCAL AVG PROOF ATTEMPT (latest): local average =Ddiag+oscillatory dense-frequency sum; absolute bound huge; long-L large sieve gives average not max; missing maximal/local exponential-sum/equidistribution theorem. Finite diagnostics consistent but proof blocked.
+
+AC2 ADDITIVE ENERGY (latest): absolute shell cross-term bound Wabs/Ddiag=41-156; phase cancellation essential; no triangle-bound local average proof. Finite diagnostic only.

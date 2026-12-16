@@ -711,3 +711,5 @@ the folder to a local disk first, or run
    Random-center local averages 20 samples; max 1.22 Ddiag.
 
    Recorded local-average proof attempt; average vs max gap isolated.
+
+   Quantified absolute additive energy loss 41-156; phase cancellation required.
