@@ -922,3 +922,5 @@ TWO-INSERTION THETA RS AC2 (latest): formal Hermitian period of two CM theta lif
 TWO-INSERTION DOUBLING ATTEMPT (latest): classical theta/Heisenberg Hermitian period gives additive orthogonality, not multiplicative mr=ns; character insertion returns abelian Fourier core; Siegel theta counts rep numbers not Lambda/mu parity; no two-var Stepanov/conductor/zero-pair. No proof.
 
 LOGARITHM LINEARIZATION AC2 (latest): discrete log makes mr=ns additive mod q-1 but loses integer prime size/Lambda/parity/zero window; analytic log/d log L gives additive prime powers/Lambda as D-module in s but infinite/no finite Frobenius and zeros analytic pair correlation still open. No proof.
+
+AC2 UNIFORM PROBE (latest): implemented scripts/ac2_uniform_probe.py; ran q<=12 all chars, T<=100, logx=10/100. max/(phiT)<=1.521, offdiag/(T^2log^2)<=0.028, sum_max/(Q^2T)~0.372. Finite diagnostic only; no proof.

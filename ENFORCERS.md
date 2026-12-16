@@ -176,3 +176,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `lean/Goldbach/FFLocalComplex.lean` | Lean 4.36 Euler characteristic of coprime-restricted local complex `C(f;k)`; acyclic bad primes and `(-1)^omega` squarefree-coprime sign | `lake env lean` exits 0 |
 | `lean/Goldbach/FFInventedCohomology.lean` | Lean 4.36 multiplicative-character orthogonality and Fourier inversion on finite abelian groups; scalar-line sum identity for invented FF/Witt layer | `lake env lean` exits 0 |
 | `scripts/elliptic_utils.py` | shared affine point enumeration helper for elliptic-curve diagnostics | helper module (no standalone test) |
+| `scripts/ac2_uniform_probe.py` | uniform finite AC2 diagnostic over all q<=Qmax (all phi(q) chars, prime/composite), T<=100; default Qmax=10; run Qmax=12 T=100: max/(phiT)<=1.521, offdiag ratio<=0.028 | finite diagnostic pass |
