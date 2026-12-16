@@ -379,3 +379,25 @@ analytic LWW inequality rather than this finite spectral model.
 - Step 4 (pivot): if this finite model is not refined to full bands or
   replaced by a direct analytic inequality, pivot back to minor-arc
   twisted-`mu` exponential sums / AC2 `C2^strong`.
+
+## Growing-q twisted-mu probe and AC2 check (steps 1-2)
+
+**Step 1 (`twisted_mu_exp_growing_q_probe.py`).**  Using FFT over
+residue sums for `Y=20000`, primes `5<=q<=997`:
+- representative `max|S(a/q)|/sqrt(Y)`:
+  `q=5:0.212, 11:0.821, 37:1.211, 97:1.897, 199:1.726,
+   499:2.138, 997:2.316`;
+- global max `max|S|/sqrt(Y)=2.639` at `q=881`;
+- RMS `rms|S|/sqrt(Y)` max `0.891`;
+- `max|S|/sqrt(qY)` decreases from `0.248` (q=11) to `0.073` (q=997).
+These data are consistent with random square-root behavior
+(`sqrt(Y)`) and show no `q^{1/2}` blow-up in practice; Davenport
+`Y/L^A` is far weaker.  Finite diagnostic only.
+
+**Step 2 (AC2 sharp-T / Gabor check).**  Re-ran
+`ac2_complex_logx_scan.py`: worst `max/avg=8.95` at `log x=0`; for
+`log x>=12`, max/avg stays `~1.2-1.8` and `max/(phi*T)~1.0-1.6`.
+Dyadic/multi-scale averaging of the sampled `max_a F` does not remove
+the boundary obstruction `phi(q)^2 H`; no new mechanism for `C2^strong`
+obtained.  Finite data continue to support square-root-like cancellation
+but the sharp-`T` proof remains open.

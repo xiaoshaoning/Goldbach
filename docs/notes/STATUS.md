@@ -808,3 +808,5 @@ QY N=160K CHECK (latest): main/N not decaying monotonically: +1.08,+1.47,-0.85,-
 QY W-EQUIVALENCE (latest): lww_qy_weight_probe confirms qy probes already use exact W(N)=Σ c_a for bands; N160k K-oscillation is sharp K cutoff/finite band artifact, not missing W. Next test smoothed/dyadic K cutoff.
 
 QY SMOOTH K (latest): tent cutoff N40k/80k/160k; main/N still K-dependent and sign-oscillates at N160k (+0.5,+1.6,+0.16 for K80/160/320); residual s/a<5e-5. Not solely sharp cutoff; fixed finite bands/truncation issue. Pivot to minor-arc/AC2 unless full-band model.
+
+GROWING-Q MU + AC2 (latest): FFT probe Y20k primes q<=997 max/sqrtY=2.639 at q881, RMS<=0.891, max/sqrt(qY) decreases -> square-root-like finite. AC2 existing scan worst max/avg 8.95 at logx0, logx>=12 ratio1.2-1.8; boundary obstruction unchanged. No proof.

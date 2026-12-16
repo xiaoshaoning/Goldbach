@@ -493,3 +493,5 @@ the folder to a local disk first, or run
    Confirmed QY probes use actual finite-band W; oscillation from sharp K cutoff.
 
    Smoothed K cutoff test: oscillation persists N160k; finite-band model insufficient; pivot/reformulate.
+
+   Growing-q twisted mu FFT probe completed (square-root-like); AC2 finite scan rechecked.

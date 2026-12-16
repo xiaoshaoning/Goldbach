@@ -15,6 +15,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/sl2_weighted_graph_probe.py` | constrained SL2 determinant graph h=2,K=15,B=40,U=V=5,Z=3 weighted parity | 31 vertices,0 edges/cycles, ratio0.183 |
 | `scripts/sl2_determinant_graph_probe.py` | finite SL2 determinant-h matrix graph under elementary moves, box B=12 | 226 vertices,1 component,cycle rank143,boundary43% |
 | `scripts/twin_typeii_homology_probe.py` | tensor incidence chain model [d]⊗[m] for determinant tuples; verifies parity trace = T3W and boundary test | mismatch0, ranks even88/odd82, boundary preserved0/512 |
+| `scripts/twisted_mu_exp_growing_q_probe.py` | FFT twisted-mu exponential sums Y=20k primes q<=997; max/sqrtY<=2.64 | diagnostic |
 | `scripts/qy_smooth_k_probe.py` | QY tent-smoothed K cutoff N=40k/80k/160k | diagnostic |
 | `scripts/qy_large_scaling_probe.py` | large-N QY main/residual scaling N=40k/80k | diagnostic |
 | `scripts/qy_main_entry_probe.py` | entry-by-entry QY S contributions; a=77,91,119 each ~1/3 T3W, same sign | diagnostic |
