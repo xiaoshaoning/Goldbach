@@ -549,3 +549,5 @@ the folder to a local disk first, or run
    Tried eight historical families for AC2 four-prime product congruence; all fail quantitatively.
 
    Applied Z cohomology/correspondence to AC2; captures tensor-square character/Frobenius algebra but lacks zero spectral complex/divided powers/Weil bound.
+
+   Constructed divided-power, spectral zero, growing-q extension forms for AC2; all bookkeeping only, AC2 bound still open.

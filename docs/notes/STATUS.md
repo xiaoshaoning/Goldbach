@@ -864,3 +864,5 @@ AC2 SEVEN UPPER METHODS (latest): BDHT fixed q mismatch/phi²; CI/Young no AFE s
 AC2 EIGHT HISTORICAL FAMILIES (latest): circle method bilinear phase no decoupling; d4 shifted conv open; BFI no Kloosterman inverse; sieve loses oscillation; averaged Chowla short Y/Q; spectral no AFE/Kloosterman and level loss; function-field geometric works but no transfer; random matrix heuristic. No proof.
 
 AC2 COHOMOLOGY CORRESPONDENCE (latest): applied C_{Z,q} twisted exterior/tensor-square; captures finite Fourier/ratio chars and fixed-q Frobenius/Euler factors, but lacks zero spectral complex, divided powers for Lambda prime powers, Hodge/Weil bound, and growing-q compression. No AC2 estimate.
+
+AC2 COHOMOLOGY EXTENSIONS (latest): constructed divided-power sector (all prime powers/Lambda formally, infinite rank), formal spectral zero complex (kernel bookkeeping, zero repulsion open), growing-q compression dimension sum phi²~Q³ no small model. None yields bound; AC2 gap unchanged.
