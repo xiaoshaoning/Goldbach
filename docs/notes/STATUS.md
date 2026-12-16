@@ -730,3 +730,5 @@ STEPS 1-4 (latest): Bertini/incidence proof sketch for node transitivity + sign 
 STEPS 1-5 (latest): ff_trace_scaling_probe.py p2 d<=8,p3 d<=7 shows |S_D|/q^{D/2}<=1.732 O(1) while Betti grows (d8D4 normalized1 vs Betti15); TRACE survives finite scaling. Conjecture: S_D = signed Frobenius fixed-cluster count O(q^{D/2+o(d)}). D4 explicit matrices open; Bertini/reflection remain conditions; fallback Z/twin/AC2/residual documented.
 
 NODE-TRACE TEST + STEPS 1-5 (latest): ff_node_trace_test_probe.py d5 D2: p3/p11 S2=q*#rational nodes but p7 no rational nodes yet S2=18 => naive weight-q rational-node trace FALSE; normalized still O(1). D4 explicit matrices still open; Bertini/reflection/Lean audit kept; TRACE survives finite scaling but needs actual mixed Frobenius weights, not rational nodes; fallback routes listed.
+
+EXTENSION TRACES / WEIGHTED TARGET (latest): ff_trace_extensions_probe.py: p2 S2=0 n<=5; p3 sequence 3,-9,27=3*(-3)^(n-1); p7 18,-72 ratio -4. Normalized trace constant/decaying; mixed/lower weights; supports weighted TRACE, falsifies node-count. D4 explicit matrices still open; weighted cancellation target stated; fallback unchanged.

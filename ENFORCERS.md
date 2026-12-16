@@ -97,6 +97,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ff_coprime_uabs_probe.py` | finite Coprime-UABS ratios for all Q,k,D in F3[t] deg<=4 and F5[t] deg<=3 | F3 max ratios 1.33-1.73; F5 2.24-3.20; no finite counterexample |
 | `scripts/ff_braid_sign_betti_probe.py` | Orlik–Solomon sign-isotypic Betti for full braid config d=2..5; Hilbert dims correct, all sign Betti 0 | finite diagnostic |
 | `scripts/ff_actual_R_betti_probe.py` | actual U2 Betti h_c2=C(d-2,2)+1_{d odd}, h_c3=1_{d odd}, d=3..8 | formulas pass |
+| `scripts/ff_trace_extensions_probe.py` | extension-field S_2 traces p=2 n<=5, p=3 n<=3, p=7 n<=2 | sequences computed |
 | `scripts/ff_node_trace_test_probe.py` | d=5 D=2 rational node count vs S_2; naively falsified at p=7 | diagnostic pass |
 | `scripts/ff_trace_scaling_probe.py` | larger finite-field trace scaling p=2 d<=8, p=3 d<=7; normalized |S|/p^(D/2)<=1.732 | diagnostic pass |
 | `scripts/ff_trace_vs_betti_probe.py` | finite-field trace |S_D| versus C(d-2,D)q^{D/2} ratios small q,d | diagnostic |

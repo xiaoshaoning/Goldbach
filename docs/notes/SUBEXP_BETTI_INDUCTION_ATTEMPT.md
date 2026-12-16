@@ -880,3 +880,57 @@ not yield `TRACE(d)`, fall back to the independent analytic FF routes
 (Sawin/AP, constrained affine-box Mu cancellation, exact residual 4515
 fields), Z-side Twin Type II, AC2/OFF-CHAR, and growing-shift Goldbach,
 as documented in their notes.
+
+## Extension-field trace sequences (step 1): Frobenius weight data
+
+`ff_trace_extensions_probe.py` computes `S_2` for `d=5,D=2,Q=t^5`
+over extension fields `F_{p^n}`:
+- `p=2`: `S_2=0` for `n=1..5`;
+- `p=3`: `S_2 = 3, -9, 27` for `n=1,2,3`, i.e. `3*(-3)^{n-1}`;
+- `p=7`: `S_2 = 18, -72` for `n=1,2`, ratio `-4`.
+
+Interpretation:
+- normalized by `q^{D/2}=p^n`, the `p=3` trace remains constant
+  `O(1)` and the `p=7` trace decays like `(4/7)^n`; neither grows like
+  the Betti number `3`;
+- the rational ratios `-3`/`-4` show the relevant Frobenius eigenvalues
+  are not simply `q` times roots of unity (`p=7` ratio is not a multiple
+  of `7`); mixed weights or lower-weight eigenvalues dominate;
+- this supports `TRACE(d)` while confirming the naive rational-node
+  model is wrong.  More extension terms (especially `p=7,n=3`) are
+  needed to determine the full characteristic polynomial.
+
+## Refined weight/cancellation target (step 2)
+
+Empirical model: on `H_c^D(U_D,L)`, Frobenius eigenvalues have weights
+`<=D/2`, and the normalized trace `|S_D|/q^{D/2}` is bounded uniformly in
+`d` (observed max `2.57` in small cases).  The new target is:
+
+> **Weighted trace cancellation.** The trace of Frobenius on
+> `H_c^D(U_D,L)` satisfies `|Tr(Fr)| <= q^{D/2+o(d)}`, despite the rank
+> `C(d-2,D)`; equivalently the eigenvalue sum cancels at the Betti
+> scale, with the cancellation already visible over extensions as
+> geometric/rational ratios (`-3`, `-4`, or zero).
+
+This is stronger than a rational-fixed-node count (falsified) and weaker
+than bounding individual Betti numbers (false).  The experimental
+sequences above are the first quantitative weight data for it.
+
+## Remaining items (steps 3-5)
+
+**Step 3 (`D=4` finite verification).**  The `d=6,D=4` stratum count
+`(5,1)=2, (4,2)=2, (3,3)=2/2=1`, total `5=C(5,4)`, and prediction
+`h_c^4=5-4=1` remain verified numerically; explicit local
+reflection/sign matrices for these strata are still not constructed.
+This is the remaining finite verification for `D=4`.
+
+**Step 4 (decision).**  Extension traces support keeping `TRACE(d)` as
+the main FF target, with the weighted Frobenius cancellation formulation
+above.  The naive node/point-count proof is discarded; the next
+theoretical step is to compute the full Frobenius characteristic
+polynomial on the cluster/node cohomology and prove the trace bound.
+
+**Step 5 (fallback).**  If the weighted trace bound fails at larger
+`p,n`, fall back to analytic FF (Sawin/AP, affine-box Mu cancellation,
+residual 4515 fields), Z-side Twin Type II, AC2/OFF-CHAR, and
+growing-shift Goldbach, as documented in the corresponding notes.

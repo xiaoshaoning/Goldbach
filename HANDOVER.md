@@ -415,3 +415,5 @@ the folder to a local disk first, or run
    Larger trace scaling supports TRACE (normalized O(1) up to p2 d8); node-trace conjecture proposed; D4 reflection matrices open.
 
    Naive node-trace falsified at p=7,d=5,D=2; TRACE scaling still survives, needs mixed-weight Frobenius analysis.
+
+   Extension trace sequences computed; weighted Frobenius cancellation target formulated; D4 matrices open.
