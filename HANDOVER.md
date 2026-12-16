@@ -499,3 +499,5 @@ the folder to a local disk first, or run
    Farey-averaged twisted-mu moment probe matches diagonal 18/pi^4; BDHT target formulated.
 
    Farey error probe completed; offdiag reduces to parity-sensitive μ×μ correlations; route on hold.
+
+   Averaged-Chowla/Ramanujan weight analysis: absolute averaged Chowla short by Y/Q; weighted/4-point needed; route on hold.

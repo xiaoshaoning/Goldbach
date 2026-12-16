@@ -814,3 +814,5 @@ GROWING-Q MU + AC2 (latest): FFT probe Y20k primes q<=997 max/sqrtY=2.639 at q88
 FAREY MU MOMENT (latest): FFT probe Y20k Q<=400 A/(Q²Y)=0.182-.186 matches diagonal 18/pi^4=0.1848; offdiag tiny. Formulated BDHT/Farey large-sieve target Err<<Q²Y/log^A uniformly Q<=Y^theta'; no proof.
 
 FAREY ERROR PROBE (latest): A-D Err/D within few% (sign varies) for Y10k-40k Q<=Y^.48; large sieve only O(Q²Y) constant; Ramanujan expansion reduces to μ(n)μ(n+h) weighted sums (Chowla/parity). No log-saving proof; pivot away unless new idea.
+
+AVG CHOWLA / RAMANUJAN WEIGHTS (latest): w_Q max~2.6Q rms~.5Q mean~.35Q; averaged absolute Chowla gives Q Y^2/L^C vs target Q^2Y/L^A short by Y/Q~Y^.52; need weighted/second-moment (four-point) Chowla. Route blocked; pivot away.

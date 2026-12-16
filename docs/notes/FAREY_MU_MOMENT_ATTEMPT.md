@@ -117,3 +117,43 @@ dominance, but proving the required off-diagonal error appears to
 require a μ×μ Chowla/parity input (or stronger BDHT for μ).  We record
 this as an obstruction and pivot away from finite Farey tuning unless a
 new parity-breaking analytic idea is available.
+
+## Averaged-Chowla applicability and Ramanujan weight bounds (steps 1-4)
+
+**Step 1 (averaged two-point Chowla).**  The Farey error is
+\[
+  \mathrm{Err}(Q,Y)=\sum_{h\ne0} w_Q(h) C(h),\qquad
+  C(h)=\sum_{n\le Y}\mu(n)\mu(n+h),
+\]
+with Ramanujan weight `w_Q(h)=sum_{q=2..Q} c_q(h)`.
+Matomäki--Radziwiłł--Tao/Tao averaged Chowla gives bounds on
+`sum_{h<=H}|C(h)|` (qualitative/logarithmic, or with some rate).
+Even using the absolute bound with `sum_{h<=Y}|C(h)| <= Y^2/L^C` and
+`mean |w_Q| ~ Q/3`, one gets only `~ Q Y^2/L^C`, whereas the target is
+`Q^2 Y/L^A`.  Since `Q~Y^{0.48}`, the absolute bound loses an extra
+factor `Y/Q ~ Y^{0.52}`; no fixed logarithmic power `C` can absorb it.
+Averaged absolute Chowla therefore does not suffice; one needs
+cancellation between `w_Q(h)` and `C(h)` (or a second-moment/weighted
+Chowla estimate).
+
+**Step 2 (Ramanujan weights).**  `farey_ramanujan_weight_probe.py`
+computes for `Y=20000,Q=161`:
+- `max |w_Q(h)| = 419` at `h=18720`, `max/Q = 2.602`;
+- `rms |w_Q| = 80.29` (~0.50 Q), `mean |w_Q| = 55.79` (~0.35 Q).
+Thus the weights are of typical size `Q` (not polynomial in Q), and
+`max |w_Q| <= ~3Q` in this range.  The trivial triangle bound is
+`Err <= max|w| * sum|C| ~ Q Y^2/L^C`, again short of `Q^2Y/L^A` by
+`Y/Q`.
+
+**Step 3 (truncation/short intervals).**  Splitting `h` into short
+intervals does not change the dimensional shortfall: the absolute
+averaged-Chowla bound over any `h`-range is still `~#h * Y /L^C` times
+`w~Q`, while the required bound has an extra `1/Y`?  A Cauchy over `h`
+would need a second moment `sum |C(h)|^2` (four-point Möbius
+correlation), which is not available.  No proof obtained.
+
+**Step 4 (decision).**  The averaged-Chowla route to the Farey error is
+blocked by the weight-vs-error dimensional mismatch (`Y/Q` factor) and
+the need for a second-moment/parity-sensitive estimate.  Record this
+obstruction; pivot away from further Farey tuning unless a weighted
+averaged-Chowla / four-point correlation theorem becomes available.
