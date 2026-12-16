@@ -557,3 +557,5 @@ the folder to a local disk first, or run
    Applied invented Möbius incidence/exterior cohomology to AC2; exact Euler bookkeeping but huge Betti/no cross differential/no purity.
 
    Invented scaling cross-fiber differential for AC2; algebraically square-zero but degree+2/Euler chi/T truncation block compression.
+
+   Tried Koszul/regrading/relative/weighted operations on AC2 incidence complex; formal fixes only, analytic obstructions remain.
