@@ -401,3 +401,4 @@ the folder to a local disk first, or run
    D=2 horizontal monodromy identified with reduced Burau t=-1; invariant dims 1/0 by parity.
    Exterior-power Burau model for higher-D horizontal monodromy; invariants parity pattern.
    Actual U2 Betti formulas verified; pure Gassner invariants computed and compared.
+   Corrected W model dims match U2 Betti; caveat p2 vs p3 monodromy.

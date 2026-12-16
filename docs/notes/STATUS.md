@@ -713,3 +713,5 @@ EXTERIOR BURAU HIGHER-D MODEL (latest): ff_burau_exterior_probe.py invariants of
 
 ACTUAL U2 BETTI + PURE GASSNER (latest): ff_actual_R_betti_probe.py h_c2(U2)=C(d-2,2)+1_{d odd}, h_c3=1_{d odd}, d=3..8, Euler=C(d-2,2); exterior model matches even d, misses one odd invariant. ff_gassner_pure_probe.py pure P_m Gassner t=-1 invariants dim1 for V and Lambda2 (m3..6); differs from full B parity; actual U2 matches full braid.
 
+CORRECTED EXTERIOR MODEL (latest): ff_corrected_exterior_probe.py W=Lambda2(V) + inv line if d odd matches actual h_c2(U2) d3..8; W^{B_m} dim1 both parities. Caveat: V is p2 c1 monodromy, actual p3 c2 Gauss-Manin different; next compute p3 monodromy via codim3 strata.
+

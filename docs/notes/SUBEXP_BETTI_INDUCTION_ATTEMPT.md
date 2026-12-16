@@ -580,3 +580,28 @@ so the choice of monodromy subgroup (full braid vs pure braid) changes the
 horizontal invariant count by at most one.  The actual `U_2` Betti result
 matches the **full-braid** Burau parity, supporting that the geometric
 monodromy group is the full braid group, not the pure subgroup.
+
+
+## Representation-level correction and its caveat
+
+From the actual `U_2` Betti computation, the corrected model is
+\[
+  W = \Lambda^2 V\quad(d\text{ even}),\qquad
+  W = \Lambda^2 V \oplus \mathbf 1\quad(d\text{ odd}),
+\]
+with `V` the reduced Burau representation at `t=-1` of dimension `n=d-2`.
+`ff_corrected_exterior_probe.py` checks dimensions against the actual
+`U_2` Betti for `d=3..8` and computes full-braid invariants:
+- `d` even: `dim (Lambda^2 V)^{B_m}=1`, extra `0`, so `dim W^{B_m}=1`;
+- `d` odd: `dim (Lambda^2 V)^{B_m}=0`, extra `1`, so `dim W^{B_m}=1`.
+Hence the corrected model has a one-dimensional full-braid invariant
+space for **both parities** of `d`, unlike the uncorrected exterior
+model.
+
+**Caveat:** `V` is the `p_2` braid monodromy (varying `c_1`), while the
+actual `R^2 p_{3*} L` for `D=3` has Gauss-Manin monodromy as `c_2` varies.
+The two monodromy actions are different; the corrected `W` is a formal
+representation model on the fiber cohom vector space, not yet the
+geometric `p_3` Gauss-Manin representation.  The next genuine test is to
+compute the `p_3` monodromy directly (or its invariants) using the
+codimension-3 exceptional strata and Picard-Lefschetz transformations.
