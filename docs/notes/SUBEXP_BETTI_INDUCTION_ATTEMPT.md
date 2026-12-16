@@ -252,3 +252,32 @@ the partition types are a subset of partitions of `d`, hence at most
 collapse into `<=p(d)` multiplicity types; proving `VC(d)` still requires
 bounding the total vanishing-cycle Betti carried by each type uniformly in
 `D`, not just counting types.
+
+
+## Exact D=2 vanishing-cycle count
+
+The `D=2` discriminant curve can be parameterized by the double root `r`:
+\[
+  c_1(r)=-d r^{d-1}-\sum_{i=2}^{d-1} i c_i r^{i-1},\qquad
+  c_0(r)=-r^d-\sum_{i=2}^{d-1} c_i r^i-c_1(r)r .
+\]
+Symbolic checks (`ff_slice_vanishing_rank_probe.py`, `d=3..6`) give
+`deg c1=d-1`, `deg c0=d`, `deg c1'=d-2`.  The plane discriminant curve
+has degree `d` and arithmetic genus `(d-1)(d-2)/2`.  Its finite
+singularities for generic high coefficients are:
+- `d-2` ordinary cusps (where `c1'(r)=0`), each `delta=1`;
+- `(d-2)(d-3)/2` ordinary nodes (pairs of distinct double roots), each
+  `delta=1`, by the genus formula.
+
+Thus the total number of finite critical points is
+\[
+  (d-2)+\binom{d-2}{2}=\binom{d-1}{2}=O(d^2).
+\]
+At each cusp/node the local projection has a rank-one vanishing cycle for
+the Kummer sheaf (the two local branches collide), so the **exact total
+`D=2` vanishing-cycle rank is `C(d-1,2) = O(d^2)`**.  This is a genuine
+polynomial bound for `D=2` (stronger than the naive
+`O(d^2)*fiber-Betti` estimate) and provides a concrete base case for
+`VC(d)`.  The challenge for growing `D` is to generalize such a
+parameterization/stratum count where critical points involve higher
+clusters and multiple free coefficients.

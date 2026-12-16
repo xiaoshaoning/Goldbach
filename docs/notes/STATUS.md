@@ -693,3 +693,5 @@ VC D2 CRITICAL VALUES (latest): ff_slice_strata_probe.py: critical-value resulta
 
 D2 CRITICAL PARTITION STRATA (latest): ff_slice_partition_strata_probe.py over Fp p=13..23 classifies D=2 critical points by root-multiplicity partition: d3 (3); d4 (2,2),(3,1),(4); d5 (5),(3,1,1),(2,2,1). All singular partitions (part>=3 or two doubles); <=p(d) types support collapse picture, VC bound still open.
 
+D2 EXACT VANISHING RANK (latest): ff_slice_vanishing_rank_probe.py verifies parameterization deg c1=d-1,c0=d,c1'=d-2; cusps d-2 + nodes C(d-2,2) = C(d-1,2) finite critical points, rank1 each, total exact D=2 vanishing-cycle rank O(d^2); base case for VC.
+
