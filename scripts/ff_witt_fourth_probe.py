@@ -25,8 +25,11 @@ def main():
                 mx = float(np.max(np.abs(B)))
                 m4 = float(np.mean(B ** 4))
                 kurt = m4 / (rms ** 4) if rms else 0
+                tail = [int(np.sum(np.abs(B) > v * scale))
+                        for v in (1.0, 1.5, 2.0, 2.5)]
                 print(f"{L:2d} {d:2d} {mx/scale:12.3f} {rms/scale:11.3f} "
-                      f"{mx/rms if rms else 0:9.3f} {kurt:10.3f}")
+                      f"{mx/rms if rms else 0:9.3f} {kurt:10.3f} "
+                      f"tail(1,1.5,2,2.5)={tail}")
 
 
 if __name__ == "__main__":

@@ -675,3 +675,5 @@ ROUTE1 FURTHER ANALYSIS (latest): `ROUTE1_FURTHER_ANALYSIS.md` shows bounded-L a
 
 ROUTES1-4 FURTHER (latest): `ROUTES_1_4_FURTHER_ATTEMPTS.md`; refactored ff_witt_utils.py and added ff_witt_fourth_probe.py: p3 max/rms 1.22-2.25 kurtosis1.5-3.3, p5 1.12-2.18; finite random-flat evidence. Route1 uniform Betti open/needs new vanishing; Route3 S_d broken/rank1 monodromy no reduction; Route4 averaged transfer reduces to S2/Plancherel no new closure.
 
+L4/BETTI FURTHER (latest): `L4_AND_BETTI_ATTEMPTS.md`: fourth moment exact four-character/residue energy; finite probes Gaussian-like kurtosis1.5-3.3, small tails, no heavy peaks; fourth moment alone cannot give L∞; uniform Betti requires new Morse/Lefschetz/vanishing theorem; full Config_d/braid cohomology not uniformly bounded and coordinate slices non-generic.
+
