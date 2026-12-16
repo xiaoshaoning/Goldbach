@@ -952,3 +952,5 @@ AC2 DFT STRUCTURE (latest): F_a-A0 is DFT of A_s at discrete log t_a (prime q); 
 AC2 AUTOCORR TARGET (latest): exact DFT identity gives maxdev<=sqrt(sum_h|R_h|); finite q=29..53 T=25..100 bound tight (maxdev/bound~0.9-1.0), sum|R_h|/(phi^2T^2)<=1.29; new sufficient target sum|R_h|<<phi^2T^2log^C. Finite diagnostic only.
 
 AC2 AUTOCORR DECOMP (latest): sum|R_h| dominated by cross character pairs 78-93%, spread across lags (<=10 gives 33-64%); no row/local-lag reduction. Finite diagnostic only.
+
+AC2 AVG AUTOCORR (latest): Cauchy over q gives target sum_{q<=Q} S_q << Q^3 T^2 log^C; cached q=29..53 T<=100 S_avg_norm .29-1.37 and aggregate bound tight vs actual. Finite diagnostic only.

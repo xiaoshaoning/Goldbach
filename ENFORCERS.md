@@ -193,3 +193,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_dft_structure_probe.py` | DFT phase/autocorr structure q=43,47,53 T=100; Hermitian exact, L1/L2 random-like, phase coherence .54 at logx25 vs .04-.13 logx100 | finite diagnostic pass |
 | `scripts/ac2_autocorr_bound_probe.py` | autocorr DFT bound maxdev<=sqrt(sum|R_h|); cached q=29..53 T=25..100 maxdev/bound~0.9-1.0, sum|R_h|/(phi^2T^2)<=1.29 | finite diagnostic pass |
 | `scripts/ac2_autocorr_decomp.py` | autocorr diag/cross decomposition q=43,47,53 T=100; cross i!=j 78-93%, lags<=10 33-64% | finite diagnostic pass |
+| `scripts/ac2_avg_autocorr_probe.py` | averaged-over-moduli S_q probe q=29..53 T=25..100; S_avg_norm .29-1.37, agg bound matches maxdev within ~10-40% | finite diagnostic pass |

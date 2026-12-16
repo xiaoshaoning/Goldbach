@@ -637,3 +637,5 @@ the folder to a local disk first, or run
    Added autocorrelation/DFT maximal bound probe and target; bound tight and sumR_norm O(1).
 
    Decomposed autocorrelation bound: cross pairs dominate and lags spread; collective Type III core.
+
+   Added averaged-over-moduli autocorrelation probe/target; finite scaling O(1) and tight.
