@@ -529,3 +529,5 @@ the folder to a local disk first, or run
    AC2 q-averaged offdiag probe supports target; sum over q gives Q²Tlog^C; no proof.
 
    Added compiled Lean AC2RatioBound.lean formalizing ratio-character Cauchy bound.
+
+   Tried three closing routes for AC2 offdiag target; all blocked quantitatively.

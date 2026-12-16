@@ -552,3 +552,60 @@ prime-power variables remains parity-sensitive.  No proof obtained.
 **Next decision.**  `||K_off(q)||_F^2 << T^2 log^C(qT)` (pointwise or
 averaged) is the final clean AC2 sufficient target.  If no new
 four-prime/fourth-moment estimate appears, pause AC2 and pivot.
+
+## Three closing routes tried one by one
+
+### Route 1: complete-family fourth-moment difference
+Starting from
+\[
+  \|K_{\rm off}\|_F^2
+  =\varphi(q)^2\Bigl|\sum_r P_r(s)\overline{P_r(t)}\Bigr|^2
+   -\varphi(q)\sum_{mr\equiv ns(q)}
+     a_m(s)\overline{a_n(s)}a_r(t)\overline{a_s(t)},
+\]
+the diagonal/main terms (same residue / same character contributions) are
+algebraically identical and cancel in the difference only after expanding
+the smoother `a_n(t)`.  The remaining terms are four-prime products with
+the off-diagonal congruence pattern; standard fourth-moment bounds for
+complete families of Dirichlet L-functions control the total fourth moment
+of the family but do not isolate this difference (they include the
+same-character/diagonal piece that must be subtracted).  Applying the
+family fourth moment to both terms separately gives only
+`O(phi(q)^2 T^4 log^C)` before cancellation, losing both the required
+`T^2` and polynomial `phi` factors.  No proof of the difference bound was
+obtained; the exact missing estimate is a **subtracted** fourth moment
+with the same-character part removed.
+
+### Route 2: genuine `max_a` / dispersion with bilinear structure
+The dispersion method would require a bilinear identity for the
+prime-power residue sums `P_r(t)` so that `max_a` can be converted via a
+Cauchy/dispersion inequality into a double sum over shifts with a main
+diagonal.  The explicit-formula coefficients `a_n(t)` are localized near
+`log n≈t` and carry `Lambda(n)`, but the character twist/ratio produces
+a product congruence `mr==ns mod q`; no bilinear/Type I–II variable
+with independent summation lengths exists to apply dispersion.  This is
+the same parity barrier as before; no proof obtained.
+
+### Route 3: unconditional zero-pair repulsion at Lorentzian kernel
+Using only unconditionally known zero-counting in unit intervals
+(`N_chi(t+1)-N_chi(t) = O(log(qT))`):
+- each character has at most `O(log(qT))` zeros in a unit interval;
+- splitting `|gamma|,|gamma'|<=T` into unit boxes and using
+  `w(u)<=1/(1+u^2)`, the box convolution gives
+  \[
+    |K_{ij}| \lesssim T\,(\log(qT))^2
+  \]
+  for every pair `i,j` (including `i!=j`);
+- summing squares over `phi(q)^2` character pairs gives
+  \[
+    \|K_{\rm off}\|_F^2 \lesssim \varphi(q)^2 T^2 \log^4(qT),
+  \]
+  missing the target `T^2 log^C(qT)` by a factor `phi(q)^2`.
+This crude zero-counting/repulsion bound cannot close the target.  Stronger
+repulsion (Montgomery-type pair correlation, compact-support kernel, or
+family orthogonality) is essential; no unconditional proof exists.
+
+**Outcome.** All three closing routes fail quantitatively at the same
+places: subtracted complete-family fourth moments lose `T`/`phi` factors,
+dispersion lacks a bilinear variable, and zero-pair repulsion is far too
+crude by `phi(q)^2`.  The AC2 target remains open and is paused.
