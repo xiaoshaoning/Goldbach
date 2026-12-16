@@ -108,3 +108,5 @@ root), with analytic hypotheses `||K_off||` and the zero-pair character
 interpretation remaining external.
 
 - `lean/Goldbach/AC2RatioBound.lean`: `ac2_deviation_normSq_le_sum` verifies deterministic `normSq(F a - A0) <= sum_b normSq(F b - A0)` (second-moment-to-max step); the arithmetic bound on the summed second moment is an external condition.
+
+- `lean/Goldbach/AC2RatioBound.lean`: `ac2_ratio_l1_bound` verifies deterministic `norm(sum z_s A_s) <= sum norm(A_s)` for unit character values; the bound on L1 is an external condition.

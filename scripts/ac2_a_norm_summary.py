@@ -30,11 +30,12 @@ def main():
     with open(args.cache, 'rb') as fh:
         cache = pickle.load(fh)
     groups = {q: DirichletGroup(q) for q in args.qs}
-    print("T logx avgE_norm maxE_norm avgMax_norm maxMax_norm")
+    print("T logx avgE_norm maxE_norm avgL1_norm maxL1_norm avgMax_norm maxMax_norm")
     for T in args.Tcuts:
         for logx in args.logxs:
             En = []
             Mx = []
+            L1s = []
             for q in args.qs:
                 key = (q, float(args.Tmax), float(args.step), int(args.dps))
                 if key not in cache:
@@ -52,8 +53,16 @@ def main():
                 dev2 = float(np.mean(np.abs(F - A0) ** 2))
                 En.append(dev2 / (n * T * T))
                 Mx.append(float(np.max(np.abs(F))) / (n * T))
+                L1 = 0.0
+                for s in range(1, n):
+                    A = 0j
+                    for i in range(n):
+                        A += K[i, (i + s) % n]
+                    L1 += abs(A)
+                L1s.append(L1 / (n * T))
             print(f"{T:4.0f} {logx:4.0f} {np.mean(En):8.4f} "
-                  f"{np.max(En):8.4f} {np.mean(Mx):10.4f} "
+                  f"{np.max(En):8.4f} {np.mean(L1s):8.4f} "
+                  f"{np.max(L1s):8.4f} {np.mean(Mx):10.4f} "
                   f"{np.max(Mx):10.4f}")
 
 

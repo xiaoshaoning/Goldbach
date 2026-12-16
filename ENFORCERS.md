@@ -188,3 +188,5 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_moment_tail_probe.py` | cached q=29..53 T=100 high moments r<=6; logx25 outliers m4 up to8.41, m12 1e6, maxdev/RMS up to4.40; no Gaussian tail | finite diagnostic pass |
 | `scripts/ac2_outlier_probe.py` | outlier residue decomposition q=43,47,53 T=100 logx25/100; top5 char-pair <10% D, shift phase alignment dominant, nearby zero pairs carry most |D| | finite diagnostic pass |
 | `scripts/ac2_phase_envelope_probe.py` | dense-logx envelope q=43,47,53 T=100; logx5 coherent max 2.4-2.57/L1~3; logx>=10 max<=2.28, maxdev/L1<=0.79 | finite diagnostic pass |
+| `scripts/ac2_a_norm_summary.py` | now reports L1_norm too; q=29..53 T=25..100 L1/(phiT) decreases 2.0-2.1->1.06-1.25, <=sqrt(E_norm) | finite diagnostic pass |
+| `lean/Goldbach/AC2RatioBound.lean` | added deterministic triangle bound `ac2_ratio_l1_bound` | lake env lean exits 0 |

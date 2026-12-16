@@ -137,4 +137,25 @@ theorem ac2_deviation_normSq_le_sum
     (fun b _ => Complex.normSq_nonneg (F b - A0))
     (Finset.mem_univ a)
 
+
+/-- Fourier l1 triangle bound: if character values `z s` have unit norm, then
+the nonprincipal ratio-character sum is bounded by the l1 norm of `A`.
+This is the deterministic step behind `max_a |F_a| <= sum_s |A_s|`. -/
+theorem ac2_ratio_l1_bound
+    {N : ℕ} (A z : Fin N → ℂ)
+    (hz : ∀ s, ‖z s‖ = 1) :
+    ‖∑ s : Fin N, z s * A s‖
+      ≤ ∑ s : Fin N, ‖A s‖ := by
+  calc
+    ‖∑ s : Fin N, z s * A s‖
+        ≤ ∑ s : Fin N, ‖z s * A s‖ := norm_sum_le _ _
+    _ = ∑ s : Fin N, ‖z s‖ * ‖A s‖ := by
+          apply Finset.sum_congr rfl
+          intro s _
+          rw [norm_mul]
+    _ = ∑ s : Fin N, ‖A s‖ := by
+          apply Finset.sum_congr rfl
+          intro s _
+          rw [hz s, one_mul]
+
 end Goldbach

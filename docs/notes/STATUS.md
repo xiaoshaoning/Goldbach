@@ -944,3 +944,5 @@ AC2 MOMENT TAIL (latest): high moments up to r=6; logx25 heavy-tailed outliers (
 AC2 OUTLIER PROBE (latest): worst residue decomposes collectively: top5 character pairs <10% D, many ratio shifts align in phase, |gamma-delta|<=2 carries most D; no sparse outlier; A0=sum Kii correction recorded. Finite diagnostic only.
 
 AC2 PHASE ENVELOPE (latest): dense logx q43,47,53 T100; logx5 coherent regime max~2.57, logx>=10 max<=2.28, maxdev/L1<=0.79, no fixed outlier residue; spikes at specific logx; L1 target possible but hard. Finite diagnostic only.
+
+AC2 L1 TARGET (latest): deterministic maxdev<=L1=sum|A_s| Lean-verified (ac2_ratio_l1_bound); cached L1_norm decreases 2.1->1.06-1.25 with T=25->100, maxdev/L1<=0.79; l1 target sufficient but loses phase cancellation. Finite diagnostic only.
