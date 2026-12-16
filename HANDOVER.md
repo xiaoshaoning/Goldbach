@@ -349,3 +349,4 @@ the folder to a local disk first, or run
    Added GALOIS_GROUP_ACTION_INVESTIGATION.md: Galois/SGA analysis of remaining gaps; no proof, explains missing Frobenius/purity/mu trace.
    Added FF_GALOIS_IMPROVEMENTS.md: Galois already fully used; potential exact Betti/gcd overlap route open, other FF gaps not solved by Frobenius alone.
    Added GaloisResults.lean verifying Galois/overlap arithmetic; full paper section updated.
+   Added TENSOR_FROBENIUS_CANDIDATES.md: no single Frobenius candidate closes gaps; candidate roles assessed.

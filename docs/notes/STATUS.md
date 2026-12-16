@@ -602,3 +602,5 @@ FF-GALOIS IMPROVEMENT NOTE (latest): `FF_GALOIS_IMPROVEMENTS.md` analyzes whethe
 
 GALOIS LEAN PASS (latest): added `lean/Goldbach/GaloisResults.lean` (abelian conjugacy trivial; worst-case R=112, E1<=37/38, E2<=75/38; gcd saving 29/100 -> R=100.98; rational threshold 75353 check). Compiled; README/ENFORCERS/full paper Lean section updated.
 
+TENSOR-FROBENIUS CANDIDATES (latest): `TENSOR_FROBENIUS_CANDIDATES.md` classifies Frobenius roles in tensor geometry (local Fermat x->x^p, auxiliary Dwork q-power, Galois class sigma_a) and tests candidates over Z: fixed-q cyclotomic sigma_a exact but growing compositum exponential/singleton classes; Adams/complex conj/Hecke/T_p/tensor-square each insufficient; no finite trace object for mu or additive Goldbach.
+
