@@ -784,3 +784,5 @@ AVERAGED S2 CHARACTER ROUTE (latest): new note AVERAGED_S2_CHARACTER_ATTEMPT.md 
 TCHAR PROBE (latest): ff_tchar_probe.py p3 n3-5, p5 n3-4: max|C_k(chi)|/q^{n/2}<=1.316 O1; |T_F|/q^{(n-e)/2}<=0.4; diag/cross split shows strong cross cancellation (e.g. diag32.4 cross-31.4). Supports TChar+cross; proof still open; twin slicing/fallback next.
 
 TCHAR EXTENDED + ATTEMPTS (latest): p3 n6/7,e3 max ratios2.455/2.532; p5 n5,e2 1.645; still moderate, cross large negative. Twisted Vaughan leads same twisted bilinear obstruction; cross needs Kuznetsov; twin y=x+h still m1=e; pivot options listed. No proof.
+
+TCHAR N8-N9 + STEPS (latest): p3 n8/9 e3 max ratios2.020/3.136, |T_F|0.513/1.593; still polynomial/moderate. Twisted L/Rankin-Selberg lacks FF shifted-convolution input; cross target exact, needs Kuznetsov with fixed phase; pivot options listed. No proof.

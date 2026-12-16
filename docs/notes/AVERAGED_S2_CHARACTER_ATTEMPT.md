@@ -190,3 +190,58 @@ If `TChar`/cross stall, pivot to:
 - fixed-`q` residual fields (new argument needed);
 - or return to twin analytic slicing only with a genuinely new
   character/Fourier treatment of the progression.
+
+## Extended TChar scaling to n=9 (step 1)
+
+`ff_tchar_probe.py` now includes:
+- `p=3,n=8,e=3`: `max|C|/q^{n/2}=2.020`, `|T_F|=0.513 q^{(n-e)/2}`,
+  `diag=464.077`, `cross=-400.077`;
+- `p=3,n=9,e=3`: `max|C|/q^{n/2}=3.136`, `|T_F|=1.593 q^{(n-e)/2}`,
+  `diag=2368.731`, `cross=-519.731`.
+The max character coefficient ratio is growing slowly (`2.02 -> 3.14`)
+rather than exploding exponentially; this remains compatible with
+`q^{n/2+o(n)}` (a polynomial/log factor is allowed).  `|T_F|` also stays
+within a small factor of `q^{(n-e)/2}`.  Cross terms are large negative
+at n=9 (`-519` against `2369` diagonal), underscoring the need for
+cross-character cancellation.
+
+## Twisted L-function / Rankin--Selberg attempt (step 2)
+
+`C_k(chi)=sum_x chi(x) Lambda(x) mu(F-x)` is a shifted convolution of a
+Dirichlet-twisted von Mangoldt sequence and Möbius.  Function-field
+L-functions satisfy RH, but RH controls individual L-function zeros, not
+the shifted convolution with `mu(F-x)` and a conductor `deg k~n/2`.
+Analogous integer literature (`TWISTED_MU_LITERATURE.md`) shows even
+under GRH the uniform twisted/mu square-root scale is unavailable:
+Davenport gives only `N/L^A`, Zhang/Baker--Harman have `q^{1/2}` losses,
+and GRH does not provide uniform AP square-root bounds.  No new
+Rankin--Selberg/Kuznetsov identity for this FF shifted convolution was
+found.
+
+## Exact cross-character large-sieve target (step 3)
+
+The desired cross estimate is
+\[
+  \sum_{\deg k=e}\frac{1}{\phi(k)^2}
+  \sum_{\chi\ne\psi\bmod k}\bar\chi(F)\psi(F)
+  C_k(\chi)\overline{C_k(\psi)}
+  \ll q^{n+o(n)}.
+\]
+Equivalently, `S2 - diag_char << q^{n+o(n)}`.  The finite single-`k`
+data show cross terms of comparable size to diagonal with sign changes;
+no pointwise Cauchy bound can control them.  A function-field
+Kuznetsov/Petersson formula for characters with the fixed phase
+`bar chi(F) psi(F)` is the missing dual object.  Summing over all
+squarefree `k` of degree `e` in small finite fields would be the next
+finite check of this inequality, but no proof is available.
+
+## Decision point and fallback (steps 4-5)
+
+`TChar`/cross remain plausible but unproved.  If the next focused attempt
+does not produce a twisted-bilinear/Weil bound or a cross-character
+large-sieve identity, pivot to independent fronts:
+- Z-side Twin Type II weighted LWW/QY operator (`km-dl=h`, mu weights);
+- AC2/OFF-CHAR pair correlation with sharp `T`;
+- fixed-`q` residual 4515 fields (new idea required);
+- twin analytic slicing only with a genuinely new Fourier/character
+  treatment of the AP congruence.
