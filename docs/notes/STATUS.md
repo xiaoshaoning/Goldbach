@@ -629,3 +629,5 @@ INVENTED COHOMOLOGY EXPANDED (latest): both `cohomology_theories.tex/pdf` (13pp)
 
 FF INVENTED COHOMOLOGY ADDED (latest): added detailed section on invented function-field Mobius incidence cohomology over F_q[t] in both cohomology_theories (15pp) and goldbach_full (30pp): chain complex C_•(Q)=⊕_h C~_•(Δ(P_{Q-h})), Euler trace, Stickelberger map to discriminant Kummer sheaf H_c^*(U,L), divisor switching/affine fibration recursion; t-adic/reciprocal reduction G=H×U, function B(R')=Σ_{s∈H}a_d(sR'), Witt-vector/Artin-Schreier-Witt characters mod t^L, L-functions c_d(Λ)=[z^d]1/L(z,Λ), Plancherel/per-character binomial bound, missing uniform growing-conductor average; UABS target and finite probes.
 
+FF INVENTED LEAN PASS (latest): added `lean/Goldbach/FFInventedCohomology.lean` verifying finite abelian-group MulChar orthogonality, pair orthogonality, Fourier inversion, and scalar-line sum definition/identity for the invented FF/Witt-character layer; papers/README/ENFORCERS updated.
+

@@ -80,3 +80,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `lean/Goldbach/GaloisResults.lean` | Lean 4.36 abelian conjugacy obstruction and rational arithmetic for exact-degree/gcd overlap route (`R=112`, gcd saving `29/100` gives `R=100.98`, threshold check) | `lake env lean` exits 0 |
 | `lean/Goldbach/CohomologyFrobenius.lean` | Lean 4.36 twisted Euler-product/crosscut, twisted shift eigenvalue, `D T_p = p T_p D`, and `T_p^2=0` squarefree exterior identities | `lake env lean` exits 0 |
 | `lean/Goldbach/FullClaims.lean` | Lean 4.36 rational-arithmetic claims for `R=112`, required gcd `29/100`, `R=101` insufficient / `R=100.98` sufficient | `lake env lean` exits 0 |
+| `lean/Goldbach/FFInventedCohomology.lean` | Lean 4.36 multiplicative-character orthogonality and Fourier inversion on finite abelian groups; scalar-line sum identity for invented FF/Witt layer | `lake env lean` exits 0 |

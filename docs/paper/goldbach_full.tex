@@ -1381,6 +1381,11 @@ exterior algebra identities:
 finite twisted Euler-product/crosscut identity, the twisted shift eigenvalue
 relation, $D T_p=pT_pD$, and $T_p^2=0$ in the squarefree sector.
 
+\texttt{lean/Goldbach/FFInventedCohomology.lean} verifies the finite-group
+character orthogonality, Fourier inversion, and scalar-line identities used
+in the Witt-character layer of the invented function-field incidence
+cohomology.
+
 \texttt{lean/Goldbach/FullClaims.lean} records the rational-arithmetic
 implications in the exact-degree/gcd discussion: the normalized sum
 $37/38+75/38=56/19$ divided by $1/38$ gives $112$; a bound $R\le5049/50$
@@ -1413,6 +1418,7 @@ lake env lean lean/Goldbach/Arguments.lean
 lake env lean lean/Goldbach/GaloisResults.lean
 lake env lean lean/Goldbach/CohomologyFrobenius.lean
 lake env lean lean/Goldbach/FullClaims.lean
+lake env lean lean/Goldbach/FFInventedCohomology.lean
 \end{verbatim}
 All three files compile with exit code 0. The remote-URL notices printed
 by Lake are non-fatal dependency configuration warnings.

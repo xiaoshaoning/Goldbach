@@ -48,6 +48,9 @@ Research repository by **Shaoning Xiao** (<xiaoshaoning@foxmail.com>).
     the squarefree exterior sector.
   - `FullClaims.lean` — rational threshold/gcd implications and exact-degree
     `R` arithmetic.
+  - `FFInventedCohomology.lean` — finite abelian group multiplicative-character
+    orthogonality, Fourier inversion, and scalar-line sum identities for the
+    invented FF incidence/Witt-character layer.
 - `data/` — generated numerical data (git-ignored in the public snapshot;
   regenerate with the scripts).
 - `refs/` — third-party source papers/texts used during research (not
@@ -85,6 +88,7 @@ lake env lean D:/math/Goldbach/lean/Goldbach/Arguments.lean
 lake env lean D:/math/Goldbach/lean/Goldbach/GaloisResults.lean
 lake env lean D:/math/Goldbach/lean/Goldbach/CohomologyFrobenius.lean
 lake env lean D:/math/Goldbach/lean/Goldbach/FullClaims.lean
+lake env lean D:/math/Goldbach/lean/Goldbach/FFInventedCohomology.lean
 ```
 
 ## Verification status
