@@ -99,3 +99,35 @@ with the fixed phase `F` is required.
   `(TChar)` + `(Cross)` ⇒ `S2≪q^{n+o(n)}`, sharper than the original
   pointwise Lemma BC but still requiring a genuinely new twisted
   large-sieve/Kuznetsov input.
+
+## Finite-field TChar probe (`scripts/ff_tchar_probe.py`)
+
+For `F=t^n+t^{n-1}+1`, irreducible `k` of degree `e≈n/2`, we computed
+all characters of the cyclic group `(F_p[t]/k)^\times`, the Fourier
+coefficients `C_k(chi)`, and `T_F(k)=weights[log(F mod k)]`:
+- max `|C_k(chi)|/p^{n/2}`: `0.192, 1.222, 1.316` for
+  `p=3,n=3,4,5`; `0.358, 1.105` for `p=5,n=3,4`;
+- `|T_F(k)|/p^{(n-e)/2}`: `0.333, 0.333, 0.192` (p=3) and
+  `0.400, 0.400` (p=5).
+
+Thus finite data are consistent with `TChar` (`max |C| = O(q^{n/2})`,
+ratios of order 1) and with the required fixed-residue scale
+`q^{(n-e)/2}`.  The character-diagonal/cross split shows strong
+cross-character cancellation in several cases (`diag` vs `cross`
+e.g. `32.375` vs `-31.375` at `p=3,n=5,e=2`), confirming that cross
+cancellation is essential and empirically present.
+
+## Status / next attempt
+
+The character route is now split cleanly:
+1. prove the twisted correlation bound `TChar` (`C_k(chi)≤q^{n/2+o}`);
+2. prove the cross-character large-sieve/Kuznetsov cancellation.
+Neither is proved.  The finite probe supports both but also shows
+cross terms can be large positive/negative (`diag=32.375,
+cross=-31.375`), so a trivial Cauchy bound cannot work; genuine phase
+cancellation over `chi ≠ psi` is required.
+
+If this route stalls, fall back to the twin two-form slicing variant
+(remove SS22 Thm 4.5 `epsilon,delta<1/alpha0` via fixed-`h` change of
+variables) or to the independent Z-side Twin Type II / AC2 / residual
+fixed-`q` problems.

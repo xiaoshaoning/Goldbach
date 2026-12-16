@@ -780,3 +780,5 @@ PAPER/ENFORCER SYNC + TWIN LIMIT (latest): papers/PDFs updated 212000->211540 wi
 GCD-SAVING ATTACK (latest): ff_gcd_saving_probe.py at n190 worst ratios requires gcd degree>=55.1; random F3 gcd degrees avg3.05 max14 min0 => no uniform 0.29n gcd saving; residual4515 not removable by pointwise common-factor degree bookkeeping.
 
 AVERAGED S2 CHARACTER ROUTE (latest): new note AVERAGED_S2_CHARACTER_ATTEMPT.md derives exact Dirichlet-character expansion; T_F(k) char sum; diagonal controlled by TChar |C_k(chi)|<=q^{n/2+o}; cross needs Kuznetsov/large-sieve cancellation. Twisted Lambda x mu correlation not covered by SS22; no proof. Clean two-part target.
+
+TCHAR PROBE (latest): ff_tchar_probe.py p3 n3-5, p5 n3-4: max|C_k(chi)|/q^{n/2}<=1.316 O1; |T_F|/q^{(n-e)/2}<=0.4; diag/cross split shows strong cross cancellation (e.g. diag32.4 cross-31.4). Supports TChar+cross; proof still open; twin slicing/fallback next.
