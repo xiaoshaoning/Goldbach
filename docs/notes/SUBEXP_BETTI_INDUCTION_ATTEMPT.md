@@ -1097,3 +1097,44 @@ theorem.
 **Step 5 (fallback).**  If full cohom-degree computation shows
 Betti-scale/extension growth, revert to analytic FF routes, Z-side Twin
 Type II, AC2/OFF-CHAR, or growing-shift Goldbach as documented.
+
+## Longer p=3 extension traces and Betti-degree ambiguity (steps 1-2)
+
+`ff_trace_extensions_generic_probe.py` extends `d=5,D=2` traces to
+`n=1..5` over `F_{3^n}`:
+- sparse `Q=t^5`: `3, -9, 27, -81, 243 = 3*(-3)^{n-1}`
+  (geometric ratio `-3`; the special sparse curve is degenerate/reducible,
+  so this does not determine the generic Betti number);
+- generic `Q=t^5+t^4`: `5, 5, -19, -115, 725`.
+The generic sequence does **not** satisfy an order-2 recurrence; its
+minimal recurrence order (hence total Betti/cohom-degree structure)
+requires at least `n=6`, which needs the C/Sage speedup.  Thus the
+topological question `(h_c^2,h_c^3)=(3,0)` vs `(4,1)` for generic
+`d=5` remains unresolved by the current 5 terms.
+
+## Topological clarification attempted (step 1)
+
+For `U_2` of dimension 2, compact-support cohom can a priori lie in
+degrees `2` and `3` only (`H_c^4=H^0(U_2,L^\vee)^\vee=0`).  Euler
+characteristic gives `h_c^2-h_c^3=3` for generic `d=5`.  The Leray
+calculation for `p_2` is complicated by special fibers where the local
+monodromy at a double root becomes trivial: for `d=3` the cusp fiber has
+monodromy `+1` and contributes an `H_c^2` stalk term, so the naive
+middle-extension argument that set `h_c^3=0` was incomplete.  Resolving
+`h_c^3` requires either the full perverse/vanishing-cycle stalk
+calculation or the recurrence degree from enough extension traces.
+
+## Steps 3-5 status (this pass)
+
+**Step 3 (`D=4` matrices).**  Still not constructed; `D=4,d=6` numerical
+count/prediction remains.
+
+**Step 4 (weighted trace decision).**  Base-field traces remain
+`O(1)`, but extension-`n` behavior shows the cohom-rank/degree model is
+not settled; the `p=7` cubic truncation and the generic `p=3` sequence
+(not order 2) are warnings.  Need `n=6` extension term and/or rigorous
+perverse computation before claiming a weighted trace theorem.
+
+**Step 5 (fallback).**  If the full cohom/degree computation confirms
+Betti-scale extension growth, revert to analytic FF routes, Z-side Twin
+Type II, AC2/OFF-CHAR, or growing-shift Goldbach.

@@ -423,3 +423,5 @@ the folder to a local disk first, or run
    p7 n3 S2=57 via C, mixed-weight char poly; generic Q traces computed; weighted trace supported; D4 matrices remain open.
 
    Prime scan O1; D3 extensions grow with n and p7 degree truncation invalid => recompute cohom degrees before weight claims.
+
+   p3 n1..5 sparse/generic traces computed; generic not order2; Betti degree ambiguity unresolved.
