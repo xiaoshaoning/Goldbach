@@ -860,3 +860,5 @@ AC2 SELBERG SIEVE ATTEMPT (latest): upper-bound sieve not excluded by parity (up
 AC2 LARGE-SIEVE EXPLICIT COEFFS (latest): a_n L2~Tlogx; additive large sieve sum_r|P_r|²<=(x/(qT)+1)Tlogx; total fourth term phi² product loses phi²; small q crude absorbable, middle q fails; need subtracted large-sieve fourth moment. No proof.
 
 AC2 SEVEN UPPER METHODS (latest): BDHT fixed q mismatch/phi²; CI/Young no AFE short window; Motohashi/DI no Kloosterman inverse; shifted conv no spectral kernel; Selberg positive count loses oscillation; frame bound (trK)²~phi²T²; function-field geometric works but no transfer. All fail; AC2 open.
+
+AC2 EIGHT HISTORICAL FAMILIES (latest): circle method bilinear phase no decoupling; d4 shifted conv open; BFI no Kloosterman inverse; sieve loses oscillation; averaged Chowla short Y/Q; spectral no AFE/Kloosterman and level loss; function-field geometric works but no transfer; random matrix heuristic. No proof.

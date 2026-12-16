@@ -949,3 +949,63 @@ congruences.  No transfer to AC2 over `Z`.
 **Outcome.** All seven upper-bound methods fail at the same place: none
 isolates the subtracted short-window four-prime product-congruence energy
 at scale `T^2log^C(qT)`.  AC2 `K_off` remains an open target.
+
+## Eight historical families for the four-prime product-congruence energy tried one by one
+
+### 1. Circle method / Hardy--Littlewood / Vinogradov mean value
+Major arcs give the singular series.  Minor arcs for the product phase
+`e(hmr/q)` have a bilinear phase with nonzero mixed Hessian, so the
+standard circle-method minor-arc treatment reduces to bilinear
+prime-pair sums.  Vinogradov mean-value/decoupling bounds apply to
+one-variable polynomial phases, not to the product phase with two
+independent prime variables; no decoupling gain.  Major/minor split does
+not close the term.
+
+### 2. Shifted convolution of divisor functions (binary/higher d_k)
+Binary additive divisor `sum d(n)d(n+h)` is known via Estermann/Ingham/
+Deshouillers--Iwaniec/Motohashi spectral methods.  Higher `d_4` shifted
+correlations and prime/Λ-weighted analogues are mostly open; their known
+methods require Kloosterman/spectral expansions absent from the product
+congruence.  No proof.
+
+### 3. Dispersion / bilinear Kloosterman (BFI, Fouvry--Iwaniec, Zhang)
+BFI-type dispersion needs either an independent bilinear variable or a
+Kloosterman phase `a+a^{-1}`; the product phase `e(hmr/q)` lacks the
+inverse and the prime-power variables are coupled symmetrically.  No
+proof.
+
+### 4. Selberg sieve / GPY / Maynard / Chen
+Selberg upper-bound sieve loses the oscillatory zero-pair cancellation;
+GPY/Maynard multidimensional weights and Chen almost-prime weights break
+parity only for lower-bound/bounded-gap problems, not this subtracted
+fourth-moment energy.  No proof.
+
+### 5. Averaged multiplicative correlations / Chowla
+Tao/MRT/Frantzikinakis--Host give averaged/logarithmic two-point Chowla
+and related higher correlations.  For our Farey/product-congruence
+version, averaged absolute Chowla is short by `Y/Q~Y^{0.52}`; the
+short-window four-prime energy needs weighted/four-point cancellation,
+not available.  No proof.
+
+### 6. Spectral/automorphic fourth moments
+Conrey--Iwaniec/Young fourth moments use AFE and character orthogonality;
+Motohashi/Deshouillers--Iwaniec use Kloosterman/Kuznetsov.  Neither
+applies to the short-window zero-pair kernel/product phase; level-aspect
+Kuznetsov loses positive powers of `q`.  No proof.
+
+### 7. Function-field geometric fourth moment
+Over `F_q[t]`, Deligne/Katz--Laumon/Sawin--Shusterman compute the
+subtracted fourth moment via étale cohomology/Weil bounds (primitive
+cohomology bounded by Bezout/Weil).  This is a true proven analogue, but
+there is no finite-field Frobenius trace for integer `Lambda`/`Mu`
+weights, so it does not transfer.  No Z-side proof.
+
+### 8. Random-matrix / GUE / CFKRS predictions
+Montgomery/GUE/Keating--Snaith/CFKRS predict the size and repulsion
+constants of fourth-moment/off-diagonal correlations.  They give
+heuristics and exact moment conjectures, not unconditional arithmetic
+upper bounds for fixed-modulus Λ-weighted product congruences.  No proof.
+
+**Outcome.** All eight families fail at the same four-prime
+product-congruence/parity term; the only proven geometric analogue is
+function-field cohomology, unavailable for integer Λ/μ.
