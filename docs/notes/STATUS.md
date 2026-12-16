@@ -1010,3 +1010,5 @@ AC2 ZERO DENSITY (latest): cached q29..53 T100 max2 zeros per unit interval (avg
 AC2 PROOF ARCHITECTURE (latest): consolidated deterministic reductions, RMS+MAX targets, R1(Dcross)/R2(Cq/E~D)/R3(Gaussian max) remaining conjectures; no proof yet.
 
 AC2 FOURIER L2 BOUND (latest): positive int w |C_s|² bound is 44-86x E, too lossy; signed xi cancellation essential. Finite diagnostic only.
+
+AC2 BERNSTEIN SHELL (latest): local window bound max/(b*local)<=3.01 supported; short-L average ~10x Ddiag and spikes up to235x Ddiag; long-L equidistribution needed. Finite diagnostic only.

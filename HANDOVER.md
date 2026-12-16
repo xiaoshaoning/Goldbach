@@ -695,3 +695,5 @@ the folder to a local disk first, or run
    Added AC2_PROOF_ARCHITECTURE.md consolidating reductions and remaining R1-R3.
 
    Negative result: positive L2-in-xi bound loses factor 44-86.
+
+   Local Bernstein shell probe; promising local bound but short-L coherence huge.
