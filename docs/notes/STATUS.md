@@ -709,3 +709,5 @@ TRACE CANCELLATION MODEL (latest): alternating sign (-1)^{D-j} across codim-j st
 
 HORIZONTAL MONODROMY D2 (latest): ff_burau_monodromy_probe.py: monodromy on H_c^1(U_1,L) is reduced Burau t=-1; common invariants/coinvariants dim1 for m=d-1 even (d odd), 0 for m odd (d even), m=2..8. Horizontal invariant term <=1 for D=2; top-slice vanishing also needs exceptional terms.
 
+EXTERIOR BURAU HIGHER-D MODEL (latest): ff_burau_exterior_probe.py invariants of Lambda^k reduced Burau t=-1 =1 if n-k even (n=d-2) else0; D=k+1 predicts horizontal invariant term <=1. Model conjectural (actual higher Gassner may differ); top-slice vanishing still needs cancellation with exceptional/local terms.
+
