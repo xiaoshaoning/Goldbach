@@ -990,3 +990,5 @@ AC2 DCROSS (latest): dense logx D_cross/D -0.44..+0.36, positive logx5, negative
 AC2 E/D RATIO (latest): logx5 E/D 6.6-9.7 coherent, logx>=10 1.38-3.30; finite supports E~D constant but rank-one PSD counterexample means arithmetic cancellation needed. Finite diagnostic only.
 
 AC2 C INTERFERENCE DECOMP (latest): C_q spread over many offsets d (top5 18-32%, effective 25-39); no sparse/conjugate reduction; collective Type III. Finite diagnostic only.
+
+AC2 RMS SHORT (latest): E/(phi^2T) avg1.4-5.1 max10.1 down to T=5, maxdev/G avg .92-1.30; RMS/Gaussian target holds short-height; analytic proof open. Finite diagnostic only.

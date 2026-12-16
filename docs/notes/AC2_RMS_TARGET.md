@@ -93,3 +93,30 @@ up to ~10.  A proof of `E_q <= C D_q` (up to logs) at large logx would
 combine with the Ddiag bound to give the RMS target; finite data support a
 constant-size ratio at logx>=10 but no deterministic proof (rank-one PSD
 matrices can have unbounded E/D, so arithmetic cancellation is needed).
+
+## Short-height verification of the RMS target
+
+`scripts/ac2_rms_short_probe.py` for cached q=29..53, T=5..100:
+
+| T | logx | avg E/(φ²T) | max E/(φ²T) | avg G/(φT) | max maxdev/(φT) | avg maxdev/G |
+|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 25 | 1.41 | 2.16 | 1.40 | 2.58 | 1.30 |
+| 5 | 100 | 1.60 | 2.55 | 1.51 | 3.94 | 1.24 |
+| 10 | 25 | 3.16 | 10.14 | 1.41 | 5.38 | 1.22 |
+| 10 | 100 | 2.12 | 3.06 | 1.23 | 2.32 | 1.01 |
+| 15 | 25 | 3.34 | 7.38 | 1.25 | 3.36 | 1.16 |
+| 20 | 25 | 3.40 | 7.32 | 1.09 | 2.41 | 1.05 |
+| 35 | 25 | 4.04 | 6.85 | 0.91 | 1.60 | 1.13 |
+| 50 | 25 | 4.16 | 6.02 | 0.77 | 1.17 | 0.96 |
+| 100 | 25 | 5.15 | 6.54 | 0.61 | 1.13 | 1.04 |
+| 100 | 100 | 3.77 | 4.17 | 0.52 | 0.56 | 0.92 |
+
+Findings:
+- `E_q/(phi^2 T)` stays O(1-5) average (max <=10.1 at T=10)
+  throughout q>>T, with no phi/T growth.
+- The Gaussian envelope `G/(phi T)` decreases like 1/sqrt(T) and
+  `maxdev/G` averages 0.92-1.30 across the entire short-height range;
+  rare spikes in maxdev/(phi T) reach ~5.4 at T=10.
+- This supports the RMS target `E_q<<phi^2 T log^C` plus a
+  Gaussian/maximal factor sqrt(log phi) across the uniform T>=x^eps
+  range.

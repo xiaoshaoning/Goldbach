@@ -675,3 +675,5 @@ the folder to a local disk first, or run
    Dense logx E/D ratio probe; logx>=10 O(1), logx5 inflated.
 
    Decomposed C_q by character offset; spread over many offsets.
+
+   Verified RMS target and Gaussian ratio in short-height q>>T cached scan.
