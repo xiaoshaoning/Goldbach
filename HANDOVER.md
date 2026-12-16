@@ -433,3 +433,5 @@ the folder to a local disk first, or run
    Good-prime checks: p5 random D3 0,-50,0; p7 random D2 char poly roots<7.
 
    p5 n4 random D3 S4=-1250; char x4+25x2+625 rank4 roots |x|=5; good-prime Betti confirmed.
+
+   D4 abstract S5 reflection model and p2 d7 D4 trace sequence added; spectral data synthesized.

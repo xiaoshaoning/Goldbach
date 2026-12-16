@@ -1310,3 +1310,47 @@ cancellation/weighted trace theorem remains the main FF target.
 
 **Step 5 (fallback).**  Unchanged if later good-prime higher-degree data
 show growth.
+
+## Steps 1-5: D=4 model, d=7 traces, spectral synthesis
+
+**Step 1 (D=4,d=6 abstract reflection model).**
+`ff_D4_monodromy_model_probe.py` models the predicted five codimension-4
+exceptional loops on the rank-4 fiber cohomology by the five standard
+transpositions of `S_5` acting on `Q^5 / span(all-ones)` (dimension 4).
+Each transposition is a rank-one reflection (`det=-1`, `rank(T-I)=1`),
+and their stacked fixed equation has rank 4, so common invariants are
+0.  This is an **abstract reflection model** matching `s=5, r=4`; the
+actual geometric matrices from cluster equations remain to be derived.
+
+**Step 2 (generic D=4,d=7 at p=2).**
+`ff_trace_D4_d7_probe.py` computes `Q=t^7+t^6`, `D=4` over `F_{2^n}`:
+\[
+  S_4 = 0,\ 0,\ 192,\ 0\quad(n=1,2,3,4).
+\]
+Normalized by `q^{D/2}=q^2`, values are `0,0,3,0`, `O(1)`; nonzero at
+`n=3` demonstrates D=4 cohomology exists.  Full rank-5 characteristic
+polynomial requires `n>=5` (a C/optimized run).
+
+**Step 3 (good-prime spectral pattern).**
+Collected exact good-prime characteristic data:
+- `p=3,d=5,D=2`: roots `3, 3i, -3i` (all modulus `q`);
+- `p=7,d=5,D=2` random Q: `x^3-9x^2+18x+62`, roots
+  `1.71,6.02,6.02 < q`;
+- `p=5,d=6,D=3`: `x^4+25x^2+625`, all roots modulus `q=5`;
+- `p=2,d=7,D=4`: nonzero normalized trace `3` at n=3.
+There is no single pure weight formula across all cases, but all
+observed eigenvalues are bounded by `q^{D/2}` and normalized traces are
+`O(1)`.
+
+**Step 4 (TRACE viability).**
+Good-prime data at `D=2,3,4` support rank `C(d-2,D)` and bounded
+normalized traces, so the weighted trace/phase-cancellation target
+remains viable.  A proof still requires controlling the mixed-weight
+eigenvalue phases uniformly; the abstract reflection models give
+horizontal invariants 0.
+
+**Step 5 (fallback).**
+If the D=4 `n>=5` trace or further good-prime data show normalized
+growth, revert to analytic FF (Sawin/AP, affine-box Mu cancellation,
+residual 4515 fields), Z-side Twin Type II, AC2/OFF-CHAR, or
+growing-shift Goldbach, as documented.

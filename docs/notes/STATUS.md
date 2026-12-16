@@ -748,3 +748,5 @@ GENERIC D3 RESOLUTION (latest): Q=t6+t5 p3 seq -6,-36,27,648; char x4+6x3+36x2+1
 GOOD-PRIME CHECKS (latest): p5 d6 D3 sparse 5,-25,125 degenerate; random high 0,-50,0 non-geometric (n3 C); p7 d5 D2 random Q 9,45,57 char x3-9x2+18x+62 roots 1.71,6.02,6.02<7 -> good-prime bounded weights. D4 matrices still open; weighted trace supported.
 
 P5 N4 GOOD-PRIME COMPLETION (latest): random high d6 D3 p5 S3=0,-50,0,-1250; char x4+25x2+625, all roots |x|=5=q, order4=C(4,3); Betti rank4 confirmed at good prime. p7 random D2 char roots<7. D4 matrices still open; weighted trace supported.
+
+STEPS 1-5 D4/D7 (latest): abstract S5 standard reflection model D4 d6 rank4 invariants0; p2 d7 D4 traces 0,0,192,0 normalized O1; good-prime spectral pattern collected (all eigen <=q^{D/2}); TRACE viable, geometric D4 matrices/n5 remain open; fallback unchanged.
