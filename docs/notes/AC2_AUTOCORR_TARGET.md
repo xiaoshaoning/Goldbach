@@ -81,3 +81,17 @@ Findings:
   33-64%), so no finite-lag truncation suffices;
 - the autocorrelation target remains a collective two-shift / four-character
   Type III problem.
+
+## Lean verification of the DFT autocorrelation bound
+
+Added `ac2_autocorrelation_bound` in `lean/Goldbach/AC2RatioBound.lean`
+(for `ZMod N`, `N>0`): if `z` is a unit-modulus additive character
+(`z(s+t)=z s z t`, `star(z t)=z(-t)`) and
+`R h = sum_s A(s+h) star(A s)`, then
+\[
+ \operatorname{normSq}\Bigl(\sum_s z_s A_s\Bigr)
+   \le \sum_h \|R_h\|.
+\]
+Compiled successfully via `lake env lean`.  The finite reindexing of the
+double sum and the triangle inequality are formalized; the arithmetic
+autocorrelation estimate remains external.

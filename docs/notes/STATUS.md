@@ -1034,3 +1034,5 @@ AC2 RANDOM LARGE LOGX (latest): 25 random logx up to1e6 q43,47,53 T100; max maxd
 AC2 LARGE SIEVE ATTEMPT (latest): tried Montgomery-Vaughan large sieve (no frequency separation), long-L average vs max, additive energy 41-156 loss, explicit formula returns Type III; RMS cross-shift needs character orthogonality. No proof.
 
 AC2 INDEX (latest): added docs/notes/AC2_INDEX.md cataloging all AC2 notes and current blocked status.
+
+AC2 AUTOCORR LEAN (latest): formalized `ac2_autocorrelation_bound` in Lean (ZMod, unit character) proving normSq(sum zA)<=sum_h||R_h||; compiled.

@@ -5,6 +5,7 @@ import Mathlib.Basic.Complex.Basic
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
 
 namespace Goldbach
@@ -211,5 +212,105 @@ theorem ac2_mgf_max_bound
     simpa [mul_comm] using hlog
   have hdiv := div_le_div_of_nonneg_right hmul (le_of_lt ht)
   rwa [mul_div_cancel_left₀ (z a) (ne_of_gt ht)] at hdiv
+
+
+/-- Autocorrelation/DFT maximal bound.  For unit-modulus character values
+`z` with `z(s+t)=z s * z t` and `star (z t)=z(-t)`, and
+`R h = sum_s A(s+h) star(A s)`, the Fourier sum `F=sum_s z s * A s`
+satisfies `normSq F <= sum_h ||R h||`. -/
+theorem ac2_autocorrelation_bound
+    (N : ℕ) [NeZero N] (A z : ZMod N → ℂ)
+    (hz : ∀ s, ‖z s‖ = 1)
+    (hchar : ∀ s t, z (s + t) = z s * z t)
+    (hconj : ∀ t, star (z t) = z (-t)) :
+    let F : ℂ := ∑ s : ZMod N, z s * A s
+    let R : ZMod N → ℂ := fun h =>
+      ∑ s : ZMod N, A (s + h) * star (A s)
+    Complex.normSq F ≤ ∑ h : ZMod N, ‖R h‖ := by
+  intro F R
+  have hFnorm : Complex.normSq F = ‖F * star F‖ := by
+    calc
+      Complex.normSq F = ‖F‖ * ‖F‖ := by
+        rw [Complex.normSq_eq_norm_sq, sq]
+      _ = ‖F‖ * ‖star F‖ := by
+        rw [norm_star]
+      _ = ‖F * star F‖ := by
+        rw [norm_mul]
+  rw [hFnorm]
+  have hexpand : F * star F =
+      ∑ s : ZMod N, ∑ t : ZMod N,
+        z (s - t) * (A s * star (A t)) := by
+    change (∑ s : ZMod N, z s * A s) *
+      star (∑ s : ZMod N, z s * A s) = _
+    rw [star_sum]
+    simp_rw [star_mul]
+    rw [Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro s hs
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro t ht
+    rw [hconj t]
+    have hzst : z s * z (-t) = z (s + -t) := by
+      rw [hchar s (-t)]
+    calc
+      z s * A s * (star (A t) * z (-t))
+          = (z s * z (-t)) * (A s * star (A t)) := by ring
+      _ = z (s + -t) * (A s * star (A t)) := by rw [hzst]
+      _ = z (s - t) * (A s * star (A t)) := by rw [sub_eq_add_neg]
+  rw [hexpand]
+  have hreindex :
+      (∑ s : ZMod N, ∑ t : ZMod N,
+        z (s - t) * (A s * star (A t)))
+      = ∑ h : ZMod N, z h * R h := by
+    classical
+    have hprod : (∑ s : ZMod N, ∑ t : ZMod N,
+        z (s - t) * (A s * star (A t)))
+      = ∑ p : ZMod N × ZMod N,
+        z (p.1 - p.2) * (A p.1 * star (A p.2)) := by
+      rw [← Finset.univ_product_univ, Finset.sum_product]
+    have hbij : (∑ p : ZMod N × ZMod N,
+        z (p.1 - p.2) * (A p.1 * star (A p.2)))
+      = ∑ p : ZMod N × ZMod N,
+        z p.1 * (A (p.2 + p.1) * star (A p.2)) := by
+      apply Finset.sum_nbij
+        (fun p : ZMod N × ZMod N => (p.1 - p.2, p.2))
+      · intro p hp
+        simp
+      · intro p hp q hq hpq
+        ext
+        · have h1' : p.1 - p.2 = q.1 - q.2 := by
+            simpa using congrArg Prod.fst hpq
+          have h2 : p.2 = q.2 := by
+            simpa using congrArg Prod.snd hpq
+          calc
+            p.1 = (p.1 - p.2) + p.2 := by abel
+            _ = (q.1 - q.2) + q.2 := by rw [h1', h2]
+            _ = q.1 := by abel
+        · simpa using congrArg Prod.snd hpq
+      · intro q hq
+        refine ⟨(q.1 + q.2, q.2), ?_, ?_⟩
+        · simp
+        · ext <;> simp
+      · intro p hp
+        simp [sub_eq_add_neg]
+    rw [hprod, hbij]
+    rw [← Finset.univ_product_univ, Finset.sum_product]
+    apply Finset.sum_congr rfl
+    intro h _
+    dsimp only [R]
+    rw [Finset.mul_sum]
+  rw [hreindex]
+  calc
+    ‖∑ h : ZMod N, z h * R h‖
+        ≤ ∑ h : ZMod N, ‖z h * R h‖ := norm_sum_le _ _
+    _ = ∑ h : ZMod N, ‖z h‖ * ‖R h‖ := by
+          apply Finset.sum_congr rfl
+          intro h _
+          rw [norm_mul]
+    _ = ∑ h : ZMod N, ‖R h‖ := by
+          apply Finset.sum_congr rfl
+          intro h _
+          rw [hz h, one_mul]
 
 end Goldbach

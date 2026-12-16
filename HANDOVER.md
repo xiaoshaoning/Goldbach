@@ -719,3 +719,5 @@ the folder to a local disk first, or run
    Recorded proof attempts for maximal/local large-sieve and RMS inputs; obstruction isolated.
 
    Added AC2_INDEX.md.
+
+   Lean-verified DFT autocorrelation bound ac2_autocorrelation_bound.
