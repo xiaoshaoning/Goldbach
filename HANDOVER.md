@@ -477,3 +477,5 @@ the folder to a local disk first, or run
    Rechecked QY r-Cauchy/matrix probes and minor-arc/AC2 status; sign cancellation holds but rank1 matrix blocks operator-norm proof.
 
    QY matrix dominant mode analysis: top2 modes 99.78% Qr, arithmetic support a=77,91,119.
+
+   QY scaling N=10k/20k K<=320: dominant arithmetic mode support a=77,91,119 persists.

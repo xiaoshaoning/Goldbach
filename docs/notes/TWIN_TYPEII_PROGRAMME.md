@@ -165,3 +165,34 @@ than a universal smooth mode.  A norm bound cannot work; one must either
 isolate this arithmetic subspace/main term or take larger N/K to see
 whether its rank grows.  The next test should run the eigen-decomposition
 for larger N/K and check the support pattern/rank scaling.
+
+## Dominant-mode scaling: N=10000,20000; K=40..320 (step 1 follow-up)
+
+`qy_rank_scaling_probe.py` shows the dominant mode persists with growing
+N and K:
+- N=10000:
+  - K=40: `lam1/2/3=(2.37e7,2.39e6,2.23e6)`,
+    `frac1/2/3=(0.923,0.053,0.021)`, support1=(77,91,119);
+  - K=80: `frac1=0.963`, support1=(77,91,119);
+  - K=160: `frac1=0.916`, support1=(77,91,119);
+  - K=320: `frac1=0.914`, support1=(77,91,119).
+- N=20000:
+  - K=40: `frac=(0.860,0.115,0.006)`, support1=(77,91,1001,119);
+  - K=80: `frac=(0.859,0.057,0.047)`, support1=(77,91,119);
+  - K=160: `frac=(0.902,0.073,0.000)`, support1=(77,91,119);
+  - K=320: `frac=(0.852,0.122,0.007)`, support1=(77,91,119).
+
+The top eigenvector is consistently supported on the same arithmetic
+subset of entries led by `a=77,91,119` (=7*11, 7*13, 7*17), with
+occasional presence of `1001,1309,1547,17017` (products with P2).
+The top mode projects close to (and sometimes slightly larger than)
+`T3W`, with mode 2 providing cancellation (`top_proj` pairs).  Thus
+the near-rank-one structure is not a small-N artifact: it is an
+arithmetic band-divisor mode that persists for N up to 20000 and
+K up to 320.
+
+This means any operator-norm/row-sum estimate is blocked by a persistent
+small arithmetic subspace.  The next step is to isolate this subspace
+(spanned by divisors involving prime 7 with P2 primes), compute its
+contribution explicitly, and test whether the orthogonal residual has
+smaller rank/operator norm and preserves signed cancellation.

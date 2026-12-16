@@ -792,3 +792,5 @@ ALL-K CROSS PROBE (latest): ff_cross_allk_probe.py p3 n4-6 S2/qn O1 max1.016; cr
 Z-SIDE PROBES (latest): qy_r_cauchy signed/abs .026-.072, T3W²/(R Qr)<=.146; matrix M PSD rank1 dominant => naive operator norm insufficient. Minor arc Kloosterman gap remains; AC2 C2strong still open. No theorem improved.
 
 QY RANK1 MODE (latest): qy_rank1_mode_probe N5000 K40; top2 modes carry 99.78% Qr; top eigenvector not proportional c_a (cos.391) or ones, supported on a=77,91,119; dominant arithmetic subset mode, not smooth. Need larger N/K rank scaling.
+
+QY RANK SCALING (latest): qy_rank_scaling_probe N10k/20k K40..320; top mode fraction .85-.96 of Qr, support consistently a=77,91,119 (7*11,7*13,7*17); not finite artifact. Need main-term/subspace subtraction and residual test.
