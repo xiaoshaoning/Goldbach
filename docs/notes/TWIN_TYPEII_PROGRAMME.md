@@ -224,3 +224,33 @@ smaller than `T3W_main`, though residual top eigen-fraction is still
 fixed (`S`), so the next step is an analytic Type I evaluation of
 `T3W_main` plus a residual bound (or test whether residual signed/abs
 ratio is favorable).
+
+## Residual signed/absolute ratio and Type I main-term attempt (steps 1-2)
+
+Extending `qy_split_subspace_probe.py`:
+- residual `Qr_rem_signed/Qr_rem_abs` = `0.029..0.100` across
+  `N=10k/20k, K=40..160`: sign cancellation is as strong as in the
+  full QY probe (~3-10%).
+- Residual top-one/top-two eigenmode fractions:
+  - N=10000,K=40: `frac1=0.638, frac2=0.827`;
+  - N=10000,K=160: `0.714,0.921`;
+  - N=20000,K=40: `0.595,0.821`;
+  - N=20000,K=160: `0.776,0.925`.
+  The residual block is still low-rank (two modes carry 82-93% of its
+  own small energy), but its total `Qr` is only ~0.2-2.5% of the full
+  matrix and its signed cancellation is strong.
+
+**Type I main-term attempt.**  For fixed `a∈S`,
+\[
+  T_a=\sum_r c_a A(a r) U_K(a r+h),
+\]
+where `A(n)=sum_{d|n,d>U,ell>V} mu(d)c_V(ell)` and
+`U_K(n)=sum_{k|n,k<=K}mu(n/k)log(n/k)`.  Expanding `d|a r` and
+`k|(a r+h)` gives congruences on `r` modulo `lcm(d,k)`.  Counting
+solutions yields a main term plus an error involving shifted
+correlations at growing modulus `lcm(d,k)`; the shift `h` prevents a
+direct multiplicative convolution/Type I evaluation.  A precise bound
+still needs either divisor switching with a shift (same deterministic
+gap) or a large-sieve/Kloosterman estimate in the modulus.  No analytic
+Type I bound obtained; only the explicit finite subspace decomposition
+and the favorable residual signed/abs ratio remain.

@@ -77,6 +77,7 @@ def main():
                 if md != 0:
                     val += md * cV[ell]
             A[n] = val
+        Aabs = [abs(x) for x in A]
         maxr = N // min(a for a, _ in entries)
         m = len(entries)
         names = [a for a, _ in entries]
@@ -86,19 +87,25 @@ def main():
         print("S-index entries:", [(names[i], entries[i][1]) for i in main_idx])
         for K in [40, 80, 160]:
             Uarr = [0.0] * (N + 1)
+            Uabs = [0.0] * (N + 1)
             for n in range(2, N + 1):
                 for d in divisors(n):
                     k = n // d
                     if k <= K and mu[d] != 0:
-                        Uarr[n] += mu[d] * log(d)
+                        val = mu[d] * log(d)
+                        Uarr[n] += val
+                        Uabs[n] += abs(val)
             G = np.zeros((m, maxr + 1), dtype=float)
+            Gabs = np.zeros((m, maxr + 1), dtype=float)
             for idx, (a, ca) in enumerate(entries):
                 for r in range(1, maxr + 1):
                     n = a * r
                     if n <= N:
                         G[idx, r] = ca * A[n] * Uarr[n]
+                        Gabs[idx, r] = abs(ca) * Aabs[n] * Uabs[n]
             GM = G[main_idx, :]
             GR = G[rem_idx, :]
+            GRabs = Gabs[rem_idx, :]
             T3W = float(np.sum(G))
             T3WM = float(np.sum(GM))
             T3WR = float(np.sum(GR))
@@ -116,11 +123,15 @@ def main():
                 lam1 = eig[0] if len(eig) else 0.0
                 lam2 = eig[1] if len(eig) > 1 else 0.0
                 eig_frac = float(lam1 / np.sum(np.abs(eig))) if np.sum(np.abs(eig)) else 0.0
+                eig_frac2 = float((eig[0] + eig[1]) / np.sum(np.abs(eig))) if np.sum(np.abs(eig)) else 0.0
             else:
-                lam1 = lam2 = eig_frac = 0.0
+                lam1 = lam2 = eig_frac = eig_frac2 = 0.0
+            QrRabs = float(np.sum(np.sum(GRabs, axis=0) ** 2))
+            ratio_ra = QrR / QrRabs if QrRabs else 0.0
             print(f"K={K:3d}: T3W={T3W:.3e} main={T3WM:.3e} rem={T3WR:.3e} | "
                   f"Qr={Qr:.3e} main={QrM:.3e} rem={QrR:.3e} cross={cross:.3e} | "
-                  f"rem_lam1={lam1:.2e} lam2={lam2:.2e} frac={eig_frac:.3f}")
+                  f"rem_lam1={lam1:.2e} lam2={lam2:.2e} frac1={eig_frac:.3f} frac2={eig_frac2:.3f} "
+                  f"signed/abs={ratio_ra:.5f}")
 
 
 if __name__ == "__main__":
