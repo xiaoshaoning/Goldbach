@@ -112,3 +112,51 @@ remaining possibilities are:
   uniform rank control (T3b);
 - a new **arithmetic pairing/involution** giving a much smaller unmatched
   set than the gcd graph.
+
+
+## Route 1 continued: bounded free dimension D gives growing-L theorem
+
+With `L=d-D+1` and fixed `D<=D0`, the T2 sum is a quadratic-character sum
+of the discriminant in `D` free variables (scalar + `D-1` high
+coefficients).  The standard Weil/Deligne bound gives
+`d^{O(D0)} q^{D/2} = d^{O(D0)} q^{1/2} q^{(D-1)/2}`, so absorbing fixed
+`q^{1/2}` yields T2 with polynomial exponent `C=O(D0)` for **arbitrary
+growing `L`**.  See `WITT_BOUNDED_CONDUCTOR_THEOREM.md` complement.
+Thus T2 is proved on two boundary regimes:
+`L` bounded (arbitrary `D`) and `D` bounded (arbitrary `L`); the open bulk
+is `L,D` both growing (`L~D~d/2`).
+
+## Route 2 continued: bounded-D discriminant-sheaf regime
+
+The discriminant-sheaf Betti bound `(2d)^D q^{D/2}` is already a fixed
+polynomial `d^{D}` bound when `D<=D0`; hence the discriminant-sheaf route
+also proves the unweighted T1/UABS bound in the bounded-`D` regime.  It
+fails in the bulk because the polynomial exponent `D` grows with `d`.
+
+## Route 3 continued: monomial-translation pairings
+
+Updated `ff_fiber_matching_probe.py` to compare:
+- arbitrary complete bipartite matching (leaves exactly `|S(Q)|`, tautology);
+- gcd graph matching (extra unmatched `2`--`12`);
+- monomial-difference graph (`h'-h` has at most one nonzero coefficient):
+  unmatched extra `0` in most small boxes and at most `2` in tested boxes;
+- best fixed monomial translation `h->h+c t^i` as an involution: extra
+  `0` in several boxes but up to `8` in tested `D=3` boxes.
+
+Finite table (`F_3[t]`, `Q=t^d`, `d<=5`, `D<=3`):
+
+| Q,D | min | gcd extra | monomial-graph extra | best fixed-shift extra |
+|---|---:|---:|---:|---:|
+| t2,1 | 0 | 2 | 0 | 0 |
+| t3,2 | 0 | 6 | 0 | 0 |
+| t4,2 | 3 | 2 | 2 | 2 |
+| t4,3 | 0 | 12 | 2 | 8 |
+| t5,2 | 3 | 2 | 0 | 2 |
+| t5,3 | 3 | 6 | 2 | 8 |
+
+Interpretation: monomial translations are much better than gcd edges, but
+the **complete** translation graph (pair any `h,h'` differing by an
+arbitrary polynomial of degree `<D`) is tautologically complete and leaves
+only `|S(Q)|`; a fixed monomial shift is not uniformly optimal (extra up to
+8).  No canonical involution/uniform arithmetic pairing with zero extra is
+known.

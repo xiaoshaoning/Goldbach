@@ -80,10 +80,43 @@ def main():
             m = max_bipartite_matching(pos, neg, adj)
             unmatched = len(pos) + len(neg) - 2 * m
             min_unmatched = abs(len(pos) - len(neg))
+            # monomial-translation graph: h' - h has at most one nonzero coeff
+            adj_mono = defaultdict(set)
+            for a in pos:
+                ha = a
+                for b in neg:
+                    hb = b
+                    L = max(len(ha), len(hb))
+                    diff = [((hb[i] if i < len(hb) else 0) -
+                             (ha[i] if i < len(ha) else 0)) % p
+                            for i in range(L)]
+                    if sum(1 for x in diff if x) <= 1:
+                        adj_mono[a].add(b)
+            mm = max_bipartite_matching(pos, neg, adj_mono)
+            un_mono = len(pos) + len(neg) - 2 * mm
+            # best fixed monomial translation c*t^i (involution pairing)
+            best_shift_extra = 999
+            for i in range(D):
+                for c in (1, 2):
+                    matched = set()
+                    pairs = 0
+                    for a in pos:
+                        if a in matched:
+                            continue
+                        hp = list(a)
+                        hp[i] = (hp[i] + c) % p
+                        hp = tuple(hp)
+                        if hp in info and info[hp][1] == -1 and hp not in matched:
+                            matched.add(a)
+                            matched.add(hp)
+                            pairs += 1
+                    un = len(pos) + len(neg) - 2 * pairs
+                    best_shift_extra = min(best_shift_extra, un - min_unmatched)
             print(f" Q=t^{d},D={D}: #sq={len(info)}, #plus={len(pos)}, "
                   f"#minus={len(neg)}, S={S:3d}, arbitrary_pairs={arbitrary_pairs:2d}, "
-                  f"gcd_graph_pairs={m:2d}, gcd_unmatched={unmatched:2d} "
-                  f"(min={min_unmatched:2d}, extra={unmatched-min_unmatched:2d})")
+                  f"gcd_extra={unmatched-min_unmatched:2d}, "
+                  f"monomial_extra={un_mono-min_unmatched:2d}, "
+                  f"best_fixed_monomial_shift_extra={best_shift_extra:2d}")
     print("(Only arbitrary pairings reach min=|S(Q)|; gcd graph leaves extra classes.)")
 
 

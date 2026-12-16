@@ -669,3 +669,5 @@ COEFF-FOURIER OBSTRUCTION (latest): `COEFF_FOURIER_OBSTRUCTION.md` + `ff_coeff_f
 
 ROUTES 1-3 ATTEMPTED (latest): `THREE_ROUTES_1_2_3_ATTEMPTS.md`: R1 t-adic exact/bounded-conductor theorem but top conductor dense; R2 discriminant-sheaf probes Stickelberger0 mismatch, actual |S|/q^{D/2} 0-2.24, Deligne bound 10-1e4x, GX1e12-1e19x; R3 added ff_fiber_matching_probe.py: arbitrary pairing leaves |S|, gcd graph often empty/leaves 2-12 extra unmatched. None closes T1/T2/T3b.
 
+ROUTES 1-3 CONTINUED (latest): WITT_BOUNDED_CONDUCTOR complement proves T2 for growing L=d-D+1 with bounded D<=D0 via D-variable Weil/Deligne bound; together bounded L and bounded D axes proved, open bulk L,D~d/2. Route2 same bounded-D via discriminant sheaf. Route3 matching probe updated: monomial-difference graph extra0-2 vs gcd2-12; best fixed monomial shift extra0-8; no canonical involution.
+

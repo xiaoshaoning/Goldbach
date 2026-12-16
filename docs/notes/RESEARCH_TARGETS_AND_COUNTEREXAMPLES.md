@@ -331,3 +331,17 @@ See `THREE_ROUTES_1_2_3_ATTEMPTS.md`:
 3. arithmetic pairing: arbitrary pairing tautologically leaves `|S(Q)|`;
    natural gcd-graph leaves `2`--`12` extra unmatched classes and often has
    no edges.
+
+
+## 12. Routes 1-3 continued outcomes
+
+- **Route 1:** complementary theorem proved: T2 holds for growing
+  `L=d-D+1` when the free slice dimension `D<=D0` is bounded (Weil/Deligne
+  in `D` variables). Together with bounded-`L`, T2 is known on both axes;
+  only `L,D` both growing (`~d/2`) remains open.
+- **Route 2:** discriminant-sheaf Betti bound gives unweighted T1/UABS in
+  bounded-`D` regime (`(2d)^D` fixed polynomial exponent), but fails in the
+  bulk.
+- **Route 3:** monomial-translation graph much better than gcd graph
+  (extra `0`--`2`) but no fixed canonical shift works uniformly (extra up
+  to `8`); arbitrary translation graph is tautological.

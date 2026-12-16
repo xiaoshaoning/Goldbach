@@ -101,3 +101,43 @@ Let `chi` be a character of `G_L=(F_q[t]/t^L)^x` trivial on
   growing L-polynomial degree and number of characters.  This is an
   obstruction to this route, not a no-go theorem for all conceivable
   uniform methods.
+
+
+## Complement: growing conductor with bounded slice dimension D
+
+The bounded-conductor theorem fixes `L`.  There is a complementary partial
+theorem for **growing `L`** when the slice dimension `D` is fixed, in the
+T2 regime `L=d-D+1`.
+
+For `D<=D0` fixed, write the free parameters of the reciprocal slice as
+the scalar `s in F_q^x` and the `D-1` free high coefficients of `g`
+(degrees `L,...,d-1`), i.e. `D` variables over `F_q`.  For `v_t(f)=0`,
+`mu(g)=chi_2(Disc(g))`; the polynomial `Disc(g)` in these `D` variables has
+degree `O(d)` (at most `2d-2`), and for fixed `D` the standard
+Weil/Deligne bound for fixed-dimensional polynomial character sums gives
+\[
+  |B_L(R)| \le C(q,D_0)\, d^{O(D_0)}\,
+                  q^{D/2}
+  = C(q,D_0)\, d^{O(D_0)}\,
+     q^{1/2} q^{(D-1)/2}.
+\]
+Since `q` and `D0` are fixed and `(d-L)/2=(D-1)/2`, absorbing `q^{1/2}`
+into `C(q,D0)` yields
+\[
+  |B_L(R)| \le C(q,D_0)\, d^{C},\qquad C=O(D_0),
+\]
+against target `q^{(d-L)/2}`.  Thus **T2 holds for growing `L=d-D+1` when
+the free dimension `D` is bounded**.  The proof applies the standard
+Weil/Deligne bound to a fixed number of variables; the singular locus of
+the discriminant is handled by the same induction on discriminant strata
+used in the function-field trace bounds (constants depend on `q,D0`).
+
+This is complementary to the fixed-`L` theorem:
+- fixed `L` (arbitrary `D`) is proved;
+- fixed `D` (arbitrary `L`) is proved;
+- the open bulk is **both `L` and `D` growing**, especially `D~d/2`
+  (`L~d/2`), where `d^{O(D)}` is no longer a fixed polynomial exponent.
+
+The same argument (with the discriminant character sum) proves the
+unweighted T1/UABS bound in the bounded-`D` regime; the coprime condition
+requires additional sieve/character bookkeeping in `k`.
