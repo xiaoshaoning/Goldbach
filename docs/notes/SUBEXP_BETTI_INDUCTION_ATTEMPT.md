@@ -124,3 +124,43 @@ degree calculations recursively via pencils in the newest coefficient
 reproduces `d^D` unless one exploits vanishing-cycle cancellation across
 the root-multiplicity strata (the partition-scale induction proposed
 above).
+
+
+## Full coefficient-space test: sign local system is acyclic
+
+Before testing coordinate slices, we computed the full coefficient-space
+case `D=d`, where `U_d = Conf_d(C)/S_d = UConf_d(C)` and `L_chi` is the
+sign local system of the braid group `B_d`.  Via the Orlik--Solomon algebra
+of the braid arrangement, `H^*(Conf_d(C);Q)` is computed with its `S_d`
+action; the sign-isotypic Betti numbers are
+\[
+  b_j^{sign} = \frac1{d!}\sum_{\sigma\in S_d} \operatorname{sgn}(\sigma)
+     \operatorname{Tr}(\sigma\mid H^j(Conf_d;Q)).
+\]
+`scripts/ff_braid_sign_betti_probe.py` gives, for `d=2,3,4,5`:
+- Orlik--Solomon Hilbert series `prod_{k=1}^{d-1}(1+kt)` correctly
+  (`1,3,2`; `1,6,11,6`; `1,10,35,50,24`);
+- all sign-isotypic Betti numbers vanish, total sign Betti `0` at every
+  `d=2..5`.
+For `d=3`, a direct Fox-calculus check of the braid presentation
+`<a,b | aba=bab>` at `t_a=t_b=-1` also gives all cohomology groups zero.
+
+Thus the full-space sign local system is acyclic (at least in the tested
+range; plausibly for all `d>=2`).  This falsifies the naive hope that the
+subexponential Betti target is inherited from partition-scale homology of
+the full unordered configuration space: the full-space Betti number is
+zero, not `p(d)`.
+
+Consequences:
+1. The partition-number heuristic is **not** supported by the full braid
+   configuration space in the sign local system; that space has vanishing
+   cohomology.
+2. Cohomology of the coordinate slice `U_D` is therefore genuinely
+   **relative/boundary** cohomology: it arises from the discriminant
+   boundary and monodromy of the family projection, not from the total
+   space.  The Leray spectral sequence of the family has a vanishing
+   total space with nonzero fibers, so fiberwise cancellation/monodromy
+   must be the mechanism.
+3. Any induction proof must work with **relative vanishing cycles**
+   (pairs of slices/strata), not with a direct restriction of total
+   cohomology.

@@ -685,3 +685,5 @@ SUBEXP BETTI INDUCTION (latest): `SUBEXP_BETTI_INDUCTION_ATTEMPT.md`; target p(d
 
 SUBEXP BETTI LOW-D BASE (latest): added ff_discriminant_degree_probe.py verifying deg_c0 Disc=d-1 and deg_(c0,c1)<=2d-2, total2d-2. D=1 Betti<=d (punctured line Kummer), D=2 Betti<=Cd^2 (degree O(d) plane curve complement); induction to growing D remains open.
 
+FULL BRAID SIGN BETTI (latest): ff_braid_sign_betti_probe.py computes Orlik-Solomon sign-isotypic Betti for full UConf_d d=2..5; Hilbert dims correct, all sign Betti ZERO. Full space sign local system acyclic (B3 Fox confirms). Naive partition homology heuristic unsupported; slice cohom is relative/boundary, requiring relative vanishing-cycle induction.
+

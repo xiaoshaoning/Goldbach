@@ -63,7 +63,8 @@ of the cohomological/homological/tensor tools ("the hen").
   `scripts/ff_fiber_matching_probe.py` (fiber-homology arithmetic matching
   probe),
   `scripts/ff_discriminant_degree_probe.py` (low-D discriminant degree
-  checks),
+  checks), `scripts/ff_braid_sign_betti_probe.py` (full braid space
+  sign-isotypic Betti probe),
   `scripts/ff_witt_conductor_probe.py` (conductor stratification of the
   Witt-character layer),
   `scripts/ff_witt_fourth_probe.py` (fourth-moment/kurtosis probe),

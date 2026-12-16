@@ -387,3 +387,4 @@ the folder to a local disk first, or run
    Added STRATIFICATION_AND_WEIGHT_ATTEMPTS.md: subexp Betti target, Poincare/deck cancellation obstruction, partition-stratification Morse conjecture.
    Added SUBEXP_BETTI_INDUCTION_ATTEMPT.md: partition-stratification/braid route and obstacles.
    Low-D base: symbolic discriminant degree probe; D1 Betti<=d, D2<=Cd^2.
+   Full braid sign Betti probe: acyclic for d=2..5, so slice target must use relative cohom not total braid homology.
