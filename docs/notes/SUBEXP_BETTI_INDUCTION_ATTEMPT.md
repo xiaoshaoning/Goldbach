@@ -1398,3 +1398,45 @@ formula at `D=4` must be resolved before claiming a general theorem.
 **Step 5 (fallback).**  Fallback routes unchanged: analytic FF
 (Sawin/AP, affine-box Mu cancellation, residual 4515 fields), Z-side
 Twin Type II, AC2/OFF-CHAR, growing-shift Goldbach.
+
+## D=4 good-prime checks: d=6 rank 1 and d=7 zeros (steps 1-2)
+
+**Step 1 (`d=6,D=4,p=5`).**  With generic high coefficients
+`Q=t^6+2t^5+3t^4`, the OpenMP C probes
+`ff_trace_D4_d6_p5_n1.c`, `_n2.c` give
+\[
+  S_4(F_5)=25,\qquad S_4(F_{25})=625.
+\]
+This is `25^n`: a single eigenvalue `alpha=25=q^2` of weight
+`q^{D/2}`.  Thus at `d=6,D=4` (predicted rank `C(4,4)=1`) the sequence
+is pure geometric of weight `q^2`, confirming the D=4 Betti formula in
+the smallest D=4 case.
+
+**Step 2 (`d=7,D=4` at good prime p=3 and p=2).**
+- At `p=3` (good, `3∤7`), C probes for `n=1..4` give
+  \[
+  S_4 = 0,\ 0,\ 0,\ 0.
+  \]
+- At `p=2` (good, `2∤7`), earlier sequence through `n=6` was
+  `0,0,192,0,0,-12288`, inconsistent with a rank-5 Newton truncation.
+The zeroes at `p=3` for `n<=4` and the spaced nonzero terms at `p=2`
+suggest the true D=4,d=7 characteristic eigenvalues are roots of unity
+(or higher-degree/mixed cohomology) with traces vanishing on many
+extension degrees, rather than a simple rank-5 pattern.  More extension
+terms or explicit cohom degree analysis are needed to resolve `d=7,D=4`.
+
+## Steps 3-5 status
+
+**Step 3 (geometric D=4 matrices).**  Still only the abstract S5
+standard-reflection model; actual local reflection matrices for
+`D=4,d=6` are unconstructed.
+
+**Step 4 (trace/weight).**  Good-prime data now include exact pure
+weight `q^2` at `d=6,D=4,p=5`; `d=2,3` good-prime data also match
+expected rank/weight bounds.  The `d=7,D=4` zero/spaced trace pattern
+does not contradict bounded normalized traces (`O(1)`), but shows the
+eigenvalue/character structure at larger `d` is richer than a simple
+rank-`C` geometric model.
+
+**Step 5 (fallback).**  Fallback routes unchanged if the D=4,d=7
+spectrum cannot be fit into the Betti/trace framework.

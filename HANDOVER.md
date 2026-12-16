@@ -437,3 +437,5 @@ the folder to a local disk first, or run
    D4 abstract S5 reflection model and p2 d7 D4 trace sequence added; spectral data synthesized.
 
    D4,d7 p2 n1..6 sequence gives rank5 inconsistency; normalized +-3 O1.
+
+   d6 D4 p5 rank1 geometric 25^n confirmed; d7 D4 p3 zeros n1..4 and p2 mismatch.

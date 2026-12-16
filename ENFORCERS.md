@@ -103,6 +103,9 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ff_trace_p5n3_D3.c` | C p=5 F125 generic D=3 probe | compiled/run |
 | `scripts/ff_D4_monodromy_model_probe.py` | abstract S5 standard-rep D4,d6 reflection model; 5 reflections rank4 invariants0 | pass |
 | `scripts/ff_trace_D4_d7_p2_n5.c` | OpenMP C p=2 F32 D=4,d=7 trace S4=0 | compiled/run |
+| `scripts/ff_trace_D4_d6_p5_n1.c` | C p=5 F5 d=6 D=4 S4=25 | run |
+| `scripts/ff_trace_D4_d6_p5_n2.c` | C p=5 F25 d=6 D=4 S4=625 | run |
+| `scripts/ff_trace_D4_d7_p3_n1..4.c` | C p=3 F3..F81 d=7 D=4 traces all 0 | run |
 | `scripts/ff_trace_D4_d7_p2_n6.c` | OpenMP C p=2 F64 D=4,d=7 trace S4=-12288 | compiled/run |
 | `scripts/ff_trace_D4_d7_probe.py` | p=2,d=7,D=4 extension traces 0,0,192,0 | pass |
 | `scripts/ff_trace_p5n4_D3_random.c` | OpenMP C p=5 F625 rank-4 completion S3=-1250 | compiled/run (20 cores) |

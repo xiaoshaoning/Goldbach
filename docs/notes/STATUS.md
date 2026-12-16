@@ -752,3 +752,5 @@ P5 N4 GOOD-PRIME COMPLETION (latest): random high d6 D3 p5 S3=0,-50,0,-1250; cha
 STEPS 1-5 D4/D7 (latest): abstract S5 standard reflection model D4 d6 rank4 invariants0; p2 d7 D4 traces 0,0,192,0 normalized O1; good-prime spectral pattern collected (all eigen <=q^{D/2}); TRACE viable, geometric D4 matrices/n5 remain open; fallback unchanged.
 
 D4 D7 P2 N5-N6 (latest): sequence 0,0,192,0,0,-12288 normalized +3/-3; rank5 Newton fit inconsistent (predicts +12288 at n6) => D4 cohom rank/degree or Betti formula needs revision; normalized trace still O1. D4 geometric matrices still open; fallback unchanged.
+
+D4 D6/D7 GOOD PRIMES (latest): d6 D4 p5 S4=25,625=25^n pure rank1 weight q^2 confirms Betti at d6; d7 D4 p3 n1..4 all 0; p2 0,0,192,0,0,-12288 still rank5 inconsistent; sparse/root-unity pattern suggests richer spectrum. Geometric D4 matrices still open; fallback unchanged.
