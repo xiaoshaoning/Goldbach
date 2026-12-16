@@ -459,3 +459,5 @@ the folder to a local disk first, or run
    Twin parameter reoptimized: threshold 211540p^2 (Tc 211530, Tb 211255); paper sync pending.
 
    Added compiled Lean TwinThreshold.lean proving 211540p^2 threshold arithmetic.
+
+   Papers/PDFs synced to 211540p^2; all enforcers/Lean pass; twin optimum exhausted within Prop7.1.

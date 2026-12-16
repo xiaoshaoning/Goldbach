@@ -75,3 +75,20 @@ Cancellation relative to q^d is visible (~0.04-0.26).
  - Sign/monic normalisations for a+h as a form's constant term (same class as the
    remark in the Goldbach note).
  - Numerics at q=3 are tiny; the saving exponent c is only qualitative.
+
+## Parameter optimization and analytic limit (latest)
+
+Reoptimizing Prop. 7.1 gives:
+- `theta'=0.476635`, `theta=0.523366`, `c'=10^{-6}`;
+- `M=84.5991`, Cor. 6.1 factor `(2 e M)^2 = 211534`;
+- Bagshaw factor at `theta=0.523366` is `211255.5`;
+- hence the twin theorem holds for `q > 211540 p^2`
+  (improving `212000 p^2`).
+
+The Lean file `lean/Goldbach/TwinThreshold.lean` formalizes the rational
+arithmetic for this threshold (using rational bound `e<2.71828`).
+Further parameter tuning within Prop. 7.1 cannot materially improve the
+constant (the maximum of the two factors is near-balanced at ~211530).
+A genuine improvement toward `75353 p^2` would require eliminating the
+SS22 Theorem 4.5 constraint `tilde_eps,tilde_delta < 1/alpha_0`, i.e. a
+uniform linear-forms estimate without the modulus-degree loss.

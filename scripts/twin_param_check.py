@@ -17,7 +17,7 @@ assert th < 0.5 + 1 / 38
 assert th + tp > 1
 
 alpha0 = tp / (1 - tp)
-cprime = 1e-7
+cprime = 1e-6
 alpha = alpha0 / (1 - cprime)
 assert alpha > alpha0 and alpha < 1
 

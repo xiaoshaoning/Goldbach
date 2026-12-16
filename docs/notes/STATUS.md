@@ -774,3 +774,5 @@ FF ALTERNATIVE IDEAS (latest): new note FF_BOUNDARY_ALTERNATIVE_IDEAS.md records
 TWIN PARAMETER OPTIMIZATION (latest): optimized theta'=0.476635, theta=0.523366, c'=1e-7 yields Tc=211529.7, Tb=211255.5; twin threshold improved from 212000p^2 to 211540p^2. Paper tex/PDF still quote 212000 and need sync; script twin_param_check updated.
 
 LEAN TWIN THRESHOLD (latest): lean/Goldbach/TwinThreshold.lean compiled; proves rational parameter constraints, M<=84.6, (2 e M)^2<211540 and Bagshaw factor<211540 using e<2.71828; analytic Cor6.1/Prop h-twin inputs remain conditions. Audit updated.
+
+PAPER/ENFORCER SYNC + TWIN LIMIT (latest): papers/PDFs updated 212000->211540 with new params c'=1e-6; all enforcers + all Lean files pass. Prop7.1 parameter optimum ~211530; further twin improvement requires removing SS22 Thm4.5 eps<1/alpha0 constraint. Goldbach residual 4515 unchanged.
