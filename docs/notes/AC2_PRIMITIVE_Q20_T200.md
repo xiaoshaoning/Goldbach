@@ -20,8 +20,11 @@ Sharp window sums:
 At T=100:
 - largest max/(phi*T) = 1.4905 (q=19, logx=10) and 1.5212 (q=7, logx=100);
 - largest max/avg ~1.43; all q<=20 <=1.53;
-- largest off-diagonal ratio offF2/(T^2 log^2(qT)) is 0.0624 (q=19,
-  logx=10) and 0.0387 (q=17); most q <=0.02.
+- largest sharp off-diagonal ratio offF2/(T^2 log^2(qT)) is 0.09095
+  (q=19, logx=10) and 0.14514 (q=19, logx=100); q=17 gives 0.0803/0.1058
+  and q=13 gives 0.0399/0.0570, while composites mostly <=0.03.
+  For Fejer/Gauss the corresponding maxima at T=100 are much lower
+  (about 0.019/0.043 at q=19, logx=10).
 
 Off-diagonal ratio decreases with T at individual moduli, e.g. q=19
 logx=10: 0.633 (T=25), 0.244 (T=50), 0.091 (T=100).
