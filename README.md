@@ -1,5 +1,9 @@
 # Goldbach and Twin Primes over F_q[t] and Z
 
+> **New: machinery-first entry point:** see [`MACHINERY.md`](MACHINERY.md).
+> Goldbach and twin primes are applications ("eggs") of the cohomological,
+> homological, Witt-character, and tensor-geometric machinery ("the hen").
+
 Research repository by **Shaoning Xiao** (<xiaoshaoning@foxmail.com>).
 
 > **Important status:** there is **no unconditional binary Goldbach or
@@ -28,6 +32,7 @@ Research repository by **Shaoning Xiao** (<xiaoshaoning@foxmail.com>).
 
 ## Repository layout
 
+- `MACHINERY.md` — machinery-first index and new research targets.
 - `docs/notes/` — research notes and literature log (`STATUS.md` is the current
   ledger; many older notes are historical records).
 - `scripts/` — numerical enforcers and finite diagnostic probes. Shared helpers:
@@ -51,6 +56,8 @@ Research repository by **Shaoning Xiao** (<xiaoshaoning@foxmail.com>).
   - `FFInventedCohomology.lean` — finite abelian group multiplicative-character
     orthogonality, Fourier inversion, and scalar-line sum identities for the
     invented FF incidence/Witt-character layer.
+  - `FFLocalComplex.lean` — coprime-restricted local complex `C(f;k)` Euler
+    characteristic and squarefree/coprime sign identities.
 - `data/` — generated numerical data (git-ignored in the public snapshot;
   regenerate with the scripts).
 - `refs/` — third-party source papers/texts used during research (not
@@ -89,6 +96,7 @@ lake env lean D:/math/Goldbach/lean/Goldbach/GaloisResults.lean
 lake env lean D:/math/Goldbach/lean/Goldbach/CohomologyFrobenius.lean
 lake env lean D:/math/Goldbach/lean/Goldbach/FullClaims.lean
 lake env lean D:/math/Goldbach/lean/Goldbach/FFInventedCohomology.lean
+lake env lean D:/math/Goldbach/lean/Goldbach/FFLocalComplex.lean
 ```
 
 ## Verification status

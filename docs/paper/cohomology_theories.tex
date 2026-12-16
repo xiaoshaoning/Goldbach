@@ -299,6 +299,37 @@ constants of order $5$--$6$, and finite Plancherel probes on the Witt
 character group give square-root-scale RMS values consistent with the
 hypothesis.  They do not prove uniformity in $d,L$.
 
+\paragraph{Coprime-restricted local complex.}
+To model the exact coprimality condition of the Lemma~BC boundary, fix
+squarefree $k$.  For a prime $P$ and exponent $v=v_P(f)$ define the local
+complex
+\[
+ C_P(k)=
+ \begin{cases}
+  [\,\Q \xrightarrow{\ \mathrm{id}\ } \Q\,], & v\ge2\ \text{or}\ P\mid k,\\
+  \Q[1], & v=1\ \text{and}\ P\nmid k.
+ \end{cases}
+\]
+Set $C(f;k)=\bigotimes_{P\mid f} C_P(k)$.  A repeated prime or a prime
+dividing $k$ contributes an acyclic factor, so $C(f;k)$ is acyclic and has
+Euler characteristic $0$ in those cases; otherwise
+$C(f;k)\cong\Q[-\omega(f)]$ (up to degree shift) has Euler characteristic
+$(-1)^{\omega(f)}=\mu(f)$.  Therefore
+\[
+  \chi\bigl(C(f;k)\bigr)=\mu(f)\,\mathbf 1_{(f,k)=1}.
+\]
+Summing over the slice gives a finite chain complex
+\[
+  C^{\mathrm{cop}}_\bullet(Q;k)
+  =\bigoplus_{h\in\M_D} C(Q-h;k)
+\]
+with Euler characteristic
+$\sum_{h\in\M_D}\mu(Q-h)\mathbf 1_{(Q-h,k)=1}$, exactly the
+coprime-restricted M\"obius weight needed for the boundary estimate.  The
+resulting relative-vanishing conjecture is the natural analogue of UABS with
+the open condition $(Q-h,k)=1$; the local Euler identity and its homology
+are verified finitely in $\F_3[t],\F_5[t]$ and Lean-verified algebraically.
+
 \paragraph{Why the invented model does not yet prove UABS.}
 \begin{enumerate}
 \item The naive chain homology rank is large: each squarefree $Q-h$
@@ -836,6 +867,9 @@ arithmetic parts of the constructions:
 \item \texttt{FFInventedCohomology.lean}: finite abelian group
   multiplicative-character orthogonality and Fourier inversion, and the
   scalar-line sum identity underlying the Witt-character expansion.
+\item \texttt{FFLocalComplex.lean}: tensor-product Euler characteristic of
+  the coprime-restricted local complexes, including the vanishing for
+  repeated/shared primes and the $(-1)^{\#\text{factors}}$ squarefree-coprime sign.
 \end{itemize}
 The analytic inputs (Deligne/Weil, Bagshaw, Sawin--Shusterman, KLM, GRH,
 and twisted M\"obius estimates) are not formalized and remain explicit

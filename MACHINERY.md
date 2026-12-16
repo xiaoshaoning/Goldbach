@@ -1,0 +1,74 @@
+# Machinery-first entry point
+
+The central object of this repository is the **machinery**, not Goldbach or
+twin primes themselves: Goldbach and twin primes are applications ("eggs")
+of the cohomological/homological/tensor tools ("the hen").
+
+## Core machinery
+
+1. **Finite-field 'etale/Weil cohomology**
+   - discriminant/Kummer sheaf, Frobenius purity, Stickelberger identity
+     `mu(f) = chi_2(Disc f)`, linear-forms estimates.
+
+2. **Invented function-field M"obius incidence cohomology**
+   - divisor order complex `Delta(P_f)`, chain complex
+     `C_j(Q)=direct sum_{h in M_D} C~_j(Delta(P_{Q-h}))`;
+   - Stickelberger/crosscut map to the discriminant sheaf;
+   - divisor-switching and affine-fibration recursions;
+   - `t`-adic/reciprocal reduction to `G=(F_q[t]/t^L)^x=H x U` and the
+     Witt-vector/Artin--Schreier--Witt character layer (`B(R)`,
+     `c_d(Lambda)=[z^d]1/L(z,Lambda)`);
+   - **new coprime-restricted local complex** `C(f;k)` modelling
+     `mu(f) 1_{(f,k)=1}`.
+
+3. **Integer incidence/exterior homology and twisted cyclotomic model**
+   - order complex Euler characteristic `mu(n)`, exterior algebra
+     `Lambda^*(V)`, prime suspension `T_p`, grading `D=q d/dq`, crosscut
+     `rho_s([m])=m^{-s}`;
+   - twisted model `C_{Z,q}=Lambda^*(V) tensor Q[G_q]^v`, character
+     orthogonality, `1/L(s,chi)` crosscut and fixed-`q` Frobenius absorption.
+
+4. **Tensor geometry and analytic/compression structures**
+   - placed-tensor functionals `H,J,P`, adelic product formula, excess vs
+     multiplicity square-root barrier;
+   - explicit formula, Weil-form finite compression/Gabor/Farey methods,
+     Dwork--Cartier structures.
+
+## New mathematical targets (see `docs/notes/NEW_COHOMOLOGY_PRODUCTS.md`)
+
+- Coprime-UABS and relative-vanishing estimate for the local complex
+  `C(f;k)` (repairs/extends Lemma BC);
+- Uniform slice Betti/small-model conjecture for the fixed-high-coefficient
+  discriminant slice;
+- Uniform Witt-character `L^infinity`/growing-conductor average;
+- Glued cross-`h` family complex for the slice;
+- Extensions to higher-genus function fields, Dedekind domains,
+  multivariate polynomial rings, and multiple linear forms.
+
+## Verification
+
+- Python probes: `scripts/ff_local_complex_probe.py` (1926 pairs in
+  `F_3[t], F_5[t]`, chain homology/Euler, 0 mismatches),
+  `scripts/ff_aoki_check.py`, `scripts/ff_universality.py`,
+  `scripts/tadic_character_probe.py`, etc. (see `ENFORCERS.md`).
+- Lean 4 files in `lean/Goldbach/`:
+  - `FFLocalComplex.lean` — Euler characteristic of `C(f;k)`;
+  - `FFInventedCohomology.lean` — finite-character orthogonality/Fourier
+    inversion and scalar-line identities;
+  - `CohomologyFrobenius.lean` — twisted Euler product, `D T_p=pT_pD`,
+    `T_p^2=0`;
+  - `Deterministic.lean` — incidence `S2=D+OffPair`, random signs, Cauchy;
+  - `Arguments.lean`, `PaperSkeleton.lean`, `GaloisResults.lean`,
+    `FullClaims.lean` — transfer/positivity, QY/gcd, thresholds and
+    rational arithmetic.
+
+## Papers
+
+- `docs/paper/cohomology_theories.pdf` — survey of all models;
+- `docs/paper/goldbach_full.pdf` — self-contained full paper including
+  detailed cohomology chapters and appendices;
+- `docs/paper/ff_goldbach_note.pdf` — function-field Goldbach/twin note;
+- `docs/paper/z_progress.pdf` — Z-side status report.
+
+Goldbach/twin applications are documented as consequences/obstructions of
+the machinery in `docs/notes/NEW_COHOMOLOGY_PRODUCTS.md` and the papers.

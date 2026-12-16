@@ -633,3 +633,5 @@ FF INVENTED LEAN PASS (latest): added `lean/Goldbach/FFInventedCohomology.lean` 
 
 NEW COHOMOLOGY PRODUCTS (latest): `NEW_COHOMOLOGY_PRODUCTS.md` proposes new outputs from invented FF cohomology: coprime-restricted local complex C(f;k)=tensor C_P(k) with chi=mu(f)1_(f,k)=1 (new Lemma BC model), divisor-switching/affine-fibration exact package, Witt-character expansion identities, conjectures (uniform slice Betti/small-model, uniform Witt L-infinity, glued cross-h complex), extensions to higher-genus/Dedekind/multivariate/multiple forms, and next steps.
 
+MACHINERY REORG + STEP1 (latest): created MACHINERY.md hen-first index; implemented/verified coprime-restricted local complex C(f;k): scripts/ff_local_complex_probe.py (1926 (f,k) pairs in F_3[t],F_5[t], exact chain matrices/homology/Euler 0 mismatches) and Lean FFLocalComplex.lean (Euler product/status identities); updated README/ENFORCERS/papers.
+
