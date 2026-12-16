@@ -892,3 +892,5 @@ MATH PHYSICS IMITATION AC2 (latest): trace-determinant identity bookkeeping no S
 NONABELIAN TOEPLITZ ATTEMPT (latest): Heisenberg H3 nonabelian Plancherel verified; candidates Heisenberg/Weil/GL2(Fq); nonabelian Selberg needs Haar/ensemble/product potential absent from Lambda weights; local reps no zero-pair/level bound. No AC2 proof.
 
 NONABELIAN HAAR ENSEMBLE ATTEMPT (latest): uniform Dirichlet-char Haar gives total/diagonal not variance K_off; Heisenberg/SL2/GL2(Fq) Haar Toeplitz gives representation constants not Lambda/zero kernel; U(N) Haar Toeplitz is heuristic; no product-form potential matches arithmetic correlations/variance. No proof.
+
+NONABELIAN HOMOLOGY ENSEMBLE (latest): finite-group Q cohomology degree0 only; modular/Hochschild torsion congruences; equivariant orbit decomposition; Deligne-Lusztig genuine weights only finite field local GL2(Fq); automorphic/Shimura cohomology no zeros/short window. No K_off bound.
