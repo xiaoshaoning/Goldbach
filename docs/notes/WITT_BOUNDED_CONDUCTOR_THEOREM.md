@@ -92,8 +92,12 @@ Let `chi` be a character of `G_L=(F_q[t]/t^L)^x` trivial on
 - The finite conductor-stratification probe (`ff_witt_conductor_probe.py`)
   shows top conductor dominates for `L>=3`, so one cannot reduce growing
   `L` to this bounded-conductor theorem by truncating the conductor tower.
-  The remaining open problem is genuinely uniformity in `L->infty`.
-- The proof also makes transparent that the obstruction to T2 is not the
-  absence of a Weil bound for individual Witt characters, but the
-  exponential/polynomial-in-`L` prefactor from the growing L-polynomial
-  degree and number of characters.
+  The remaining open problem for this Fourier/L-function route is
+  uniformity in `L->infty` (other methods not using individual Weil bounds
+  are not ruled out).
+- The proof makes transparent that the obstruction to the triangle-bound
+  Fourier route is not the absence of a Weil bound for individual Witt
+  characters, but the exponential/polynomial-in-`L` prefactor from the
+  growing L-polynomial degree and number of characters.  This is an
+  obstruction to this route, not a no-go theorem for all conceivable
+  uniform methods.

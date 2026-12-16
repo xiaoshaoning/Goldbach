@@ -655,5 +655,5 @@ RESEARCH TARGETS & COUNTEREXAMPLES (latest): `RESEARCH_TARGETS_AND_COUNTEREXAMPL
 
 COPIME-UABS FINITE SCALING (latest): scripts/ff_coprime_uabs_probe.py checks all Q,k,D: F3 max ratios 1.33-1.73 (deg<=4), F5 2.24-3.20 (deg<=3), no trend/counterexample. Finite only.
 
-T2 BOUNDED CONDUCTOR THEOREM (latest): `WITT_BOUNDED_CONDUCTOR_THEOREM.md` proves T2 for every fixed bounded conductor L<=L0: |B_L(R)|<=C(q,L0)d^{L0-1}q^{(d-L)/2} via principal char + function-field Weil RH for Dirichlet L-polynomials (degree M<=L) + Fourier inversion; in particular L<=p proved. Uniformity in growing L remains the sole open obstruction (q^{L/2}d^L prefactors).
+T2 BOUNDED CONDUCTOR THEOREM (latest): `WITT_BOUNDED_CONDUCTOR_THEOREM.md` proves T2 for every fixed bounded conductor L<=L0: |B_L(R)|<=C(q,L0)d^{L0-1}q^{(d-L)/2} via principal char + function-field Weil RH for Dirichlet L-polynomials (degree M<=L) + Fourier inversion; in particular L<=p proved. Uniformity in growing L remains the open obstruction for this Fourier/individual-Weil-bound route (q^{L/2}d^L prefactors); not a no-go for all methods.
 
