@@ -697,3 +697,5 @@ D2 EXACT VANISHING RANK (latest): ff_slice_vanishing_rank_probe.py verifies para
 
 D3 EXCEPTIONAL VALUES (latest): corrected VC for D>=3: singular locus persists, use finite equisingular exceptional set Exc_D. ff_slice3_special_values_probe.py (p=7,11; d=4,5) finds d4 (4); d5 (4,1),(3,2); all worse partition clusters. D2 exact O(d^2) base; general VC open.
 
+CODIM-D STRATUM COUNT (latest): D=3 counts: (4) d-3, (3,2) (d-3)(d-4), (2,2,2) C(d-3,3), sum C(d-1,3). Pattern D=1,2,3 total C(d-1,D). If persists with nonzero local vanishing ranks, VC(d) is false at D~d/2 since C(d-1,D) exponential >> p(d)d^C; subexp Betti target not disproved but relative VC route blocked.
+

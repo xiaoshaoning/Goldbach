@@ -312,3 +312,42 @@ type; the finite check supports the equisingular/partition description.
 The `D=2` exact count `C(d-1,2)` remains the base case; for growing `D`
 one needs to bound vanishing-cycle cohomology over equisingular
 exceptional values via higher-multiplicity cluster partitions.
+
+
+## D=3 codimension-3 strata and the C(d-1,D) pattern
+
+For `D=3`, the finite exceptional set comes from codimension-3
+root-multiplicity strata (since the fixed-high-coefficient slice has
+codimension `D=3` in coefficient space).  The codimension-3 partitions and
+their intersection counts with a generic slice are:
+- `(4)`: `d-3` points (`f'''(r)=0` has degree `d-3`);
+- `(3,2)`: `(d-3)(d-4) = 2 C(d-3,2)` (degree of `Disc(h)(r)` where
+  `f=(t-r)^3 h`; verified `d=5,6,7`: `2,6,12`);
+- `(2,2,2)`: `C(d-3,3)` (checked `d=6,7,8`: `1,4,10`; `d=6,7` via
+  explicit elimination, `d=8` via lex Groebner degree 10).
+
+Summing:
+\[
+  (d-3)+(d-3)(d-4)+inom{d-3}{3}=inom{d-1}{3}.
+\]
+Combined with `D=1` (`C(d-1,1)=d-1`) and `D=2` (`C(d-1,2)`), the total
+number of codimension-`D` exceptional points is
+\[
+  inom{d-1}{D}\qquad(D=1,2,3).
+\]
+This suggests the general conjecture that the total intersection degree
+of all codimension-`D` root-multiplicity strata with a generic `D`-plane
+slice is `C(d-1,D)`.
+
+**Warning:** if this general pattern holds and each codimension-`D` point
+carries a nonzero local vanishing cycle, then at `D~d/2`
+\[
+  \sum_{t\in\mathrm{Exc}_D} B(\mathrm{Van}_t)
+  \gtrsim inom{d-1}{D}\sim 2^d/\sqrt d,
+\]
+which is exponentially larger than `p(d)d^C=exp(O(sqrt d))`.  Thus the
+stated `VC(d)` bound is **false** if the pattern persists with nonzero
+local ranks.  The subexponential Betti target itself is not disproved
+(slice cohomology can be much smaller than the sum of vanishing cycles by
+cancellation), but the relative vanishing-cycle route via codimension-`D`
+exceptional points cannot prove it.
