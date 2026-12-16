@@ -94,3 +94,45 @@ and test diophantine-frequency decay.
    it inherently lose K?
 
 This programme initiates the needed analytic directions; no proof yet.
+
+## Finite operator-moment recheck (steps 1-3)
+
+### Step 1: sign-preserving r-Cauchy and matrix moment
+Ran `qy_r_cauchy_probe.py` (N=10000) and `qy_matrix_operator_probe.py`
+(N=5000):
+- `Qr_signed/Qr_abs` = `0.044, 0.061, 0.072, 0.060, 0.026` for
+  K=10,20,40,80,160: sign-preserving Cauchy cancellation holds at
+  ~3-7%.
+- `T3W^2/(R*Qr)` = `0.061..0.146` in this range, so the `r`-Cauchy
+  route loses only a moderate factor, not the full polynomial loss.
+- However the operator matrix `M=GG^T` is positive semidefinite with
+  nearly rank-one spectrum (`spectral_radius ~ 0.97 ||M||_F`,
+  eigenvalues essentially one positive mode and zeros); naive
+  operator-norm/row-sum bounds cannot capture the signed cancellation.
+  Need a signed/oscillatory estimate or an explicit decomposition of
+  the dominant mode, not a spectral-norm bound.
+
+### Step 2: minor-arc/Kloosterman target
+The minor-arc requirement remains a bilinear exponential-sum bound for
+`km-dℓ=h` with Möbius weights at rational frequencies of growing
+denominator `q~N^{θ'}`.  Classical Kloosterman/Weil bounds apply to
+complete sums in the modulus; after fixing `k` the `m`-sum is a
+Möbius-twisted linear exponential sum at frequency `θ k`, for which only
+Davenport `N/L^A` or GRH-with-`q^{1/2}`-loss bounds are available (see
+`TWISTED_MU_LITERATURE.md`).  No exponent closes the minor-arc gap; the
+required range `q<=N^{θ'}` with square-root cancellation is not covered.
+
+### Step 3: AC2/OFF-CHAR alternative
+Existing finite diagnostics (`ac2_dirichlet_family_probe`,
+`ac2_complex_char_probe`, `ac2_complex_logx_scan`) show the normalized
+character second moment is small at `log x>=2` (`max_a/φT ~1.2-1.8`),
+but no proof of `C2^strong` exists.  The boundary smoothing obstruction
+`φ(q)^2 H` and off-diagonal short-window `Λ×Λ` pair correlation remain;
+no new finite test changes the target.  Historical large-sieve/spectral
+input with sharp `T` is still missing.
+
+### Status
+Twin Type II/AC2 finite diagnostics remain encouraging
+(sign-preserving QY cancellation, small normalized AC2 moments), but the
+required analytic operator/Kloosterman bound and `C2^strong` are still
+open.  No FF/Z-side theorem improved in this pass.

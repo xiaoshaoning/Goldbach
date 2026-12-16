@@ -788,3 +788,5 @@ TCHAR EXTENDED + ATTEMPTS (latest): p3 n6/7,e3 max ratios2.455/2.532; p5 n5,e2 1
 TCHAR N8-N9 + STEPS (latest): p3 n8/9 e3 max ratios2.020/3.136, |T_F|0.513/1.593; still polynomial/moderate. Twisted L/Rankin-Selberg lacks FF shifted-convolution input; cross target exact, needs Kuznetsov with fixed phase; pivot options listed. No proof.
 
 ALL-K CROSS PROBE (latest): ff_cross_allk_probe.py p3 n4-6 S2/qn O1 max1.016; cross mostly negative/comparable; supports decomposition but no proof. Twisted bilinear stuck at character twist; decision: FF averaged S2 on hold, pivot Z-side Twin Type II/AC2.
+
+Z-SIDE PROBES (latest): qy_r_cauchy signed/abs .026-.072, T3W²/(R Qr)<=.146; matrix M PSD rank1 dominant => naive operator norm insufficient. Minor arc Kloosterman gap remains; AC2 C2strong still open. No theorem improved.

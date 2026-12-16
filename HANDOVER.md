@@ -473,3 +473,5 @@ the folder to a local disk first, or run
    TChar scaling extended to n=9; twisted Rankin-Selberg/cross large-sieve attempts documented.
 
    All-k cross-character probe completed; FF averaged S2 on hold; pivot to Z-side Twin Type II/AC2.
+
+   Rechecked QY r-Cauchy/matrix probes and minor-arc/AC2 status; sign cancellation holds but rank1 matrix blocks operator-norm proof.
