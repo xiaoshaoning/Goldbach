@@ -435,3 +435,5 @@ the folder to a local disk first, or run
    p5 n4 random D3 S4=-1250; char x4+25x2+625 rank4 roots |x|=5; good-prime Betti confirmed.
 
    D4 abstract S5 reflection model and p2 d7 D4 trace sequence added; spectral data synthesized.
+
+   D4,d7 p2 n1..6 sequence gives rank5 inconsistency; normalized +-3 O1.

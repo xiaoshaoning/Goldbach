@@ -1354,3 +1354,47 @@ If the D=4 `n>=5` trace or further good-prime data show normalized
 growth, revert to analytic FF (Sawin/AP, affine-box Mu cancellation,
 residual 4515 fields), Z-side Twin Type II, AC2/OFF-CHAR, or
 growing-shift Goldbach, as documented.
+
+## D=4,d=7,p=2 traces through n=6 (steps 1-5)
+
+OpenMP C probes (`ff_trace_D4_d7_p2_n5.c`, `_n6.c`) extend the
+`Q=t^7+t^6`, `D=4` sequence over `F_{2^n}`:
+\[
+  S_4 = 0,\ 0,\ 192,\ 0,\ 0,\ -12288 \quad(n=1,\dots,6).
+\]
+Normalized by `q^{D/2}=q^2`:
+- `n=3,q=8`: `192/64=3`;
+- `n=6,q=64`: `-12288/4096=-3`.
+So normalized traces stay `O(1)`.
+
+However, assuming rank `5=C(5,4)`, Newton identities from `p1=0,p2=0,
+p3=192,p4=0,p5=0` give `e1=e2=e4=e5=0, e3=64`, i.e. char poly
+`x^5-64x^2`, which predicts `p6=+12288`, whereas the computed value is
+`-12288`.  Hence the rank-5 truncation is **inconsistent**: either the
+cohomology at `D=4` has additional degrees/eigenvalues (rank >5), or
+the slice Betti formula `C(d-2,D)` fails at `D=4`.  More trace terms
+(n>=7) or a full cohom-degree computation is needed.  This is the first
+generic good-prime test at `D=4` and it reveals a new warning beyond
+`D=2,3`.
+
+## Step status (this pass)
+
+**Step 1 (D4 rank-5 test).**  Not confirmed; n=1..6 yields an
+inconsistent rank-5 Newton fit.  Needs n>=7/all cohom degrees.
+
+**Step 2 (geometric D4,d6 matrices).**  Still only the abstract S5
+standard-reflection model; actual geometric cluster matrices remain
+unconstructed.
+
+**Step 3 (spectral synthesis).**  Good-prime `D=2,3` spectra are
+bounded by `q^{D/2}`; the `D=4,p=2` sequence has normalized traces
+`±3` at n=3,6 but rank/fit inconsistency shows the spectral degree
+structure at D=4 is not yet understood.
+
+**Step 4 (TRACE viability).**  Normalized traces remain `O(1)` in all
+available data, so `TRACE` is still viable; however the rank/cohom-degree
+formula at `D=4` must be resolved before claiming a general theorem.
+
+**Step 5 (fallback).**  Fallback routes unchanged: analytic FF
+(Sawin/AP, affine-box Mu cancellation, residual 4515 fields), Z-side
+Twin Type II, AC2/OFF-CHAR, growing-shift Goldbach.
