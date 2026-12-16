@@ -1233,3 +1233,42 @@ uniformly in generic `(Q,d,D)`.
 
 **Step 5 (`D=4` and fallback).**  Explicit `D=4,d=6` local reflection
 matrices remain unconstructed.  Fallback routes remain as documented.
+
+## Good-prime checks and random generic Q (steps 1-4)
+
+**Step 1 (d=6,D=3 at p=5).**  Since `p=3` divides `d=6`, the
+`p=3` spectral data may have bad reduction.  At `p=5`:
+- sparse `Q=t^6+t^5`: `S_3=5,-25,125` for `n=1,2,3` (geometric,
+  degenerate/special);
+- random high coefficients (`c5=2,c4=3,f_c3=3`):
+  `S_3=0,-50,0` for `n=1,2,3` (not geometric; the `n=3` value `0`
+  computed by `ff_trace_p5n3_D3_random.c`).
+Thus generic `d=6,D=3` is not the sparse geometric sequence; `n=4`
+would be needed to recover the full rank-4 char poly at p=5, but the
+first three values already show non-degeneracy.
+
+**Step 2 (good-prime d=5,D=2 random Q at p=7).**  Choose
+`Q=t^5+2t^4+3t^3` (high `f` coefficients `c4=2,c3=3,c2=-1`).
+`ff_trace_p7n3_random.c` and the extension probe give
+\[
+  S_2(F_{7^n})=9,\ 45,\ 57\quad(n=1,2,3).
+\]
+Newton gives `e1=9,e2=18,e3=-62`, characteristic polynomial
+\[
+  x^3-9x^2+18x+62,
+\]
+with roots of magnitudes `1.708, 6.024, 6.024`, all `< q=7`.
+Normalized traces `9/7=1.29`, `45/49=0.92`, `57/343=0.17` stay
+`O(1)` and decay.  This removes the earlier sparse-`Q` ambiguity and
+confirms bounded/pure-ish weights at a good prime.
+
+**Step 3 (D=4 matrices).**  Still not constructed; the open finite
+`D=4,d=6` task remains.
+
+**Step 4 (weighted trace).**  Good-prime generic data (`p=7,d=5,D=2`
+roots `<q`; `p=3,d=6,D=3` roots `<q^{3/2}`; `p=5` non-geometric)
+support eigenvalues bounded by `q^{D/2}` and `O(1)` normalized traces.
+The weighted phase-cancellation target remains the main FF route.
+
+**Step 5 (fallback).**  Fallback routes remain unchanged if later good
+prime higher-degree data show growth.
