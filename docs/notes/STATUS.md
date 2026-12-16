@@ -707,3 +707,5 @@ DUALITY/TARGET REVISION (latest): finite traces not symmetric D<->d-1-D (d4 q3 -
 
 TRACE CANCELLATION MODEL (latest): alternating sign (-1)^{D-j} across codim-j strata reduces C(d-1,D) to alternating partial sum C(d-2,D) (ff_alternating_strata_probe.py). Middle D remains ~2^d/sqrt d exponential; sign alternation across strata insufficient for TRACE(d). Need same-stratum Frobenius phase cancellation or horizontal Leray monodromy; top slice zero shows global cancellation.
 
+HORIZONTAL MONODROMY D2 (latest): ff_burau_monodromy_probe.py: monodromy on H_c^1(U_1,L) is reduced Burau t=-1; common invariants/coinvariants dim1 for m=d-1 even (d odd), 0 for m odd (d even), m=2..8. Horizontal invariant term <=1 for D=2; top-slice vanishing also needs exceptional terms.
+

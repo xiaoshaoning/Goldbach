@@ -96,6 +96,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/elliptic_curve_machinery_probe.py` | finite elliptic-curve Frobenius/Hasse checks: all nonsingular short Weierstrass over F_3,F_5,F_7 | checked 68 curves, failures=0 (Hasse, H^1 root weight, trace formula) |
 | `scripts/ff_coprime_uabs_probe.py` | finite Coprime-UABS ratios for all Q,k,D in F3[t] deg<=4 and F5[t] deg<=3 | F3 max ratios 1.33-1.73; F5 2.24-3.20; no finite counterexample |
 | `scripts/ff_braid_sign_betti_probe.py` | Orlik–Solomon sign-isotypic Betti for full braid config d=2..5; Hilbert dims correct, all sign Betti 0 | finite diagnostic |
+| `scripts/ff_burau_monodromy_probe.py` | reduced Burau t=-1 horizontal invariant dims for D=2, m=2..8 | pattern 1 even m, 0 odd |
 | `scripts/ff_alternating_strata_probe.py` | verify alternating codim-stratum sum A(D)=C(d-2,D); middle remains exponential | identity verified |
 | `scripts/ff_high_D_vanishing_probe.py` | finite check S_{d-1}=0 for (q,d)=(3,3),(3,4),(5,3) | all zero |
 | `scripts/ff_slice_D4_count_probe.py` | D=4,d=6 codim-4 partition counts with root symmetry; total C(5,4)=5 | pass |

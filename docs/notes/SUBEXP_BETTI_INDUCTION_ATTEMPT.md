@@ -474,3 +474,33 @@ What would be needed beyond this model:
 
 Status: model sign alternation does not suffice; the remaining task is
 same-stratum/local-monodromy or horizontal cancellation.
+
+
+## Horizontal monodromy at D=2: reduced Burau at t=-1
+
+For the projection `p_2: U_2 -> A^1` (`t=c_1`), the generic fiber is
+`U_1 = A^1` minus the `m=d-1` roots (in `c_0`) of `Disc(c_0,t)`.  The
+Kummer sign local system has monodromy `-1` around each puncture, and
+`H_c^1(U_1,L)` has dimension `m-1=d-2`.
+
+As `t` moves around the discriminant curve's critical values, the roots
+of `Disc(c_0,t)` braid.  On `H_c^1` this is the reduced Burau
+representation at `t=-1`; the standard block
+`[[1-t,t],[1,0]]` becomes `[[2,-1],[1,0]]`, and the all-ones vector is
+quotiented out.  `ff_burau_monodromy_probe.py` computes common
+invariants/coinvariants of all braid generators for `m=2..8`:
+\[
+  \dim(H_c^1)^{B_m} =
+  \dim (H_c^1)_{B_m} =
+  \begin{cases}
+    1,& m \text{ even } (d\text{ odd}),\\
+    0,& m \text{ odd } (d\text{ even}).
+  \end{cases}
+\]
+Thus the horizontal invariant term in the Leray spectral sequence is at
+most one-dimensional for `D=2` (and vanishes for even `d`); for `D=2`
+this confirms strong horizontal cancellation but by itself does not
+produce the full top-slice vanishing (there are also exceptional
+vanishing-cycle terms).  It gives a concrete monodromy computation to
+generalize to the higher `R^{D-1}p_*L` (`D>=3`) where the braid/Gassner
+representation is higher-dimensional.

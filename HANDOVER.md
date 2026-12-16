@@ -398,3 +398,4 @@ the folder to a local disk first, or run
    Top slice D=d-1 vanishes by translation/full-space acyclicity; finite S=0 checked.
    Duality test negative; primary target revised to trace cancellation TRACE(d).
    Alternating codim-stratum signs reduce C(d-1,D) to C(d-2,D), still exponential; needs same-stratum/horizontal cancellation.
+   D=2 horizontal monodromy identified with reduced Burau t=-1; invariant dims 1/0 by parity.
