@@ -1047,3 +1047,53 @@ from the cluster cohomology.
 show normalized trace growing with `d`, fall back to analytic FF
 routes, Z-side Twin Type II, AC2/OFF-CHAR, or growing-shift Goldbach,
 as documented in the corresponding notes.
+
+## Prime scan and higher-D extension traces (steps 1-2, with warning)
+
+`ff_trace_prime_scan_probe.py` extends normalized base-field traces to
+`p=5,7` (`d=4..7`, `D=1,2,3`): max normalized `|S_D|/q^{D/2}` is
+`2.646` at `(p,d,D)=(7,7,1)`, and all cases stay `O(1)`-few.
+
+`ff_trace_extensions_D3_probe.py` computes `d=6,D=3,Q=t^6` over
+`F_{3^n}`:
+\[
+  S_3 = -6,\ 72,\ -702 \quad(n=1,2,3).
+\]
+Normalized by `q^{3/2}=(3^n)^{3/2}`, values are
+`1.155, 2.667, 5.0`, growing with extension degree `n`.  This is a
+warning: either the cohomology is not concentrated in degree `D`, or
+the rank-3/degree-`D` truncation used above is incomplete.
+
+Similarly, treating the `p=7,d=5,D=2` sequence `18,-72,57` as the full
+rank-3 power sums produced a cubic with roots of magnitude
+`12.6,11.4,11.4 > q=7`, which is incompatible with the expected weight
+bound for a single pure degree-2 cohomology group.  The likely
+explanations are:
+1. additional cohom degrees (`H_c^3`, `H_c^4`) contribute to the trace;
+2. the slice Betti formula `h_c^D=C(d-2,D)` (and `h_c^3=0` etc.) is
+   incomplete;
+3. the characteristic polynomial has degree larger than 3, so three
+   power sums do not determine the eigenvalue multiset.
+
+Therefore the earlier statement that `p=7` gives a rank-3 characteristic
+polynomial is **not justified**; it is only the degree-3 truncation of
+the first three power sums.  The qualitative conclusion (normalized
+trace over base fields stays `O(1)` and generic `Q` traces are bounded)
+survives, but the exact characteristic polynomial/weight analysis requires
+the true Betti numbers and all cohom degrees.
+
+## Steps 3-5 status
+
+**Step 3 (`D=4` matrices).**  Still not constructed; the `D=4,d=6`
+stratum count and predicted `h_c^4=1` remain numerical only.
+
+**Step 4 (FF decision).**  Base-field prime scan supports `TRACE(d)`
+`O(1)` scaling, but the extension-`n` growth at `D=3` and the `p=7`
+degree-truncation warning show that the spectral/weight model is not
+settled.  Need recompute actual cohom degrees/Betti (Euler
+characteristics, Poincare duality) before claiming a weighted trace
+theorem.
+
+**Step 5 (fallback).**  If full cohom-degree computation shows
+Betti-scale/extension growth, revert to analytic FF routes, Z-side Twin
+Type II, AC2/OFF-CHAR, or growing-shift Goldbach as documented.

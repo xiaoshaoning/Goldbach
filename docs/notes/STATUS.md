@@ -736,3 +736,5 @@ EXTENSION TRACES / WEIGHTED TARGET (latest): ff_trace_extensions_probe.py: p2 S2
 EXTENSION CHAR POLY / STEPS 1-5 (latest): p3 d5 D2 S=3,-9,27 -> char poly (x-3)(x^2+9), eigenvalues 3,3i,-3i = q*roots unity; p7 n2 ratio -4, n3 still heavy/Sage target; p7n3 timeout noted. D4 matrices still open. Weighted root-of-unity trace target formulated; fallback unchanged.
 
 P7N3 + GENERIC Q (latest): C probe S2(F343)=57, p7 seq 18,-72,57; char poly x^3-18x^2+198x-1639 roots mags 12.6,11.4,11.4 ~1.8q mixed weights, normalized trace decays. Generic Q=t5+t4: p2 all0; p3 5,5,-19 normalized O1/decay. Weighted trace bound still supported; root-unity description too narrow. D4 matrices still open; fallback unchanged.
+
+PRIME SCAN + D3 EXTENSIONS (latest): p5,7 base scan normalized max2.646 O1. D3 p3 extensions S3=-6,72,-702 normalized grows 1.15->5 over n; p7 rank3 truncation roots >q warning: cohom not necessarily degree D/rank3; Betti formula/cohom degrees need recomputation. D4 matrices open; weighted trace model unsettled; fallback unchanged.
