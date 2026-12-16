@@ -114,7 +114,7 @@ remaining possibilities are:
   set than the gcd graph.
 
 
-## Route 1 continued: bounded free dimension D gives growing-L theorem
+## Route 1 continued: bounded free dimension D gives growing-L theorem (further limits in `ROUTE1_FURTHER_ANALYSIS.md`)
 
 With `L=d-D+1` and fixed `D<=D0`, the T2 sum is a quadratic-character sum
 of the discriminant in `D` free variables (scalar + `D-1` high

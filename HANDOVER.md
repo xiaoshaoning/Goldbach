@@ -380,3 +380,4 @@ the folder to a local disk first, or run
    Added COEFF_FOURIER_OBSTRUCTION.md and ff_coeff_fourier_probe.py: translation changes rank, DFT not sparse.
    Attempted routes1-3; added THREE_ROUTES_1_2_3_ATTEMPTS.md and ff_fiber_matching_probe.py.
    Routes1-3 continued: bounded-D growing-L T2 theorem; monomial pairing edges better but noncanonical.
+   Added ROUTE1_FURTHER_ANALYSIS.md: boundary axes leave central d^{min(D,L)} barrier; next uniform Betti/4th moment.

@@ -671,3 +671,5 @@ ROUTES 1-3 ATTEMPTED (latest): `THREE_ROUTES_1_2_3_ATTEMPTS.md`: R1 t-adic exact
 
 ROUTES 1-3 CONTINUED (latest): WITT_BOUNDED_CONDUCTOR complement proves T2 for growing L=d-D+1 with bounded D<=D0 via D-variable Weil/Deligne bound; together bounded L and bounded D axes proved, open bulk L,D~d/2. Route2 same bounded-D via discriminant sheaf. Route3 matching probe updated: monomial-difference graph extra0-2 vs gcd2-12; best fixed monomial shift extra0-8; no canonical involution.
 
+ROUTE1 FURTHER ANALYSIS (latest): `ROUTE1_FURTHER_ANALYSIS.md` shows bounded-L and bounded-D theorems leave central L,D~d/2 loss d^{min(D,L)}q^{min/2}; naive Weil/conductor bounds cannot cover all D+L=d+1. Needed: uniform slice Betti, 4th-moment/large sieve over Witt chars, special discriminant cohomology, or averaged transfer. Conductor probe updated with maxB/scale ratios (p3 L3/4 ~1.7-2.33; p5 L3 2.68-4.0).
+

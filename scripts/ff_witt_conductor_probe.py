@@ -88,7 +88,9 @@ def main():
                 rmsB = np.sqrt(np.mean(B * B))
                 rmsLow = np.sqrt(np.mean(Bcos * Bcos))
                 rmsHigh = np.sqrt(np.mean(residual * residual))
-                print(f" L={L} d={d}: rms(B)/scale={rmsB/scale:.3f}, "
+                maxB = float(np.max(np.abs(B)))
+                print(f" L={L} d={d}: maxB/scale={maxB/scale:.3f}, "
+                      f"rms(B)/scale={rmsB/scale:.3f}, "
                       f"rms(trivK)/scale={rmsLow/scale:.3f}, "
                       f"rms(conductor L)/scale={rmsHigh/scale:.3f}, "
                       f"rms(condL)/rmsB={rmsHigh/(rmsB if rmsB else 1):.3f}")
