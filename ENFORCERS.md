@@ -195,3 +195,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_autocorr_decomp.py` | autocorr diag/cross decomposition q=43,47,53 T=100; cross i!=j 78-93%, lags<=10 33-64% | finite diagnostic pass |
 | `scripts/ac2_avg_autocorr_probe.py` | averaged-over-moduli S_q probe q=29..53 T=25..100; S_avg_norm .29-1.37, agg bound matches maxdev within ~10-40% | finite diagnostic pass |
 | `lean/Goldbach/AC2RatioBound.lean` | added deterministic averaged-moduli Cauchy step `ac2_summed_maxdev_bound` | lake env lean exits 0 |
+| `scripts/ac2_shift_max_probe.py` | pointwise max_s |A_s|/(Tlog(qT)) cached q=29..53; avg .28-.60, max 1.04, decreases T | finite diagnostic pass |

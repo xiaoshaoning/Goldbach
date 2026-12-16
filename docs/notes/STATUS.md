@@ -958,3 +958,5 @@ AC2 AVG AUTOCORR (latest): Cauchy over q gives target sum_{q<=Q} S_q << Q^3 T^2 
 AC2 AVG AUTOCORR LEAN (latest): added Lean theorem ac2_summed_maxdev_bound ((sum m)^2 <= N sum S if m^2<=S), compiling; arithmetic S_q bound remains external.
 
 AC2 AVG AUTOCORR T-SCALING (latest): T*S_avg_norm roughly constant ~29-33 actual, ~16-18 CUE (logx100); S_q~c phi^2 T, so averaged target Q^3 T^2 has extra T margin; stronger Q^3 T target plausible; analytic proof still open.
+
+AC2 SHIFT MAX TARGET (latest): pointwise |A_s|<<Tlog^C would give L1/triangle AC2; cached q=29..53 max |A_s|/(Tlog)<=1.04, avg .28-.60 decreasing T. Still needs cancellation across i in A_s (Cauchy loses sqrt phi). Finite diagnostic only.

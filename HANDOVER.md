@@ -643,3 +643,5 @@ the folder to a local disk first, or run
    Added Lean theorem for averaged-moduli Cauchy step in averaged autocorr target.
 
    Observed autocorr S_q~c phi^2 T (T*S_norm constant), giving extra T room in averaged target.
+
+   Added pointwise shift-coefficient bound target/probe; max|A_s|~O(T log) supported.
