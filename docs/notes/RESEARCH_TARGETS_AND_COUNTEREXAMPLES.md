@@ -1,0 +1,176 @@
+# Research targets and counterexample structures
+
+This note focuses the machinery programme on three falsifiable targets and
+four structural counterexamples/obstructions distilled from the finite
+experiments.
+
+## 1. Precise research targets
+
+### Target T1: Coprime-restricted Mobius slice (Coprime-UABS)
+
+For fixed odd prime power `q`, monic `Q,k`, `D=deg h`, let
+\[
+ S_D^{\rm cop}(Q;k)
+   =\sum_{\substack{h\in\M_D\\(Q-h,k)=1}}\mu(Q-h).
+\]
+**Target T1 (poly).** There exist `C(q)>0` and `C>=0` such that uniformly
+for all monic `Q,k`, all `D<deg Q`,
+\[
+ |S_D^{\rm cop}(Q;k)| \le C(q)\,(\deg Q)^C\,q^{D/2}.
+\]
+(The `d^C` loss is harmless for the FF transfer; even `q^{D/2+eps}` with
+fixed `q` would give an exponential saving.)
+
+**Why this target.** The chain-level local complex
+\[
+ C(f;k)=\bigotimes_{P\mid f}C_P(k),\qquad
+ C_P(k)=[Q\xrightarrow{\mathrm{id}}Q]\ \text{if }P\mid k\text{ or }v_P(f)\ge2,
+ \quad C_P(k)=Q[1]\ \text{otherwise},
+\]
+satisfies `chi(C(f;k))=mu(f)1_{(f,k)=1}`.  Thus T1 is the exact analytic
+vanishing estimate for the Euler trace of the relative complex
+`C^{cop}_bullet(Q;k)=direct sum_h C(Q-h;k)`.  It is the coprime-restricted
+companion of UABS; combining it with the divisor expansion of `Lambda(a+kh)`
+and Sawin-type short-divisor bounds is the intended route to repairing
+Lemma BC.
+
+**Finite evidence.** Local-complex Euler/homology checks: 1120 pairs
+(F_3, deg<=3) and 806 pairs (F_5, deg<=2), 0 mismatches.  The naive
+dimension ratio is modest on small boxes (max chain/hom 9 for F_3, 4 for
+F_5), but no asymptotic uniformity is proved.
+
+**How to falsify/refute T1.** Find `q,Q,k,D` with
+`|S_D^{cop}| / q^{D/2}` growing faster than any polynomial in `deg Q`;
+finite searches at larger `p,D,k` could disprove the polynomial form.
+
+### Target T2: Uniform growing-conductor Witt-character L-infinity bound
+
+Let `G_L=(F_q[t]/t^L)^x = H x U_L`, `H=F_q^x`,
+`U_L=1+tF_q[t]/t^L` (order `q^{L-1}`, a p-group).  For monic degree-`d`
+polynomials `f` with `f(0)!=0`, define for `R in U_L`
+\[
+ a_d(r)=\sum_{\substack{g\in\M_d\\ g\equiv r\ (t^L)}}\mu(g),\qquad
+ B_L(R)=\sum_{s\in H}a_d(sR).
+\]
+Equivalently, if `c_d(chi)=[z^d]1/L(z,chi)` for `chi in U_L^v`,
+\[
+ B_L(R)=\frac1{|U_L|}\sum_{\chi\in U_L^\vee}
+          \overline{\chi(R)}\,c_d(\chi).
+\]
+**Target T2 (Witt-uniform L-infinity).** For fixed `q` there exist
+`C(q)>0,C>=0` such that for all `L,d`,
+\[
+ \max_{R\in U_L}|B_L(R)|
+   \le C(q)\,d^C\,q^{(d-L)/2}.
+\]
+(For `L>d` interpret via the exact degree/valuation split; the main regime
+is `L=d-D+1`.)
+
+**Relation to UABS.** The reciprocal/valuation split reduces the `v_t=0`
+slice sum to `B_L(R)` with `L=d-D+1`; `v_t=1` reduces to `d-1` with
+sign, `v_t>=2` vanishes.  Thus T2 implies UABS (up to scalar/valuation
+terms), which implies Lemma BC and the exact FF threshold.
+
+**Finite evidence / obstruction.** `scripts/ff_witt_conductor_probe.py`:
+after projecting to characters trivial on `K_L=1+t^{L-1}F_q`,
+the exact-conductor-`L` residual carries almost all RMS for `L>=3`
+(`0.97-1.0` for p=3/5, `0.78-0.91` for p=3,L=4); conductor truncation
+does not reduce T2 to a fixed low-conductor problem.  Finite Plancherel
+data are consistent with T2 constants of order 1-2.
+
+### Target T3: Uniform slice Betti/small-model or cross-h differential
+
+For the affine-box family complex
+\[
+ C_\bullet(Q)=\bigoplus_{h\in\M_D}\widetilde C_\bullet(\Delta(P_{Q-h}))
+\]
+one has `chi(C_bullet(Q))=S(Q)`.  The family homology rank equals the
+number of squarefree `Q-h` (roughly `q^D`), while the chain dimension is
+larger; Euler cancellation is much stronger than homology compression.
+
+**Target T3a (small model).** Construct a complex
+`C_•^{small}(Q)` of total dimension `poly(d) q^{D/2}` (or with Euler trace
+computable from a bounded number of Betti classes), functorially in `Q`,
+whose Euler characteristic is `S(Q)` and whose homology encodes the
+discriminant-sheaf trace.
+
+**Target T3b (cross-h/Mayer--Vietoris differential).** Construct a Čech or
+Mayer--Vietoris bicomplex over the divisor cover `{(h,g): g|Q-h}` whose
+total Euler characteristic is `S(Q)` and whose differential couples
+different fibers `h`.  Such a gluing could reduce the direct-sum homology
+rank; naive poset identification fails (see C1).
+
+Finite data (`ff_family_complex_probe.py`): F_3 average chain/hom ~8 and
+`|Euler|/sum|Euler|` ~0.024-0.037; F_5 ratio ~3 and ~0.03-0.12.  Per-fiber
+Morse reduction cannot remove the `~q^D` homology classes--one needs genuine
+cross-fiber differentials.
+
+## 2. Counterexample and obstruction structures
+
+### C1: Naive common-divisor gluing fails Euler preservation
+
+The poset `P_glue(Q,D)` of pairs `(h,g)` with `1<g<Q-h` proper divisor,
+ordered by strict divisor incidence `g|g'` (allowing `h` to change) does
+not satisfy `tilde chi(P_glue)=S(Q)`: in `F_3[t]`, `Q=t^d`, all `D`, it
+matches only 2/9 cases; worst `Q=t^3,D=3`: reduced chi `308` vs `S(Q)=-3`.
+A compatibility variant (`h≡h' mod g'`) also fails (`92` vs `-3`).
+Reasons: empty open divisor complexes (prime `f`) carry `H_{-1}` with
+`mu=-1`, and gluing subtracts intersection Euler characteristics.  Any
+correct glued complex needs explicit boundary/intersection terms.
+
+### C2: Per-fiber Morse compression cannot give a small model
+
+For `C_bullet(Q)`, each squarefree `Q-h` contributes one homology class
+(degree `omega-2`), so total homology rank grows like `q^D`; signed Euler
+cancellation is ~25-42x (F_3) and ~8-30x (F_5) larger than homology
+compression.  Thus Morse reduction inside each fiber preserves the huge
+homology rank and cannot produce a `poly(d)`-dimensional model.
+
+### C3: Conductor truncation fails
+
+The top-conductor residual carries ~`100%` of RMS for `L=3` and ~`80-90%`
+for `L=4`; low-conductor characters do not dominate.  Therefore a proof of
+T2 cannot start by truncating the character tower to bounded conductor.
+It must bound the top Artin--Schreier--Witt conductor directly (or use a
+different uniform sheaf/monodromy argument).
+
+### C4: The coprime local complex has exponential chain dimension
+
+For `C(f;k)`, an acyclic local factor doubles chain dimension while
+contributing zero Euler characteristic; for `f` sharing many primes with
+`k`, chain dimension is `2^{omega}` times the squarefree fiber.  Finite
+max chain/hom ratio reaches 9 (F_3) and 4 (F_5).  Thus the local complex is
+an exact model but not automatically a small one; proving T1 requires
+either a cancellation/Morse reduction in the acyclic factors or a relative
+cohomology vanishing theorem.
+
+## 3. Logical implications and suggested proof routes
+
+- T2 (Witt-uniform L-infinity) + reciprocal valuation split + local complex
+  => UABS/Coprime-UABS => Lemma BC / FF exact threshold.
+- T1 (Coprime-UABS) + Lambda divisor expansion/short-divisor Sawin estimate
+  => Lemma BC (coprime-restricted Lambda x mu).
+- T3a/T3b => T1 (if the small complex preserves Euler trace and has
+  controlled Betti ranks/Frobenius phases).
+- C1/C2 show that a **direct-sum/Morse/naive-poset** approach cannot prove
+  T3; a Čech/Mayer--Vietoris or relative-sheaf construction is required.
+- C3 shows that **conductor truncation** cannot prove T2; a direct
+  topology on `U_L`/uniform Artin--Schreier--Witt sheaf bound is needed.
+- C4 shows that the **coprime local complex** must be accompanied by an
+  acyclic-factor reduction/relative vanishing estimate.
+
+## 4. Next experiments/proofs
+
+1. Compute the exact Čech/Mayer--Vietoris bicomplex of the divisor cover
+   `V_g={h:g|Q-h}` for small `Q,D` and test whether adding intersection
+   corrections restores Euler characteristic while reducing homology.
+2. Test T1/T2 at larger finite fields/degrees to see whether ratios remain
+   bounded or show any polynomial/linear trend; specifically search for
+   counterexamples to polynomial forms.
+3. Restrict T2 to `L<=p` (truncated logarithm) and try a direct finite
+   field exponential-sum bound for the additive character transform; even
+   a proof for `L<=p` with uniform `q` would be a new theorem.
+4. Relate T1 over Dedekind/affine elliptic curves to P_E(T) coefficients
+   and class-group characters; look for a restricted `g=1` theorem.
+5. Formalize T1/T2/T3 as Lean definitions/propositions (with analytic
+   inputs as conditions) so future proof progress is machine-checkable.

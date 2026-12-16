@@ -34,7 +34,7 @@ of the cohomological/homological/tensor tools ("the hen").
    - explicit formula, Weil-form finite compression/Gabor/Farey methods,
      Dwork--Cartier structures.
 
-## New mathematical targets (see `docs/notes/NEW_COHOMOLOGY_PRODUCTS.md`)
+## New mathematical targets (see `docs/notes/NEW_COHOMOLOGY_PRODUCTS.md` and `docs/notes/RESEARCH_TARGETS_AND_COUNTEREXAMPLES.md`)
 
 - Coprime-UABS and relative-vanishing estimate for the local complex
   `C(f;k)` (repairs/extends Lemma BC);

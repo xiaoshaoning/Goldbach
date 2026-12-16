@@ -651,3 +651,5 @@ ELLIPTIC AFFINE IDEAL PROBE (latest): added elliptic_affine_ideal_probe.py and d
 
 ELLIPTIC CLASS CHARACTER PROBE (latest): scripts/elliptic_class_character_probe.py verifies Cl(A)=E(F5)=C9 for E:y2=x3+x+1; B1/B2 class distributions; twisted Hecke L_A(chi,T) and inverse Mobius coefficients degrees1-2 vs direct squarefree counts: 27 checks, 0 failures; Fourier inversion/Parseval on C9 diff3.6e-15. Exact class-group abelian bookkeeping only; BSD data absent.
 
+RESEARCH TARGETS & COUNTEREXAMPLES (latest): `RESEARCH_TARGETS_AND_COUNTEREXAMPLES.md` focuses T1 Coprime-UABS, T2 Witt-uniform L-infinity (normalized q^{(d-L)/2}), T3 uniform slice Betti/small-model/cross-h; counterexamples C1 naive gluing fails (2/9 matches; 308 vs -3), C2 per-fiber Morse impossible (#squarefree ~q^D), C3 conductor truncation fails (top conductor ~100%), C4 coprime local complex exponential chain dimension; implications/proof routes/next experiments recorded.
+
