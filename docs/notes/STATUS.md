@@ -719,3 +719,5 @@ P3 D4 MONODROMY TEST (latest): d4,D3 top slice; p3 fiber h_c2=1, one codim3 exce
 
 P3 D5 SPECIAL VALUES (latest): ff_p3_d5_special_values_probe.py gives explicit four exceptional t=c2 values (2 type (4), 2 type (3,2)) for d5 c4=1,c3=2; local Picard-Lefschetz matrices still to construct.
 
+P3 D5 NODE MONODROMY (latest): ff_p3_d5_node_monodromy_probe.py cubic nodes P_t; (3,2) transpositions, (4) sign flips; all det -1; node invariants0. Extra odd line determinant char hypothesis -> total invariants0; hypothesis open.
+

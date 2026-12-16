@@ -647,3 +647,34 @@ punctures: two of type `(4)` and two of type `(3,2)`.  The local
 Picard-Lefschetz transformations at these four points are still to be
 constructed; this probe provides their exact locations and confirms the
 codimension-3 count `2+2=4=C(4,3)`.
+
+
+## Direct `p_3` monodromy at `d=5`: node subspace
+
+For `d=5`, the three nodes of the plane discriminant curve are
+parameterized by roots `u` of the cubic
+\[
+  P_t(u)=5u^3+6u^2+4u+2-t=0 ,
+\]
+where `u=r+s` for the two double roots and `v=rs` is rational in `u,t`.
+The crucial split is:
+- the branch values of `P_t` are exactly the two `(3,2)` exceptional
+  values; loops around them give transpositions of two node roots;
+- the two `(4)` exceptional values are unbranched in `u`, but at each a
+  node discriminant `Delta=u^2-4v=(r-s)^2` vanishes, giving a sign flip
+  of one node basis vector.
+
+Numerical continuation around the four exceptional values
+(`ff_p3_d5_node_monodromy_probe.py`) gives the signed permutation
+matrices in a common base labeling:
+- `(3,2)+`: transposition `(0 1)`, signs `(+,+,+)`, determinant `-1`;
+- `(3,2)-`: transposition `(0 2)`, signs `(+,+,+)`, determinant `-1`;
+- `(4)+`: sign flip on coordinate `2`, determinant `-1`;
+- `(4)-`: sign flip on coordinate `1`, determinant `-1`.
+
+Intersecting their fixed subspaces gives **node-subspace invariant
+dimension `0`**.  Every monodromy has determinant `-1`, so the
+determinant character is nontrivial; if the extra `d`-odd line carries
+this determinant character, it also has no invariants and the total
+`p_3` horizontal invariants are `0` for `d=5`.  (That extra-line
+character remains a hypothesis.)

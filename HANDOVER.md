@@ -404,3 +404,4 @@ the folder to a local disk first, or run
    Corrected W model dims match U2 Betti; caveat p2 vs p3 monodromy.
    d=4 p3 monodromy scalar !=1; actual invariants0 vs p2 model1.
    d=5 D=3 four exceptional values computed explicitly.
+   d=5 p3 node monodromy signed permutations computed; node invariants0.
