@@ -79,3 +79,16 @@ is now known to fail for actual slice cohomology at `D=4,d=7` (observed
 rank 3, formula predicts 5).  The Lean theorems remain valid as
 combinatorial identities/conditional recurrence, but must not be cited
 as the actual Betti formula until a corrected rank formula is proved.
+
+## Twin threshold optimization (`TwinThreshold.lean`)
+
+Lean-verified rational-arithmetic claims:
+- parameter constraints for
+  `theta' = 476635/1000000`, `theta = 523366/1000000`, `c' = 1/1000000`;
+- `M1,M2 <= 846/10`;
+- Cor. 6.1 factor `(2 e M)^2 < 211540` using rational upper bound
+  `e < 271828/100000 = 2.71828`;
+- Bagshaw factor `e^2 ((10-theta)/(10-19theta))^2 < 211540`;
+- combined theorem `twin_threshold_211540`.
+Analytic input kept as condition: the rational bound `e < 271828/100000`
+and the analytic derivation of Prop. h-twin/Cor. 6.1 remain external to Lean.

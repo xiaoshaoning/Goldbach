@@ -457,3 +457,5 @@ the folder to a local disk first, or run
    Added FF_BOUNDARY_ALTERNATIVE_IDEAS.md covering six alternative FF boundary ideas and obstructions.
 
    Twin parameter reoptimized: threshold 211540p^2 (Tc 211530, Tb 211255); paper sync pending.
+
+   Added compiled Lean TwinThreshold.lean proving 211540p^2 threshold arithmetic.
