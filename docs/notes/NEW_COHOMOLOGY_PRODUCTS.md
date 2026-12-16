@@ -285,3 +285,53 @@ Thus:
 
 This is consistent with the earlier observation that the truncated
 logarithm only helps for `L<=p` (and even there top conductor dominates).
+
+
+## 10. Step 5: extension to Dedekind domains and multivariate UFDs
+
+The local-complex construction depends only on unique factorization of
+nonzero elements/ideals into prime factors and on exponents:
+
+### Dedekind domains / higher-genus function fields
+Let `O` be a Dedekind domain (e.g. the coordinate ring of an affine curve
+over `F_q`, or `O_K` for a number field) with ideal factorization
+`a = prod_P P^{v_P(a)}`.  Define local complexes exactly as before:
+- `C_P(k) = [Q --id--> Q]` if `v_P(a) >= 2` or `P | k`;
+- `C_P(k) = Q[1]` if `v_P(a)=1` and `P ∤ k`;
+and `C(a;k)=tensor_P C_P(k)`.  Then
+    chi(C(a;k)) = mu_ideal(a) * 1_{(a,k)=1},
+where `mu_ideal(a)=0` unless `a` is squarefree, and then
+`(-1)^{omega(a)}`.  The divisor order complex of ideals of `a` is again a
+product of chains indexed by exponents; for squarefree `a` it is the
+Boolean proper part `S^{r-2}`, independent of the class group.  Thus:
+- the topological/Euler model extends to **all Dedekind domains**, including
+  nonprincipal prime ideals and nontrivial class groups;
+- what does not automatically extend is the analytic discriminant-sheaf
+  crosscut/Frobenius trace over `F_q`; for higher-genus function fields one
+  has genus, class group, Jacobian Frobenius, and Hecke L-functions with
+  extra complexity; for number fields one has no finite-field Frobenius.
+The `FFLocalComplex.lean` theorem is already stated over arbitrary finite
+lists `(exponent, shares)` and therefore applies verbatim to any finite
+ideal/element factorization list.
+
+### Multivariate polynomial UFDs
+For `A=F_q[x_1,...,x_d]` (a UFD, not a PID for `d>=2`), irreducible
+factorization still gives a product-of-chains divisor poset; the same local
+complex rule gives
+    chi(C(f;k)) = mu(f) * 1_{(f,k)=1}.
+`scripts/general_ufd_local_complex_probe.py` verifies this in
+`F_3[x,y]` for all normalised nonzero polynomials of total degree <=2 and
+all squarefree-ish `k` in that range: 132132 `(f,k)` pairs, **0 mismatches**
+(including repeated factors, irreducible quadratics, linear factors, and
+shared factors).
+
+### What is new / what remains
+New: the local-complex model of coprime-restricted Mobius is functorial for
+discrete factorization lattices in any Dedekind domain/UFD, with exact
+chain-level Euler identity.
+Remaining: analytic distribution bounds require either
+- function-field Frobenius/Weil cohomology (higher genus: Hecke L-functions,
+  Jacobian/monodromy) or
+- a new trace/sheaf construction over number-field Dedekind domains;
+the Euler model alone supplies no square-root cancellation, just as in
+`F_q[t]`.

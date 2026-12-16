@@ -54,6 +54,8 @@ of the cohomological/homological/tensor tools ("the hen").
   `scripts/ff_glued_complex_probe.py` (naive glued-family poset tests),
   `scripts/ff_witt_conductor_probe.py` (conductor stratification of the
   Witt-character layer),
+  `scripts/general_ufd_local_complex_probe.py` (multivariate F_3[x,y]
+  extension of the local complex),
   `scripts/ff_aoki_check.py`, `scripts/ff_universality.py`,
   `scripts/tadic_character_probe.py`, etc. (see `ENFORCERS.md`).
 - Lean 4 files in `lean/Goldbach/`:

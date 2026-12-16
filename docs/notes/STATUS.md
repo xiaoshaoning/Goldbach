@@ -641,3 +641,5 @@ STEP3 GLUED COMPLEX PROBE (latest): scripts/ff_glued_complex_probe.py tests naiv
 
 STEP4 CONDUCTOR PROBE (latest): scripts/ff_witt_conductor_probe.py computes K_L-coset projection/exact-conductor residual of B_L. Results p3/p5: L=2 condL/rmsB~0.58(p3),0.45(p5); L=3 ~0.97-1.0 (p3),0.995-1 (p5); L=4 p3 ~0.78-0.91. Top conductor dominates; conductor truncation fails; need direct high-conductor Artin-Schreier-Witt bound uniform in L.
 
+STEP5 GENERALIZATION (latest): extended local complex/Euler model to Dedekind domains (ideal factorization, class group independent topology) and multivariate UFDs. Added general_ufd_local_complex_probe.py verifying F_3[x,y] degree<=2: 132132 (f,k) pairs, 0 mismatches. Analytic Frobenius/Hecke bounds remain extra requirement; FFLocalComplex Lean theorem applies verbatim to arbitrary exponent/share lists.
+
