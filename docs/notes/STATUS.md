@@ -699,3 +699,5 @@ D3 EXCEPTIONAL VALUES (latest): corrected VC for D>=3: singular locus persists, 
 
 CODIM-D STRATUM COUNT (latest): D=3 counts: (4) d-3, (3,2) (d-3)(d-4), (2,2,2) C(d-3,3), sum C(d-1,3). Pattern D=1,2,3 total C(d-1,D). If persists with nonzero local vanishing ranks, VC(d) is false at D~d/2 since C(d-1,D) exponential >> p(d)d^C; subexp Betti target not disproved but relative VC route blocked.
 
+D4 COUNT CHECK (latest): ff_slice_D4_count_probe.py: d6,D4 codim4 partitions (5,1)=2,(4,2)=2,(3,3)=2/2=1 total5=C(5,4). Equal root symmetry divides counts; C(d-1,D) consistent D=1..4.
+

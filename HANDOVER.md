@@ -394,3 +394,4 @@ the folder to a local disk first, or run
    Exact D=2 cusp/node count and total vanishing rank C(d-1,2).
    Corrected VC for D>=3 to equisingular exceptional set; D3 finite probe added.
    D=3 codim strata counts sum C(d-1,3); pattern C(d-1,D) warns VC false at D~d/2.
+   D=4,d=6 check after symmetry: total C(5,4)=5; pattern consistent.

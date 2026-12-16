@@ -351,3 +351,20 @@ local ranks.  The subexponential Betti target itself is not disproved
 (slice cohomology can be much smaller than the sum of vanishing cycles by
 cancellation), but the relative vanishing-cycle route via codimension-`D`
 exceptional points cannot prove it.
+
+
+## First D=4 check (d=6): pattern survives after symmetry
+
+For `d=6`, `D=4` fixes `c5,c4` and leaves `c0..c3` free.  The possible
+codimension-4 root-multiplicity partitions are `(5,1)`, `(4,2)`, `(3,3)`.
+Eliminating the second root from the two high-coefficient equations gives:
+- `(5,1)`: 2 distinct solutions;
+- `(4,2)`: 2 distinct solutions;
+- `(3,3)`: 2 labelled solutions, but swapping the two equal-multiplicity
+  roots gives the same polynomial, so 1 distinct solution.
+
+Total: `2+2+1=5 = C(5,4)`, matching the `C(d-1,D)` pattern
+(`scripts/ff_slice_D4_count_probe.py`).  This shows that equal-multiplicity
+root symmetries must be divided out when counting stratum intersections.
+The general `C(d-1,D)` count remains conjectural, but the `D=1..4` checks
+are consistent.
