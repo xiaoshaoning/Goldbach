@@ -645,3 +645,5 @@ STEP5 GENERALIZATION (latest): extended local complex/Euler model to Dedekind do
 
 ELLIPTIC CURVE MACHINERY (latest): `ELLIPTIC_CURVE_MACHINERY.md` + `elliptic_curve_machinery_probe.py`: etale/Weil H^1 purity/trace applies (68 curves F3/F5/F7 Hasse/weight/trace 0 failures); ideal/divisor local complex extends to affine elliptic curve coordinate ring with class-group independent Euler identity; finite abelian Fourier/orthogonality applies to E(F_q),E[n] but GL2 Frobenius nonabelian; CM case splits via Hecke characters; no direct Goldbach/twin parity gap closure.
 
+BSD COHOMOLOGY ANALYSIS (latest): `BSD_COHOMOLOGY_ANALYSIS.md` explains BSD needs rank-2 Galois/etale H^1(E), Selmer/Sha/regulator/periods/central analytic L-value; invented rank-one incidence/exterior cohomology cannot encode rank-2 Frobenius/Tamagawa/Sha/periods or prove BSD; CM factorizes L into rank-one Hecke chars but still needs periods/regulator/Sha; formal rank-2 determinant extension merely reproduces Euler product. Function-field BSD lives in Artin-Tate/Tate cohomology of surface, not divisor incidence homology.
+
