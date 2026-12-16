@@ -551,3 +551,5 @@ the folder to a local disk first, or run
    Applied Z cohomology/correspondence to AC2; captures tensor-square character/Frobenius algebra but lacks zero spectral complex/divided powers/Weil bound.
 
    Constructed divided-power, spectral zero, growing-q extension forms for AC2; all bookkeeping only, AC2 bound still open.
+
+   Attempted Kakeya/decoupling reduction for AC2 product phase; flat bilinear phase, no curved geometry, arithmetic parity untouched.

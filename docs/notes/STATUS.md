@@ -866,3 +866,5 @@ AC2 EIGHT HISTORICAL FAMILIES (latest): circle method bilinear phase no decoupli
 AC2 COHOMOLOGY CORRESPONDENCE (latest): applied C_{Z,q} twisted exterior/tensor-square; captures finite Fourier/ratio chars and fixed-q Frobenius/Euler factors, but lacks zero spectral complex, divided powers for Lambda prime powers, Hodge/Weil bound, and growing-q compression. No AC2 estimate.
 
 AC2 COHOMOLOGY EXTENSIONS (latest): constructed divided-power sector (all prime powers/Lambda formally, infinite rank), formal spectral zero complex (kernel bookkeeping, zero repulsion open), growing-q compression dimension sum phi²~Q³ no small model. None yields bound; AC2 gap unchanged.
+
+KAKEYA/DECOUPLING AC2 ATTEMPT (latest): product phase flat bilinear mixed Hessian constant; van der Corput/Weil exhausts geometry; prime weights/parity/zero repulsion untouched; no curved reduction found. Hong Wang tools not applicable without new reduction.
