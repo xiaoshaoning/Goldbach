@@ -816,3 +816,5 @@ FAREY MU MOMENT (latest): FFT probe Y20k Q<=400 A/(Q²Y)=0.182-.186 matches diag
 FAREY ERROR PROBE (latest): A-D Err/D within few% (sign varies) for Y10k-40k Q<=Y^.48; large sieve only O(Q²Y) constant; Ramanujan expansion reduces to μ(n)μ(n+h) weighted sums (Chowla/parity). No log-saving proof; pivot away unless new idea.
 
 AVG CHOWLA / RAMANUJAN WEIGHTS (latest): w_Q max~2.6Q rms~.5Q mean~.35Q; averaged absolute Chowla gives Q Y^2/L^C vs target Q^2Y/L^A short by Y/Q~Y^.52; need weighted/second-moment (four-point) Chowla. Route blocked; pivot away.
+
+Z DIAGNOSTIC CONSOLIDATION (latest): summary note Z_DIAGNOSTIC_CONSOLIDATION.md covers QY subspace split/scaling, Farey moment/error/Chowla weight mismatch, AC2, growing-q. Fresh active target chosen: AC2/C2strong dyadic maximal estimate; finite tuning otherwise paused.

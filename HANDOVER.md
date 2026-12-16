@@ -501,3 +501,5 @@ the folder to a local disk first, or run
    Farey error probe completed; offdiag reduces to parity-sensitive μ×μ correlations; route on hold.
 
    Averaged-Chowla/Ramanujan weight analysis: absolute averaged Chowla short by Y/Q; weighted/4-point needed; route on hold.
+
+   Consolidated Z-side negative diagnostics; fresh target AC2/C2strong dyadic maximal estimate.
