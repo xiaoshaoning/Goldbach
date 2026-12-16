@@ -343,3 +343,39 @@ route is the same parity-sensitive target; no proof obtained.
 **Decision.** Record `||K||_F^2<<T^2 log^C(qT)` as the current clean
 sufficient AC2 target.  Pause finite AC2 tuning; pivot if no new
 zero-pair energy theorem appears.
+
+## Correction: off-diagonal `K` energy is the right target (step 1)
+
+The nonprincipal `A_s` (`s!=0`) involves only **off-diagonal** entries
+`K_{i,i+s}` (`i+s != i mod phi`).  Therefore the Cauchy bound should use
+`||K_off||_F^2=sum_{i!=j}|K_{ij}|^2`, not the full Frobenius norm:
+\[
+  \sum_{s\ne0}|A_s|^2
+  =\sum_{s\ne0}\Bigl|\sum_i K_{i,i+s}\Bigr|^2
+  \le \phi(q)\sum_{s\ne0}\sum_i |K_{i,i+s}|^2
+  =\phi(q)\,||K_{\rm off}||_F^2 .
+\]
+Hence the corrected sufficient target is
+\[
+  ||K_{\rm off}||_F^2 \ll T^2\log^C(qT),
+\]
+which avoids the diagonal `K_{ii}` whose energy grows like `phi(q)T^2`
+and would violate the bound for large `q`.
+
+Finite values from `ac2_ratio_l2_probe.py`:
+- q=5,T=30,logx=10: off2=242; `off2/(T²log²(qT))=0.011`;
+- q=7: off2=1024; ratio `0.040`;
+- q=11: off2=4904; ratio `0.162`.
+Thus the corrected off-diagonal target is supported even better by the
+data than the full Frobenius norm.
+
+**Fourth-moment expansion.**  With the zero-sum vectors
+`F_i(t)=sum_{gamma in Z_i} e^{it gamma}`, the kernel representation gives
+\[
+  K_{ij}=\int \hat w(\xi)\,F_i(\log x+\xi)\overline{F_j(\log x+\xi)}\,d\xi .
+\]
+Then `||K_off||_F^2` is an off-diagonal fourth moment over distinct
+character pairs `i!=j`.  Expanding `F_i` and summing over `i!=j` uses
+character orthogonality to select congruence conditions on the associated
+prime powers; the `i=j` diagonal is removed.  This is the precise
+complete-family fourth-moment object to bound.  No proof yet.

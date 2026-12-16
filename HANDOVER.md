@@ -517,3 +517,5 @@ the folder to a local disk first, or run
    A_s T-scaling supports O(T log^C); family explicit-formula reduction to AP prime-pair.
 
    L2/K Frobenius probe: sufficient target ||K||_F^2<<T^2 log^C gives AC2 max_a; finite support, proof open.
+
+   Corrected AC2 sufficient target to off-diagonal K energy; finite ratios support; fourth-moment expansion formulated.
