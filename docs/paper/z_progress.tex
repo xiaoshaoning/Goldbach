@@ -4,7 +4,7 @@
 \usepackage{hyperref}
 
 \title{Goldbach over $\mathbb Z$ after GRH:\\
-progress on the remaining spectral and distribution inputs}
+spectral reductions, distribution obstructions, and numerical evidence}
 \author{Shaoning Xiao\\[2pt]\small\texttt{xiaoshaoning@foxmail.com}}
 \date{2026-12-15}
 
@@ -75,8 +75,8 @@ couple the strip parameter ($c=1$) with $N\to\infty$.
 \section{Numerical results on the \texorpdfstring{$\bZ$}{Z} side}
 
 \subsection{The arithmetic probe}
-Scripts \texttt{probe.py}, \texttt{a2\_probe.py}; results in
-\texttt{probe\_results.csv}.
+The weighted Goldbach correlation was evaluated for all even $N\le 60000$
+and for a sample up to $10^7$.
 \begin{itemize}\itemsep2pt
 \item $N=30030$ has $905$ unordered Goldbach pairs ($276$ with both primes in
 $[N/3,2N/3]$), matching Appendix~B of \cite{LiLiu26}.
@@ -91,7 +91,7 @@ Thus nothing falsifies (R) up to $10^7$, and $|G-cS|$ obeys square-root
 cancellation.
 
 \subsection{Finite-model operator norms}
-Script \texttt{a1\_ops.py}: Nystr\"om discretisation on the two boundary lines
+We use Nystr\"om discretisation on the two boundary lines
 $s=\sigma_N=1/\log N$ and $s=1/8$, with kernel
 \[
   K_N(s,\bar z)=S(N)\Bigl(\frac{\pi}{N}\Bigr)^{s+\bar z}
@@ -116,8 +116,8 @@ massive cancellation (also in the trace).  The finite model sits \emph{at} the
 threshold ($0.75$--$1.00$): hypothesis (R) is tight, so any proof must be sharp.
 
 \subsection{The point \texorpdfstring{$N=6006$}{N=6006} settled}
-Script \texttt{settle6006.py} (tail of the $p$-sum evaluated with $E_1(w\log P)$;
-PL $=5\cdot10^5$ matches $2\cdot10^6$ to four digits of the ratio):
+The tail of the $p$-sum is evaluated with $E_1(w\log P)$; the truncation
+$P=5\cdot10^5$ matches $2\cdot10^6$ to four digits of the ratio:
 \begin{center}
 \begin{tabular}{c|c|r|r}
 $T$&$\Delta t$&$\|T_{6006}\|$&$\|T_{6006}\|/\Lam_{6006}$\\\hline
@@ -131,17 +131,16 @@ Hence $\|T_{6006}\|=0.660$ against $\Lam_{6006}=0.649$, i.e.\ the ratio is
 $1.017\pm0.003$.  Hypothesis (R) fails numerically at $N=6006$ by about $1.7\%$.
 Since $6006<e^{10}$, this is below the range where \cite{LiLiu26} assert their
 theorem, so it is not a contradiction; but (R) cannot be assumed to hold for
-all $N$.  A scan of other $N$ with \texttt{settle6006.py} (dt refinement)
-shows no systematic exceedance; $6006$ is isolated among the values tested.
-At $N=510510$ (squarefree, $\varphi=92160$, $|E|=46080$; computed with the FFT
-character transform in \texttt{gram\_z.py}), refined grids give
+all $N$.  A scan of other $N$ with $dt$ refinement shows no systematic exceedance;
+$6006$ is isolated among the values tested. At $N=510510$ (squarefree,
+$\varphi=92160$, $|E|=46080$; computed with an FFT character transform),
+refined grids give
 $\|T_N\|/\Lam_N=0.786$--$0.888$ ($T=8$ or $20$, $\Delta t=1/4$ or $1/8$),
 while the coarse $\Delta t=1/2$ value $1.037$ is an overestimate; the grid is
 not fully converged there.  The refined ratio stays below the threshold, and
 $\|T_N\|/S(N)\approx0.022$--$0.030$ continues the decrease.
 
 \subsection{Diagonal split and the real Gram matrix}
-Scripts \texttt{split\_check.py}, \texttt{gram\_z.py}, \texttt{znchars.py}.
 The identity (2.1) of \cite{LiLiu26} is exact and, for even $N\ge4$, no unit
 is self-negative mod $N$, so $P_N=D_N+P_N^{\mathrm{off}}$ and
 \[
@@ -295,8 +294,7 @@ the Bombieri--Vinogradov split is made).
 
 \subsection*{Second 2026 update: Hardy--Littlewood--Chowla and AC2 obstructions}
 
-The detailed checks are recorded in \texttt{KLM\_AVERAGED.md} and
-\texttt{LWW\_ASSESSMENT.md}.  In summary:
+The detailed checks are summarised as follows.
 \begin{itemize}\itemsep2pt
 \item \emph{AC2:} the bound is only needed for moduli
 $q>x^{1/2}/\log^Bx$ (Bombieri--Vinogradov handles the rest).  CLR's averaged
@@ -330,11 +328,6 @@ average term of twisted $\mathrm{EH}_\mu$ has a backward orientation
 $\mu(N-p)$ (negative shift in the prime variable), which is outside the
 positive-shift theorems of LWW/Hughes; only the diagonal linear form
 $\Lambda(N-ky)\mu(y)$ has positive arguments but growing coefficient $k$.
-An unvetted Zenodo note (Aoki 2026) gives a conditional reduction to a
-fixed-endpoint, fixed-residue, squarefree-modulus absolute sum with saving
-$L^{-3}$ at level $\sqrt N(\log N)^{12}$; Lee's manuscripts prove only the
-signed aggregate and a no-go for low-support termwise BV, so the remaining
-absolute hypothesis is open.
 \end{itemize}
 
 \section{The arithmetic tensor-geometry attempt}
@@ -346,7 +339,7 @@ over $\mathbb F_q$, a finite-place functional $P$, the adelic comparison
 $0\le\sum_p(H(U)-B_p(U))\le\log\|U\|_2$, and a Dwork splitting at primes).
 Its \emph{conclusion} is an individual zero-location statement (GRH quality),
 so it does not imply (1) or (2) of \S3.  We recorded an imitation of its
-mechanism for the present targets (\texttt{TENSOR\_IMITATION.md}); it fails
+mechanism for the present targets; it fails
 for quantitative and structural reasons:
 \begin{itemize}\itemsep2pt
 \item The tensor argument detects a prime excess $\delta$ over a band of
@@ -374,15 +367,15 @@ Hence the tensor-geometry route is closed for both $\bZ$ targets.
 Statement & Status\\\hline
 $cS(N)-G(N)=\langle T_Nv_N,v_N\rangle$; (R)/(S) $\Rightarrow$ Goldbach for
 large even $N$ & theorem of \cite{LiLiu26}\\
-GRH available (Nov 2026) & reported theorem (Alp\"oge)\\
+GRH for Dirichlet $L$-functions & standing hypothesis; claimed in 2026 preprints \\
 $|G-cS|/\Lam_N\le0.285$ ($N\le6\cdot10^4$), $\le0.187$ (samples $\le10^7$) &
-numerically enforced \texttt{probe.py}, \texttt{a2\_probe.py}\\
+numerically enforced\\
 $\|T_N\|/\Lam_N=0.81,0.76,0.992,1.017,0.78$ at $N=210,2310,6006,6006^\ast,30030$;
 $0.79$--$0.89$ at $510510$ (refined grids) &
-finite model \texttt{a1\_ops.py}, \texttt{settle6006.py}; $^\ast$settled\\
-$T_N=P_N^{\mathrm{off}}-K_N$ & exact identity, checked \texttt{split\_check.py}\\
+finite model; $^\ast$settled\\
+$T_N=P_N^{\mathrm{off}}-K_N$ & exact identity, numerically checked\\
 Gram spectrum rank $\approx0.53\log N$, $\lambda_k\approx C/k$,
-$\|P_N\|/\Lam_N=3.8$--$31.9$ & computed \texttt{gram\_z.py}\\
+$\|P_N\|/\Lam_N=3.8$--$31.9$ & computed from the Gram matrix\\
 (R) at $N=6006$ fails by $1.7\%\pm0.3\%$ & computed; R claimed false at
 arbitrarily large even $N$ (Yilin Liu 2026; Meng Arb witnesses $N=2^{15..18}$)\\
 $\mathrm{EH}_\Lambda(\theta>1/2)$ over $\bZ$ & open; follows from GRH + pair\
@@ -414,7 +407,13 @@ $\mu\times\mu$ case is resolved by \cite{OAI26,Lich26}; the fixed-shift
 $\Lambda\times\mu$ case qualitatively by \cite{LWW26} and quantitatively for
 fixed forms by Hughes (arXiv:2612.15815v1); the growing-shift, growing-modulus
 and arbitrary-log-power uniformity is structurally beyond these methods).
-The numerical enforcers are indexed in \texttt{ENFORCERS.md}.
+The numerical checks are reproduced by the accompanying verification code.
+
+\section*{Data availability}
+
+The LaTeX sources, verification scripts, and Lean formalization accompanying
+this paper are available at
+\url{https://github.com/xiaoshaoning/Goldbach}.
 
 \begin{thebibliography}{9}
 \bibitem{LiLiu26} J.~Li and J.~Liu, A conditional proof of the Goldbach
@@ -440,5 +439,11 @@ functions, preprint (2026-09-24).
 conjecture, arXiv:2611.28392 (2026).
 \bibitem{LWW26} G.~L\"u, Z.~Wang and J.~Wu, On the Hardy--Littlewood--Chowla
 conjecture, arXiv:2610.20242v2 (2026).
+\bibitem{Alpoge26} L.~Alp\"oge, The Riemann hypothesis for Dirichlet
+$L$-functions, preprint (2026).
+\bibitem{AF26} L.~Alp\"oge and A.~Furman, Finite compression of Weil's
+Hermitian form and simple zeros, arXiv:2608.13637v2 (2026).
+\bibitem{Hughes26} Hughes, Quantitative fixed-form M\"obius--prime estimates,
+arXiv:2612.15815v1 (2026).
 \end{thebibliography}
 \end{document}

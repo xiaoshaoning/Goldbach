@@ -219,15 +219,15 @@ Optimizing the transfer parameters gives:
   threshold $q>212000\,p^2$ (the Cor.~6.1 constant is $211805$, the
   Bagshaw factor is $210399$).
 \end{itemize}
-The twin threshold follows from Proposition~h-twin in
-\texttt{ff\_goldbach\_note.tex}, which applies Cor.~6.1 directly and
+The twin threshold follows from the twin-prime proposition in the
+companion function-field paper, which applies Cor.~6.1 directly and
 supplies FF-EH$^h_\mu(\theta')$; it does not use Lemma BC.
 
 \paragraph{Asymptotic repair.}
 Because of the Lemma BC gap for Goldbach, the exact threshold
 $q>75353\,p^2$ is not currently proved as stated. The following
-unconditional asymptotic version is proved in
-\texttt{FF\_SS22\_ASYMPTOTIC\_PROOF.md}: fix
+unconditional asymptotic version is proved by the short/long-divisor
+slicing argument below: fix
 $\theta'=0.4788$, $\epsilon=\delta=0.02$, $\beta=0.01$. Then
 \[
   2\delta\le 1-2\theta'-\eta_0,\qquad
@@ -314,9 +314,8 @@ A sufficient pointwise hypothesis is
 \]
 where $N_e(F)$ is the number of admissible moduli; summing this inequality
 over $k$ gives $S_2(F,e)\le n^C D(F,e)$ by Cauchy--Schwarz. This is the
-deterministic content formalized in Lean (see
-\texttt{lean/Goldbach/Deterministic.lean}). Numerically,
-\texttt{lemma\_bc\_verify.py} checks exhaustive small cases with no
+deterministic content formalized in Lean (see \S\ref{sec:lean}).
+Numerically, exhaustive small-case checks show no
 counterexample and $S_2/D$ exponents consistent with $C\approx1$--$2$;
 these finite probes are diagnostic only and cannot prove uniformity in
 $q$ or growing modulus.
@@ -437,16 +436,16 @@ main AC2 observations.
 \toprule
 Probe & Observation \\
 \midrule
-\texttt{ac2\_zero\_probe.py} &
-$q=1$ zeros; $F/T$ grows slowly from $0.05$ to $1.12$ for $T=20,\dots,200$. \\
-\texttt{ac2\_dirichlet\_family\_probe.py} &
+Riemann zeros ($q=1$) &
+$F/T$ grows slowly from $0.05$ to $1.12$ for $T=20,\dots,200$. \\
+Real characters mod $8,12,24$ &
 Real chars mod $8,12,24$, $T\le60$: at $x=1$, $\max_a/(\ph T)$ up to $22.7$;
 with $\log x=10,100$, $\max_a/(\ph T)\approx1.0$--$1.8$ and
 $\max_a/\mathrm{avg}_a\approx1.2$--$1.7$. \\
-\texttt{ac2\_complex\_char\_probe.py} &
+All characters mod $5,7,11$ &
 All chars mod $5,7,11$, $T=30$: $\log x=0$ gives $\max_a/\mathrm{avg}_a$
 up to $8.95$; $\log x=10,100$ gives $1.2$--$1.8$. \\
-\texttt{ac2\_complex\_logx\_scan.py} &
+$\log x$ scan ($q=11$) &
 104 values of $\log x$ for $q=11,T=30$: only $\log x=0$ has ratio $8.95$;
 all sampled $\log x\ge2$ have ratio $1.2$--$1.8$, no spike up to $1000$. \\
 \bottomrule
@@ -496,8 +495,7 @@ Circle-method analysis:
   Closing minor arcs requires two-point cancellation in the product
   structure, the original Type II obstruction.
 \end{itemize}
-Finite probe \texttt{twin\_circle\_rational\_probe.py} at $N=3000$,
-$K=40$: reduced rationals $q\le20$ have
+A finite rational-frequency diagnostic at $N=3000$, $K=40$ gives: reduced rationals $q\le20$ have
 $\max|\hat F|=1893.8$ ($0.273\,\ell^1(F)$);
 random reduced $q\in(20,500]$ have $\mathrm{rms}|\hat F|=143.1$,
 $\mathrm{rms}|\hat F\hat G^*|=7.0\times10^4$, still $\sim100\times$
@@ -535,8 +533,7 @@ larger than the direct $T_3W$.
 
 \section{Numerical enforcers and reproducibility}
 
-All enforcers listed in \texttt{ENFORCERS.md} pass and all scripts pass
-\texttt{pyflakes}. The original baseline enforcers are
+All verification scripts pass syntax checks and the baseline suite is
 \begin{verbatim}
 python scripts/verify_paper.py
 python scripts/verify_proofs.py
@@ -546,8 +543,8 @@ python scripts/ff_lem12_check.py
 python scripts/twin_param_check.py
 python scripts/big_steps.py
 \end{verbatim}
-The repository also contains finite diagnostic probes for every new
-direction (AC2, twisted Möbius exponential sums, QY matrices and
+The accompanying repository also contains finite diagnostic probes for
+every new direction (AC2, twisted Möbius exponential sums, QY matrices and
 operator norms, SL$_2$ determinant graphs, tensor/cohomology incidence
 models, and circle-method rational frequencies). These probes are
 explicitly not proofs; they test scaling, cancellation ratios, and
@@ -619,12 +616,12 @@ argument chains:
 \end{itemize}
 
 \paragraph{Compilation.}
-With Lean 4.36 and the Mathlib pinned in \texttt{D:/Lean/verify}:
+With Lean 4.36 and Mathlib, the three files are compiled from the
+repository root by
 \begin{verbatim}
-cd /d/Lean/verify
-lake env lean D:/math/Goldbach/lean/Goldbach/Deterministic.lean
-lake env lean D:/math/Goldbach/lean/Goldbach/PaperSkeleton.lean
-lake env lean D:/math/Goldbach/lean/Goldbach/Arguments.lean
+lake env lean lean/Goldbach/Deterministic.lean
+lake env lean lean/Goldbach/PaperSkeleton.lean
+lake env lean lean/Goldbach/Arguments.lean
 \end{verbatim}
 All three files compile with exit code 0. The remote-URL notices printed
 by Lake are non-fatal dependency configuration warnings.
@@ -672,6 +669,12 @@ by verified reasoning.
   bookkeeping but do not supply the missing analytic saving.
 \end{enumerate}
 
+\section*{Data availability}
+
+The LaTeX sources, verification scripts, and Lean formalization accompanying
+this paper are available at
+\url{https://github.com/xiaoshaoning/Goldbach}.
+
 \begin{thebibliography}{99}
 \bibitem{Bender14} A.~O. Bender, Representing an element in $\mathbb F_q[t]$
 as the sum of two irreducibles, \emph{Mathematika} 60 (2014), 166--182.
@@ -691,12 +694,12 @@ problem, \emph{J.\ Number Theory} 180 (2017), 643--659.
 \bibitem{KLM26} N.~Kandhil, A.~Languasco, and P.~Moree, Pair correlation
 of zeros of Dirichlet L-functions and the Elliott--Halberstam conjecture,
 \emph{Math.\ Ann.} (2026); arXiv:2607.14515.
-\bibitem{LiLiu26} Y.~Li and J.~Liu, A spectral approach to binary Goldbach
-(the Li--Liu reduction; see companion notes and references therein), 2026.
+\bibitem{LiLiu26} J.~Li and J.~Liu, A conditional proof of the Goldbach
+conjecture, preprint, Shandong University (2026).
 \bibitem{AF26} L.~Alp\"oge and A.~Furman, Finite compression of Weil's
 Hermitian form and simple zeros (2026), arXiv:2608.13637v2.
-\bibitem{OpenAI26} OpenAI, Two-point correlations of Liouville and
-Möbius functions (2026); see the project literature notes.
+\bibitem{OpenAI26} OpenAI, Ordinary two-point correlations of multiplicative
+functions, preprint (2026).
 \bibitem{LWW26} Lu--Wang--Wu, Shifted primes and Möbius functions (2026),
 arXiv:2610.20242v2.
 \bibitem{Hughes26} Hughes, Quantitative fixed-form Möbius--prime

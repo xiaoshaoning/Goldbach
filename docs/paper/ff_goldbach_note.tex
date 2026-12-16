@@ -323,8 +323,8 @@ part of $g$) with $\Lambda$-form $(a,c_0k)$ and $\mu$-form $(Q,-c_0)$; on the
 remaining band $D<\max\{\tilde\delta d,e/\alpha\}\le(1-c')d$ the trivial bound
 $q^{D+1}n$ has a power saving because $\tilde\delta<1$ and
 $\alpha>\theta'/(1-\theta')$.  Thus no hypothesis (BC) is needed
-(script \texttt{bc\_lemma\_check.py} checks the slice identity and the parameter
-regimes on $\mathbb{F}_3[t]$).
+(the slice identity and parameter regimes are also checked on
+$\mathbb{F}_3[t]$ in the accompanying verification code).
 \end{remark}
 
 \begin{remark}[Degree summation and normalisation]\label{rem:norm}
@@ -345,9 +345,7 @@ in the conditions.
 Theorem~\ref{thm:transfer} is the diagonal variant of \cite[Theorem~1.1]{HL21}: the
 hypothesis $\mathrm{FF\text{-}dEH}_\mu$ has neither the maximum over the residue
 class nor the maximum over the truncation parameter that appear in \cite{HL21}; this
-is the variant identified by Cantarini \cite{Cant26} (see also the correction note,
-Zenodo 21939906, which repairs a moving-cut step of \cite{HL21} under the original
-hypothesis). In the function-field setting the truncation parameter causes no
+is the variant identified by Cantarini \cite{Cant26}. In the function-field setting the truncation parameter causes no
 additional difficulty because $\deg(F-x)=n$ for all $x$ with $\deg x<n$, so no
 partial summation in $x$ occurs; the only summation by parts is over the degree
 $e=\deg k$, and it produces the $k$-divisor sum which is evaluated by the
@@ -534,14 +532,20 @@ $\deg b>B_0$.  Since $(b,d)\mid b$ we have $\ph((b,d))\le |b|$; hence
 \]
 Therefore the tail is at most
 \[
+ \begin{aligned}
  \sum_{\deg d\le\theta n}\frac{\deg d}{\ph(d)}
  \sum_{\deg b>B_0}\frac{|\mu(b)|}{\ph(b)}
- \ll n^{O(1)}\sum_{e>B_0}\frac{1}{q^e}
+ &\ll n^{O(1)}\sum_{e>B_0}\frac{1}{q^e}
      \sum_{\deg b=e}\frac{1}{\ph(b)}.
+ \end{aligned}
 \]
-Writing $1/\ph(b)=|b|^{-1}\prod_{P\mid b}(1-1/|P|)^{-1}
-\le q^{-e}(1-1/q)^{-\omega(b)}$ and using the divisor bound
-$\sum_{\deg b=e}\tau(b)^{O(1)}\ll q^e e^{O(1)}$ in $\Fqt$, we get
+Writing
+\[
+ \frac{1}{\ph(b)}=|b|^{-1}\prod_{P\mid b}(1-1/|P|)^{-1}
+ \le q^{-e}(1-1/q)^{-\omega(b)}
+\]
+and using the divisor bound $\sum_{\deg b=e}\tau(b)^{O(1)}\ll q^e e^{O(1)}$
+in $\Fqt$, we get
 \[
  \sum_{\deg b=e}\frac{1}{\ph(b)}\ll e^{O(1)}q^{-e},
  \qquad
@@ -693,9 +697,8 @@ slicing range the resulting terms have coefficient degree exceeding
 $\theta'n$ and the trivial tail cannot be absorbed into $q^{d(1-c)}$ for all
 large $n$. Thus Lemma~\ref{lem:BC}/Step~2 is an unresolved proof gap; a new
 coprime-restricted $\Lambda\times\mu$ bound (or a different transfer
-argument) is needed. The numerical checks in the companion scripts use the
-correct $\mu(F-x)$ convention. See \texttt{docs/notes/ROUTE3\_ATTEMPT.md}
-for the details.
+argument) is needed. The numerical checks in the accompanying verification code use the
+correct $\mu(F-x)$ convention.
 \end{remark}
 
 \begin{remark}[Asymptotic repair of Theorem~\ref{thm:dEH} via SS22 Theorem~4.5]
@@ -768,10 +771,12 @@ Letting $\tilde\epsilon\to\infty$, $\beta\to0$, and taking $\tilde\delta=0.99$
 in \eqref{eq:condB}, the right-hand sides are proportional to $p^2$; optimising
 \eqref{eq:condA}--\eqref{eq:condB} over $\eta\in(0,1/38)$ gives
 \[
-   \eta=0.0212\ \ (\theta=0.5212,\ \alpha\approx0.9184,\ \text{with }
-   \alpha>\theta'/(1-\theta')\text{ chosen arbitrarily close, e.g. }
+ \begin{aligned}
+   &\eta=0.0212\ \ (\theta=0.5212,\ \alpha\approx0.9184,\ \text{with }\\
+   &\qquad \alpha>\theta'/(1-\theta')\text{ chosen arbitrarily close, e.g. }
    \alpha=(1+10^{-8})\theta'/(1-\theta')),\qquad
    q>75353\,p^2 .
+ \end{aligned}
 \]
 (The threshold is the larger of the Bagshaw constant and
 $(2pe\max\{1+(2+2\alpha)/(1-\alpha),(1+\alpha+2/\tilde\delta^{-1})/(1-\alpha)\})^2$;
@@ -791,15 +796,13 @@ $\{43,47\}$; $E=6$: $17$; $E=8$: $7$; $E=9$: $5$).
 For small $q$ the function-field Goldbach statement has exceptions: exhaustive
 computation for $q=3$ gives $2$ exceptions in degree $3$, $3$ in degree $4$, $3$ in
 degree $5$, $1$ in degree $6$, and none in degrees $7,8$; for $q=5$ none up to
-degree $5$ (see \texttt{FF\_GOLDBACH\_CHECK.md}; matching the preprint
-Zenodo~24619942). These lie far below the threshold of Theorem~\ref{thm:main}.
+degree $5$. These lie far below the threshold of Theorem~\ref{thm:main}.
 \end{remark}
 
 \section{Numerical checks of the auxiliary lemmas}
 
 The Euler-product constants of Lemmas~\ref{lem:fflem1}--\ref{lem:fflem2} were
-checked numerically over $\mathbb{F}_3[t]$ by enumerating all monic $d$ with $\deg d\le 8$
-(script \texttt{ff\_lem12\_check.py}; outputs in the repository):
+checked numerically over $\mathbb{F}_3[t]$ by enumerating all monic $d$ with $\deg d\le 8$:
 \begin{center}
 \begin{tabular}{l|c|c}
  & value at $\rho=8$ & predicted \\\hline
@@ -812,8 +815,8 @@ $F=t$: $\sum\mu(d)/\ph(d)(\rho-\deg d)$ & $0.7916$ & $2\times0.39610$ (factor
   $(|P|-1)/(|P|-2)$)
 \end{tabular}
 \end{center}
-The remaining numerical enforcers (including the Z-side operator-norm and
-residual computations) are listed in \texttt{ENFORCERS.md}.
+The remaining checks (including the operator-norm and residual computations)
+are reproduced by the accompanying verification code.
 
 \section{Twin primes (same method)}
 
@@ -1045,6 +1048,12 @@ $\tilde\epsilon$-loss on the modulus degree.
 Numerical sanity ($q=3$), $S_d(h)=\sum_{x\in\M_d}\Lambda(x)\mu(x+h)$ relative to
 $q^d$: for $h=1$ the ratios at $d=3,4,5,6$ are $0.111,0.259,0.173,0.107$; for $h=t$
 they are $0.111,0,0.037,0.058$ (cancellation visible).
+
+\section*{Data availability}
+
+The LaTeX sources, verification scripts, and Lean formalization accompanying
+this paper are available at
+\url{https://github.com/xiaoshaoning/Goldbach}.
 
 \begin{thebibliography}{9}
 \bibitem{Bender14} A.~O. Bender, Representing an element in $\mathbb F_q[t]$ as the
