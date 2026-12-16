@@ -233,3 +233,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `docs/notes/AC2_LARGE_SIEVE_ATTEMPT.md` | attempted proof of maximal/local large-sieve + RMS inputs; documents frequency-separation failure, average-vs-max, additive-energy losses, explicit-formula Type III return | documentation pass |
 | `docs/notes/AC2_INDEX.md` | index of AC2 notes, targets, diagnostics, negative attempts | documentation pass |
 | `lean/Goldbach/AC2RatioBound.lean` | added Lean `ac2_autocorrelation_bound` (DFT autocorrelation bound for unit character z) | lake env lean exits 0 |
+| `docs/notes/AC2_TYPE_III_QUANTITATIVE.md` | explicit-formula reduction and quantitative TIII-RMS target; documents losses of large sieve/Kuznetsov/Vaughan/etc | documentation pass |

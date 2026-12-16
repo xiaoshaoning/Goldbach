@@ -721,3 +721,5 @@ the folder to a local disk first, or run
    Added AC2_INDEX.md.
 
    Lean-verified DFT autocorrelation bound ac2_autocorrelation_bound.
+
+   Wrote quantitative Type III target and tool-loss analysis.

@@ -1036,3 +1036,5 @@ AC2 LARGE SIEVE ATTEMPT (latest): tried Montgomery-Vaughan large sieve (no frequ
 AC2 INDEX (latest): added docs/notes/AC2_INDEX.md cataloging all AC2 notes and current blocked status.
 
 AC2 AUTOCORR LEAN (latest): formalized `ac2_autocorrelation_bound` in Lean (ZMod, unit character) proving normSq(sum zA)<=sum_h||R_h||; compiled.
+
+AC2 TYPE III QUANTITATIVE (latest): explicit-formula reduction to TIII-RMS `sum_{q<=Q}E_q<<Q^3 T log^C`; standard tools lose factor q/Q or lack parity-breaking; no proof.
