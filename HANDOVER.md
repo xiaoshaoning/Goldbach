@@ -679,3 +679,5 @@ the folder to a local disk first, or run
    Verified RMS target and Gaussian ratio in short-height q>>T cached scan.
 
    Truncation probe: |xi|<=1-2 captures D/E/C; truncation viable for proof.
+
+   Distance decomposition of D/E; near pairs dominate, tail summable by Lorentzian.

@@ -994,3 +994,5 @@ AC2 C INTERFERENCE DECOMP (latest): C_q spread over many offsets d (top5 18-32%,
 AC2 RMS SHORT (latest): E/(phi^2T) avg1.4-5.1 max10.1 down to T=5, maxdev/G avg .92-1.30; RMS/Gaussian target holds short-height; analytic proof open. Finite diagnostic only.
 
 AC2 FOURIER TRUNCATION (latest): |xi|<=1 captures D/E/C within few%, |xi|<=2 <1%; can truncate Fourier proof target. Finite diagnostic only.
+
+AC2 DISTANCE DECOMP (latest): d<=2 captures 76-89% D, 55-99% E; d<=4 93-99% D, 68-100% E; 10-30% tail d4-10, dyadic distance decomposition possible. Finite diagnostic only.
