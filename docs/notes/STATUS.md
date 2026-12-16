@@ -740,3 +740,5 @@ P7N3 + GENERIC Q (latest): C probe S2(F343)=57, p7 seq 18,-72,57; char poly x^3-
 PRIME SCAN + D3 EXTENSIONS (latest): p5,7 base scan normalized max2.646 O1. D3 p3 extensions S3=-6,72,-702 normalized grows 1.15->5 over n; p7 rank3 truncation roots >q warning: cohom not necessarily degree D/rank3; Betti formula/cohom degrees need recomputation. D4 matrices open; weighted trace model unsettled; fallback unchanged.
 
 LONGER P3 EXTENSIONS (latest): sparse Q=t5 S2=3,-9,27,-81,243 geometric; generic Q=t5+t4 S2=5,5,-19,-115,725 not order2 => cohom rank/degree unresolved; need n6 C/Sage or full perverse stalk calc. D4 matrices open; weighted trace model unsettled; fallback unchanged.
+
+P3N6 RESOLUTION (latest): generic Q=t5+t4 sequence 5,5,-19,-115,725,-1387 satisfies order3 recurrence char (λ+3)(λ²+2λ+9), all roots magnitude3=q => total Betti3, h_c2=3,h_c3=0; generic slice formula restored. Sparse Q=t5 degenerate caused earlier warnings; generic pure weight q supports phase-cancellation TRACE. D4 matrices still open.

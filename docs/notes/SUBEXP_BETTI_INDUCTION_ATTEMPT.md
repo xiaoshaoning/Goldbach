@@ -1138,3 +1138,55 @@ perverse computation before claiming a weighted trace theorem.
 **Step 5 (fallback).**  If the full cohom/degree computation confirms
 Betti-scale extension growth, revert to analytic FF routes, Z-side Twin
 Type II, AC2/OFF-CHAR, or growing-shift Goldbach.
+
+## Resolution via p=3,n=6 generic extension trace (steps 1-4)
+
+A fast C probe (`ff_trace_p3n6.c`) computed the `n=6` term for the
+generic `Q=t^5+t^4`, `d=5,D=2`:
+\[
+  S_2(F_{3^n}) = 5,\ 5,\ -19,\ -115,\ 725,\ -1387
+  \quad(n=1,\dots,6).
+\]
+These six terms satisfy the order-3 recurrence
+\[
+  S_n = -5 S_{n-1}-15 S_{n-2}-27 S_{n-3},
+\]
+with characteristic polynomial
+\[
+  \lambda^3+5\lambda^2+15\lambda+27
+   =(\lambda+3)(\lambda^2+2\lambda+9).
+\]
+The eigenvalues are `-3` and `-1 +- 2 sqrt(2) i`; all have magnitude
+`3=q` (pure weight 1), and the recurrence order is **3**.  Hence:
+- total Betti rank is `3`, with `h_c^2=3, h_c^3=0`;
+- Euler `h_2-h_3=3` is satisfied;
+- the earlier ambiguity `(3,0)` vs `(4,1)` is resolved in favor of
+  `(3,0)` for generic `Q`;
+- the slice Betti formula `h_c^2=C(d-2,2)=3` is restored for this case.
+
+The sparse `Q=t^5` sequence was geometric because the sparse
+discriminant curve is reducible/degenerate; its characteristic polynomial
+does not represent the generic slice.  Similarly, the earlier `p=7`
+rank-3 truncation warning came from sparse `Q=t^5`, not generic `Q`.
+Thus the generic cohomology is pure weight `q` in degree 2, and trace
+cancellation occurs through phases of weight-`q` eigenvalues (not
+rational nodes), supporting `TRACE(d)`.
+
+## Steps 3-5 status after resolution
+
+**Step 3 (Betti formula).**  The generic `d=5` computation confirms
+`h_c^2=C(d-2,2)` and `h_c^3=0`; together with the earlier `D=1,2,3`
+checks, the formula `h_c^D=C(d-2,D)` remains the working Betti formula.
+Special/sparse `Q` can be degenerate and is excluded from generic
+statements.
+
+**Step 4 (`TRACE`).**  Generic `p=3` eigenvalues are all weight
+`q^{D/2}` with non-root-of-unity phases; their sum is `O(q)` despite
+rank `3`, and base-field scans stay `O(1)` normalized.  The weighted
+trace target remains supported, with new understanding that generic
+spectral purity is weight `q^{D/2}` and cancellation is phase-based.
+
+**Step 5 (remaining finite `D=4` and fallback).**  Explicit `D=4,d=6`
+local reflection matrices are still not constructed.  If later generic
+extension data show normalized trace growth, fall back to analytic FF,
+Z-side Twin Type II, AC2/OFF-CHAR, or growing-shift Goldbach as before.

@@ -425,3 +425,5 @@ the folder to a local disk first, or run
    Prime scan O1; D3 extensions grow with n and p7 degree truncation invalid => recompute cohom degrees before weight claims.
 
    p3 n1..5 sparse/generic traces computed; generic not order2; Betti degree ambiguity unresolved.
+
+   p3 n6 generic trace resolves Betti: order3 char (λ+3)(λ²+2λ+9), h2=3,h3=0; sparse Q degenerate.

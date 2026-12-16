@@ -100,6 +100,7 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ff_trace_prime_scan_probe.py` | p=5,7 d<=7 D<=3 normalized trace scan; max 2.646 | diagnostic |
 | `scripts/ff_trace_extensions_generic_probe.py` | p=3 d=5 D=2 extension traces n=1..5 sparse/generic Q | sequences 3..243 and 5..725 |
 | `scripts/ff_trace_extensions_D3_probe.py` | d=6 D=3 p=3 extension traces -6,72,-702 | diagnostic |
+| `scripts/ff_trace_p3n6.c` | C probe generic Q=t5+t4 over F_{3^6}, S2=-1387 | compiled/run via WSL gcc |
 | `scripts/ff_trace_p7n3.c` | C finite-field probe S_2 over F_343 =57 | compiled/run via WSL gcc |
 | `scripts/ff_trace_extensions_probe.py` | extension-field S_2 traces p=2 n<=5, p=3 n<=3, p=7 n<=2 | sequences computed |
 | `scripts/ff_node_trace_test_probe.py` | d=5 D=2 rational node count vs S_2; naively falsified at p=7 | diagnostic pass |
