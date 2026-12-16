@@ -15,11 +15,10 @@ the 3-dimensional node subspace in a common base labeling.  The four
 monodromies generate a signed permutation group with rank 3, hence
 node-subspace invariants dimension 0.
 
-Each monodromy also has determinant -1: the two (3,2) maps are
-transpositions, and the two (4) maps flip one sign.  If the extra
-d-odd line carries the determinant character, its monodromy is -1 too,
-giving total p_3 horizontal invariants 0.  (Extra-line character is a
-hypothesis, not proven here.)
+The node subspace has dimension 3 equal to the entire H_c^2(U_2,L)
+dimension C(d-2,2); there is NO extra d-odd line.  Thus the actual p_3
+horizontal invariants are exactly 0 for d=5.  All four monodromies have
+determinant -1 as a structural consistency check.
 """
 import math
 import numpy as np
@@ -125,7 +124,7 @@ def main():
     inv = 3 - rank
     print(f"node-subspace invariant dimension = {inv}")
     assert rank == 3 and inv == 0
-    print("all four monodromies have det -1; determinant character is nontrivial")
+    print("all four monodromies have det -1; node subspace is full H_c^2, invariants 0")
     print("P3 D=5 NODE MONODROMY PROBE PASSED")
 
 

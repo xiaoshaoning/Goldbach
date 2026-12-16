@@ -11,7 +11,8 @@ compare common invariants of the pure-braid subgroup P_m against those of
 the full braid group B_m, for V and Lambda^2 V.
 
 Observed: P_m invariants are 1-dimensional for both V and Lambda^2 V
-(for m=3..6), larger than B_m invariants which alternate by parity.
+(for m=3..6), while full B_m invariants are 0 on V (m>=3) and 1 on
+Lambda^2 V (n>=2).
 """
 import itertools
 import sympy as sp
@@ -81,7 +82,7 @@ def exterior_mat(M, n, k):
 def inv_dim(mats, n, k):
     mats_k = [exterior_mat(M, n, k) for M in mats]
     d = mats_k[0].rows
-    diff = sp.Matrix.hstack(*[(T - sp.eye(d)) for T in mats_k])
+    diff = sp.Matrix.vstack(*[(T - sp.eye(d)) for T in mats_k])
     return d - diff.rank(), d
 
 

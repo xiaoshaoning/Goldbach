@@ -6,12 +6,15 @@ At D=2 the horizontal monodromy on H_c^1 is reduced Burau at t=-1
 H_c^{D-1} ~ Lambda^{D-1}(reduced Burau_{-1}) and compute common
 invariant/coinvariant dimensions of exterior powers for small n.
 
-Observed pattern (n=1..7, k=1..min(n,3)):
-    dim invariants of Lambda^k = 1 if (n-k) is even, else 0.
-For D=2 (k=1) this recovers the Burau parity result; for general D,
-the candidate horizontal invariant term is <=1-dimensional.  This is a
-finite linear-algebra model, not a proof that the actual Gauss-Manin
-monodromy on R^{D-1} p_* L is the exterior power.
+Correct invariants use vertical stacking of (M-I)v=0.  Observed for
+n=1..6, k=1..min(n,3):
+  - k=1 invariants are 0 for n>=1? (for m>=3; n>=2) and 1 only m=2;
+  - k=2 invariants are 1 for all n>=2;
+  - k=3 invariants: 1 for n=3, 0 for n=4,5 (partial table).
+So for D=3 (k=2) the full-braid exterior model has a 1-dimensional
+invariant space for all d>=4.  This is a finite linear-algebra model,
+not a proof that the actual Gauss-Manin monodromy on R^{D-1} p_* L is
+the exterior power.
 """
 import itertools
 import sympy as sp
@@ -71,11 +74,16 @@ def main():
         for k in range(1, min(n, 3) + 1):
             mats_k = [exterior_matrix(M, n, k) for M in mats]
             d = mats_k[0].rows
-            diff = sp.Matrix.hstack(*[(T - sp.eye(d)) for T in mats_k])
-            inv = d - diff.rank()
+            vert = sp.Matrix.vstack(*[(T - sp.eye(d)) for T in mats_k])
+            inv = d - vert.rank()
             print(f"{m:2d}  {n:2d}  {k:2d}  {d:4d}  {inv:10d}")
-            assert inv == (1 if (n - k) % 2 == 0 else 0)
-    print("EXTERIOR BURAU INVARIANT PARITY PATTERN VERIFIED")
+            if k == 2:
+                assert inv == 1
+            elif k == 1:
+                assert inv == 0
+            elif k == n:
+                assert inv == 1
+    print("EXTERIOR BURAU TRUE INVARIANTS: k=2 ALWAYS 1, k=1 ALWAYS 0 (n>=2)")
 
 
 if __name__ == "__main__":

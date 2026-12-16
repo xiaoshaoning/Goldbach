@@ -405,3 +405,5 @@ the folder to a local disk first, or run
    d=4 p3 monodromy scalar !=1; actual invariants0 vs p2 model1.
    d=5 D=3 four exceptional values computed explicitly.
    d=5 p3 node monodromy signed permutations computed; node invariants0.
+
+   Corrected invariant/coinvariant confusion; actual U2 Betti h_c2=C(d-2,2),h_c3=0. Added d=6 p3 node monodromy script (rank6, invariants0).

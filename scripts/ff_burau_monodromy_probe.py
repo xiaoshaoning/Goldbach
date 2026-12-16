@@ -8,8 +8,10 @@ reduced Burau representation at t=-1.  Using the standard block
 [[1-t,t],[1,0]] at t=-1 -> [[2,-1],[1,0]], quotienting by constants,
 compute common invariants/coinvariants of all braid generators.
 
-Observed: invariant dimension = 1 for even m (d odd), 0 for odd m
-(d even), for m=2..8.  Finite linear-algebra diagnostic.
+Correct sign convention: invariants use vertical stacking of (M-I)v=0;
+coinvariants use horizontal stacking (span of images).  Observed for
+m=2..8: invariants dimension = 1 only for m=2 (d=3), 0 for m>=3;
+coinvariants dimension = 1 for even m (d odd), 0 for odd m (d even).
 """
 import sympy as sp
 
@@ -41,15 +43,15 @@ def main():
     for m in range(2, 9):
         mats = reduced_burau_minus1(m)
         n = m - 1
-        diff = sp.Matrix.hstack(*[(M - sp.eye(n)) for M in mats])
-        rank = diff.rank()
-        inv = n - rank
-        coinv = n - rank
+        vert = sp.Matrix.vstack(*[(M - sp.eye(n)) for M in mats])
+        horiz = sp.Matrix.hstack(*[(M - sp.eye(n)) for M in mats])
+        inv = n - vert.rank()
+        coinv = n - horiz.rank()
         print(f"{m:4d}   {n:10d}   {inv:10d}   {coinv:12d}   "
               f"{'odd' if (m + 1) % 2 else 'even'}")
-        assert inv == (1 if m % 2 == 0 else 0)
-        assert coinv == inv
-    print("BURAU t=-1 INVARIANT DIMENSION PATTERN VERIFIED")
+        assert inv == (1 if m == 2 else 0)
+        assert coinv == (1 if m % 2 == 0 else 0)
+    print("BURAU t=-1 INVARIANTS (m=2 only) / COINVARIANTS (m even) PATTERN VERIFIED")
 
 
 if __name__ == "__main__":

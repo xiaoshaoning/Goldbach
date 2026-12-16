@@ -721,3 +721,4 @@ P3 D5 SPECIAL VALUES (latest): ff_p3_d5_special_values_probe.py gives explicit f
 
 P3 D5 NODE MONODROMY (latest): ff_p3_d5_node_monodromy_probe.py cubic nodes P_t; (3,2) transpositions, (4) sign flips; all det -1; node invariants0. Extra odd line determinant char hypothesis -> total invariants0; hypothesis open.
 
+CORRECTION BURAU INVARIANTS + D6 NODE MONODROMY (latest): fixed invariants vs coinvariants in Burau/exterior probes. True Burau t=-1 invariants 0 for m>=3 (1 only m=2); coinvariants 1 for m even. Correct actual U2 Betti: h_c2=C(d-2,2), h_c3=0 all d>=3 (no extra line; d3 top zero check). Lambda^2 matches exactly; p2 Lambda^2 true invariants1 for d>=4 but actual p3 d4 invariants0. d5 node monodromy invariants0 on full H_c^2 dim3. d6 node sextic Q_t degree6; six transposition branches + three sign flips; rank6 => node/full H_c^2 invariants0. ff_p3_d6_node_monodromy_probe.py passes.
