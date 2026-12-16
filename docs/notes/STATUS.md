@@ -854,3 +854,5 @@ AC2 INTERNAL METHODS (latest): 7 ideas tried: q-average, principal/real split (K
 AC2 KUZNETSOV/RTF ATTEMPT (latest): product congruence expanded to e(hmr/q) bilinear product-phase sums, not Kloosterman a+a^-1; would need reciprocity/Weil transform; relative trace formula requires level-aspect spectral bound with short window, unavailable. No proof.
 
 AC2 HISTORICAL PRODUCT METHODS (latest): product phase inner Λ linear bound loses after m-sum; spectral 4th no Kloosterman kernel; torus RTF needs nonstandard test function; level-aspect loses q^θ; Weil/Katz-Laumon finite field breaks on integer Λ weights. No proof.
+
+AC2 SELBERG SIEVE ATTEMPT (latest): upper-bound sieve not excluded by parity (upper bound), but absolute-value positive quadruple count loses oscillation; needs 4-prime short-window level q<=x^{1-eps} unavailable; GPY/Chen parity-breaking weights don't give subtracted 4th moment. No proof.

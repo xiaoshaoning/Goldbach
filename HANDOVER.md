@@ -539,3 +539,5 @@ the folder to a local disk first, or run
    Attempted automorphic/Kuznetsov relative trace formula for AC2 product congruence; mismatch product phase vs Kloosterman and level-aspect bounds missing.
 
    Tried product-phase, spectral fourth moment, torus RTF, level-aspect Kuznetsov, Weil/Katz-Laumon one by one; no AC2 proof.
+
+   Tried Selberg upper-bound sieve/parity route for AC2; loses oscillation and lacks 4-prime short-window level.

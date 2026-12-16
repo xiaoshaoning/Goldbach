@@ -805,3 +805,45 @@ the congruence algebraically but cannot transfer the finite-field
 abelian Fourier/Weil bounds to integer prime coefficients uniformly.
 No proof for AC2; the function-field analogue is the only place where
 this structural method is fully available.
+
+## Selberg sieve / parity-barrier attempt
+
+The Selberg parity problem concerns **lower bounds and asymptotics** for
+prime tuples; AC2 `K_off` is an **upper bound** on an off-diagonal
+fourth moment, so the upper-bound Selberg sieve is not immediately
+excluded.  Try applying a dimension-4 Selberg upper-bound sieve to the
+four-prime product-congruence sum
+\[
+  \sum_{m r\equiv n s(q)}
+     |a_m(s)a_n(s)a_r(t)a_s(t)|.
+\]
+The explicit-formula coefficients `a_n(t)` are Gaussian-localized in
+`|log n-t|<=1/T` (prime powers in intervals of relative width `1/T`).
+Selberg weights `lambda_d` would replace the four prime indicators by
+nonnegative sums over divisors and yield a main term proportional to a
+singular series times the number of quadruples in the short windows;
+error terms from the sieve weights require level of distribution up to
+roughly the window lengths (`X/T`).
+
+Obstructions:
+1. **No oscillation/phase cancellation.**  Taking absolute values
+   before Selberg turns the complex fourth-moment difference into a
+   positive four-prime congruence count; the sieve gives only the
+   singular-series/expected-count size, which is much larger than the
+   required `T^2 log^C(qT)` bound (it loses the kernel/zero-pair
+   cancellation).
+2. **Level/modulus.**  The congruence modulus `q` can be as large as
+   `x^{1-eps}` while the prime windows have length `~x/T`; a sieve level
+   sufficient for four primes in these short windows is unavailable
+   uniformly in `T,q`.
+3. **Parity-breaking weights.**  GPY/Maynard multidimensional weights or
+   Chen-type almost-prime weights break parity only for lower-bound/
+   bounded-gap purposes; they do not produce the subtracted fourth-moment
+   cancellation or the `q`-uniform level needed here.
+4. **Function-field contrast.**  Over `F_q[t]`, Selberg/sieve can be
+   combined with Frobenius/Weil cohomology to get square-root cancellation
+   (Sawin--Shusterman); over `Z` no analogous finite-field trace controls
+   the Λ-weighted product phase.
+
+No proof obtained; Selberg upper-bound sieve cannot by itself isolate the
+off-diagonal fourth moment at the required scale.
