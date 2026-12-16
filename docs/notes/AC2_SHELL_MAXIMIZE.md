@@ -16,3 +16,14 @@ Findings:
 - No large constructive resonance was found in this finite search.
 - This supports the local-equidistribution/Bernstein architecture but is
   a finite numerical search, not a deterministic bound.
+
+## Additional moduli q=47,53 (10 starts, L<=10000)
+
+| q | shell | Ddiag | optimized maxD | at L | maxD/Ddiag |
+|---:|---|---:|---:|---:|---:|
+| 47 | (0.5,1] | 1.014e5 | 1.171e5 | 3132.36 | 1.155 |
+| 53 | (0.5,1] | 1.253e5 | 1.419e5 | 7840.89 | 1.132 |
+
+The maximum ratio decreases slightly with q (q43 1.189, q47 1.155,
+q53 1.132), again showing no large constructive resonance in this finite
+search.

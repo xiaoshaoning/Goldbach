@@ -727,3 +727,5 @@ the folder to a local disk first, or run
    Optimized shell kernel over L; max/Ddiag ~1.2, no resonance.
 
    Added Lean conditional endpoint algebra ac2_conditional_endpoint_bound.
+
+   Shell maximization q47/53 ratios 1.155/1.132.

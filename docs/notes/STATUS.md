@@ -1042,3 +1042,5 @@ AC2 TYPE III QUANTITATIVE (latest): explicit-formula reduction to TIII-RMS `sum_
 AC2 SHELL MAXIMIZE (latest): Nelder-Mead search L<=1e4 q43 T100; maxD/Ddiag 1.189-1.203, no large resonance. Finite diagnostic only.
 
 AC2 CONDITIONAL LEAN (latest): added ac2_conditional_endpoint_bound verifying M<=N T X from E<=N²TL, M²<=KE, KL<=TX²; compiled.
+
+AC2 SHELL MAXIMIZE q47/53 (latest): maxD/Ddiag 1.155/1.132 decreasing with q; no resonance. Finite diagnostic only.
