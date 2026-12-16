@@ -52,3 +52,24 @@ Findings:
   oscillation/character-orthogonality control (or showing it is bounded by
   `Ddiag` up to signs).
 - `C_q` (cross-shift interference) is still a separate issue for `E_q`.
+
+## Dense-logx behavior of D_cross
+
+`scripts/ac2_dcross_probe.py` scans q=43,47,53, T=100, logx in
+{5,10,15,25,40,60,100,150,200}.  All values are normalized by `phi^2 T`;
+`Ddiag` is independent of logx and equals ~1.89-1.95.
+
+| q | logx range | D/(phi^2T) | Dcross/(phi^2T) | Dcross/D |
+|---:|---:|---:|---:|---:|
+| 43 | 5..200 | 1.56-2.98 | -0.35..+1.06 | -0.23..+0.36 |
+| 47 | 5..200 | 1.35-3.02 | -0.60..+1.07 | -0.44..+0.36 |
+| 53 | 5..200 | 1.44-2.70 | -0.45..+0.81 | -0.32..+0.30 |
+
+Findings:
+- `Ddiag` is logx-independent (phase-free); `D_cross` oscillates with
+  logx, mostly of size `<=0.4 D`, with positive coherence at logx=5 and
+  negative interference around logx=10; at large logx 100-200 it is
+  smaller (~0.01-0.11 D) except isolated resonances.
+- Thus `D_q` stays within a factor ~0.65-1.55 of the phase-free diagonal
+  bound in the tested logx range, but the interference is not uniformly
+  negligible and requires an oscillatory/character estimate.
