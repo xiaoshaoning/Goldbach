@@ -709,3 +709,5 @@ the folder to a local disk first, or run
    Frequency coincidence probe: exact repeats rare 1%, Dlong/Ddiag~1.024.
 
    Random-center local averages 20 samples; max 1.22 Ddiag.
+
+   Recorded local-average proof attempt; average vs max gap isolated.

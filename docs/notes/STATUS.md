@@ -1024,3 +1024,5 @@ AC2 LOCAL BERNSTEIN LONG L (latest): L centers <=1e5 q43; max/(b*localavg)<=1.03
 AC2 FREQUENCY COINCIDENCE (latest): per-pair shell frequencies repeated ~1% mult2, Dlong/Ddiag~1.024; dense near-spacings need exponential-sum control. Finite diagnostic only.
 
 AC2 LOCAL AVG DISTRIBUTION (latest): 20 random large-L centers q43; localavg/Ddiag .93-1.22, Bernstein<=1.068; no huge spike. Finite diagnostic only.
+
+AC2 LOCAL AVG PROOF ATTEMPT (latest): local average =Ddiag+oscillatory dense-frequency sum; absolute bound huge; long-L large sieve gives average not max; missing maximal/local exponential-sum/equidistribution theorem. Finite diagnostics consistent but proof blocked.
