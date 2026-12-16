@@ -197,3 +197,31 @@ Results:
 
 These finite ratios are consistent with T1 (constant/polynomial loss) and
 show no counterexample up to these ranges.  They cannot prove uniformity.
+
+
+## 6. Step 1 result: exact Čech resolution exists but is split/no compression
+
+`scripts/ff_cech_mv_probe.py` constructs the exact Čech double complex of
+the divisor cover `V_g={h:g|Q-h}` with coefficient complex
+`F_h=\widetilde C_*(\Delta(P_{Q-h}))`.  Since every `h` lies in the cover
+set `V_{Q-h}`, the horizontal complex for each fixed `h` is the
+(non-augmented) full simplex on the `m=|Div_all(Q-h)|` divisors of `Q-h`.
+That simplex has Euler characteristic `1` and homology `Q` in degree 0;
+therefore:
+- total Euler characteristic = `sum_h chi(F_h) = S(Q)` exactly;
+- total homology rank = number of squarefree fibers (#squarefree `Q-h`);
+- chain dimension is multiplied by `2^m - 1` (exponential in `omega(Q-h)`).
+
+Finite values (`F_3[t]`, `Q=t^d`, `d<=3`):
+`Q=t^3,D=3`: `S(Q)=-3`, homology rank `21`, sum expansion factor `1135`,
+max factor `255`; `Q=t^3,D=1`: factor `261`, max `255`.
+
+Conclusion: a genuine exact Čech resolution exists and preserves Euler
+characteristic/homology, but because the coefficient system is split by
+`h` (restriction maps preserve the `h` label), it **increases** chain
+dimension and does not reduce the `#squarefree` homology rank.  Compression
+requires a non-split quotient/relative differential that genuinely mixes
+different `h` fibers (not merely the split one).  Together with C1 (naive
+glued poset fails), this sharpens T3b: one needs an explicit quotient/
+Mayer--Vietoris map with non-split boundary corrections, not just a cover
+resolution.

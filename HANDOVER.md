@@ -373,3 +373,4 @@ the folder to a local disk first, or run
    Added ff_coprime_uabs_probe.py finite scaling (no counterexample).
    Proved T2 for bounded conductor L<=L0 (incl. L<=p) in WITT_BOUNDED_CONDUCTOR_THEOREM.md; growing L remains open.
    Review pass: deduplicated elliptic helpers/series, docs/index cleanup; all probes/Lean/enforcers pass.
+   Step1 Cech resolution probe: exact Euler/homology but exponential expansion; non-split differential still missing.

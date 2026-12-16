@@ -54,6 +54,7 @@ of the cohomological/homological/tensor tools ("the hen").
   `scripts/ff_family_complex_probe.py` (slice chain/homology/Euler
   compression ratios and coprime local complex tables),
   `scripts/ff_glued_complex_probe.py` (naive glued-family poset tests),
+  `scripts/ff_cech_mv_probe.py` (exact Čech resolution expansion factors),
   `scripts/ff_witt_conductor_probe.py` (conductor stratification of the
   Witt-character layer),
   `scripts/general_ufd_local_complex_probe.py` (multivariate F_3[x,y]
