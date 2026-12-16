@@ -876,3 +876,5 @@ AC2 CROSS-FIBER DIFF ATTEMPT (latest): scaling m,n by same p preserves congruenc
 AC2 KOSZUL OPERATIONS (latest): Koszul d(e_p)=1-chi(p)x_p fixes degree1 and prime powers but infinite rank/trunc boundary; Z2 regrade fixes +2 partially; relative complex boundary = analytic Λ correlation; weighted Euler trace = target; no elimination of Euler/truncation/analytic obstructions.
 
 FINITE FROBENIUS WEIGHT MODEL ATTEMPT (latest): truncated zero matrix finite but transcendental/no weight; C_Zq finite chars infinite exterior/no zero eigenvalues; Dwork p-adic not complex zeros/uniform dim; function-field geometric no transfer; U(N) heuristic. No genuine finite Frobenius-weight model; would need new Langlands/cohomology over Z.
+
+LANGLANDS COUNTERPART AC2 (latest): identified GL2 principal series Ind(chi_i,chi_j), Rankin-Selberg four GL1 factor; counterpart = Kuznetsov/relative trace formula GL2, Kloosterman/torus geometric side; zeros analytic not finite Frobenius; over Q no finite Frobenius-weight cohomology; would need new Langlands/geometric realization.
