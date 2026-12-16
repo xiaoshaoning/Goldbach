@@ -216,3 +216,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_dyadic_distance_probe.py` | dyadic shells q=43,47,53 T=100; D≈Ddiag shell-by-shell, geometric decay ~4 per doubling, near d<=2 ~80% | finite diagnostic pass |
 | `scripts/ac2_dyadic_distance_probe.py` | now reports shellwise Dcross; |Dcross|/Ddiag <=0.096 for d<=32 (logx25), <=0.044 (logx100) | finite diagnostic pass |
 | `scripts/ac2_dyadic_distance_probe.py` | dense logx shell probe; small L coherent shell norms >> full D, large L>=25 shell ratio <=0.1 | finite diagnostic pass |
+| `scripts/ac2_logx_resonance_probe.py` | logx 5..1000 grid q=43,47,53 T=100; max maxdev/(phiT)<=1.31, avg .53-.55, no larger resonance; logx0 coherent artifact | finite diagnostic pass |

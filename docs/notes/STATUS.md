@@ -1002,3 +1002,5 @@ AC2 DYADIC SHELL (latest): D≈Ddiag shell-by-shell, geometric decay ~4/doubling
 AC2 DYADIC DCROSS (latest): shellwise |Dcross|/Ddiag <=0.096 logx25, <=0.044 logx100 for d<=32; signs alternate; per-shell zero-count Ddiag + interference bound would prove D target. Finite diagnostic only.
 
 AC2 SHELL LOGX WARNING (latest): shell diagonal dominance only at large L=logx; at logx5/15 shell D/Ddiag up to24/4.9 from intra-shell coherence and cross-shell cancellation; L>=25 ratios <=0.1 (mostly). Asymptotic in large x but needs oscillatory shell estimate. Finite diagnostic only.
+
+AC2 LOGX RESONANCE (latest): scan logx 5..1000 q43,47,53 T100; max maxdev/(phiT)<=1.31 at logx5, avg .53-.55; no larger resonance; logx0 coherent x=1 artifact. Finite diagnostic only.
