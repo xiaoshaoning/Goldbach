@@ -106,3 +106,5 @@ This formalizes the deterministic implication
 `max_a |F_a| <= phi(q) * ||K_off||` (up to the `A_0` main term and square
 root), with analytic hypotheses `||K_off||` and the zero-pair character
 interpretation remaining external.
+
+- `lean/Goldbach/AC2RatioBound.lean`: `ac2_deviation_normSq_le_sum` verifies deterministic `normSq(F a - A0) <= sum_b normSq(F b - A0)` (second-moment-to-max step); the arithmetic bound on the summed second moment is an external condition.

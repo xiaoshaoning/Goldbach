@@ -120,4 +120,21 @@ theorem ac2_ratio_character_bound
             (Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg
               (fun _ _ => Complex.normSq_nonneg _)))
 
+
+/-- Deterministic second-moment-to-max bound for residue deviations.
+
+If `F a` are the AC2 residue values and `A0` is their average, then for every
+residue `a`, `normSq(F a - A0)` is at most the sum over all residues.  Hence
+a bound `sum_a normSq(F a - A0) <= phi(q) * T^2 * log^C` implies
+`max_a normSq(F a - A0) <= phi(q) * T^2 * log^C`; equivalently
+`max_a |F a - A0| <= sqrt(phi(q)) * T * log^(C/2)` (the conditional
+arithmetic input is the ratio-Fourier second-moment bound). -/
+theorem ac2_deviation_normSq_le_sum
+    (N : ℕ) (F : Fin N → ℂ) (A0 : ℂ) (a : Fin N) :
+    Complex.normSq (F a - A0)
+      ≤ ∑ b : Fin N, Complex.normSq (F b - A0) := by
+  exact Finset.single_le_sum
+    (fun b _ => Complex.normSq_nonneg (F b - A0))
+    (Finset.mem_univ a)
+
 end Goldbach

@@ -181,3 +181,5 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_qgrowth_baseline.py` | actual vs Poisson/CUE baseline q=19,23,29,31 T=100; sharp offdiag actual .091-.204 (logx10), .145-.267 (logx100) tracks random q^2/T growth | finite diagnostic pass |
 | `scripts/ac2_qgrowth_baseline.py` | extended with zero caching + F moments (F2,F4,max/RMS,Anon); q=29,31,37,41,43 Tmax110 T=100 dense logx: actual max/(phiT)<=1.88, F2~1.22-1.27, F4~1.65-1.82, max below CUE/Poisson; finite diagnostic pass |
 | `scripts/ac2_moment_analysis.py` | cached-zero F_a fluctuation/extreme analysis q=29..43 T=100; maxdev/RMS~1.85-3.32, kurtosis avg2.75, maxdev/GaussExt~0.90; fourth-moment envelope has phi^{1/4} loss | finite diagnostic pass |
+| `scripts/ac2_a_norm_summary.py` | cached E_q/(phi T^2) summary q=29..53 T=25..100; T=100 avg 1.47-2.02 max 3.40; decreases with T | finite diagnostic pass |
+| `lean/Goldbach/AC2RatioBound.lean` | finite Cauchy plus new deterministic `ac2_deviation_normSq_le_sum` (second-moment-to-max) | lake env lean exits 0 |

@@ -932,3 +932,5 @@ AC2 QGROWTH CUE BASELINE (latest): q=19,23,29,31 T=100 actual sharp offdiag .091
 AC2 MOMENTS Q43 LOGX (latest): cached zero probe q=29,31,37,41,43 T=100 dense logx; actual max/(phiT) 1.64-1.88 (below CUE/Poisson 2.0-2.34), F2/(phiT)^2~1.22-1.27, F4~1.65-1.82, Gaussian-like max/RMS 1.4-1.7; direct max stable, Koff norm target demoted as too strong. Finite diagnostic only.
 
 AC2 MOMENT DISTRIBUTION (latest): moment_analysis.py on cached q=29..43 T=100; maxdev/RMS~2.3, avg maxdev/GaussExt~0.90, kurtosis~2.75; Gaussian-extreme picture, simple fourth-moment envelope loses phi^{1/4}; need high-moment/exponential tail or arithmetic cancellation. Finite diagnostic only.
+
+AC2 A-NORM TARGET (latest): promoted E_q=mean_a|F-A0|^2=sum|A_s|^2 <= phi T^2 log^C as primary target; q47,53 T100 max/(phiT)<=2.277, E_norm<=3.40; T scaling decreases 5.3-5.7->1.5-2.0; Lean theorem ac2_deviation_normSq_le_sum compiled. No proof.

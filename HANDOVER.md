@@ -617,3 +617,5 @@ the folder to a local disk first, or run
    Extended qgrowth probe with cached zeros/moments; q<=43 T=100 dense logx shows direct max/(phiT) stable O(1) below random baselines while Koff/Anon grows generically.
 
    Added ac2_moment_analysis.py: cached q<=43 moments show Gaussian-extreme fluctuations; fourth-moment envelope has phi^{1/4} loss.
+
+   Ran q47,53 T100 and cached T-scaling; promoted ratio-Fourier E_q target, added Lean deterministic second-moment-to-max theorem.
