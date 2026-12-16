@@ -485,3 +485,5 @@ the folder to a local disk first, or run
    Residual QY signed/abs .03-.10; Type I expansion reduces to shifted congruences mod lcm(d,k), no proof.
 
    Entry-by-entry QY analysis: dominant a=77,91,119 same sign, no cancellation; shifted modulus lcm(d,k) obstruction.
+
+   Large-N QY scaling shows main/N decreasing strongly; residual cancellation very strong.

@@ -283,3 +283,29 @@ and the shift `h` prevents a pure multiplicative convolution.  The
 resulting error is a shifted exponential/Kloosterman sum with growing
 modulus; no Type I bound from divisor bounds alone.  This matches the
 existing minor-arc/Kloosterman obstruction.
+
+## Large-N scaling of main/residual (step 1 follow-up)
+
+`qy_large_scaling_probe.py` at N=40000,80000, K=80,160,320:
+- N=40000:
+  - K=80: `T3W/N=-1.929`, `main/N=-1.851`, `Qr/N=1.815e4`,
+    `QrRem/N=2.69e2`, residual signed/abs `<5e-5`,
+    top-mode fractions `(0.461,0.683)`;
+  - K=160: `T3W/N=-1.730`, `main/N=-1.546`, `Qr/N=5.087e3`,
+    `QrRem/N=4.11e2`, frac `(0.475,0.681)`;
+  - K=320: `T3W/N=-3.953`, `main/N=-3.771`, `Qr/N=9.915e3`,
+    `QrRem/N=1.56e2`, frac `(0.612,0.739)`.
+- N=80000:
+  - K=80: `T3W/N=-0.411`, `main/N=-0.359`, `Qr/N=3.384e4`;
+  - K=160: `T3W/N=-0.216`, `main/N=-0.059`, `Qr/N=8.754e3`,
+    `QrRem/N=5.06e2`, frac `(0.519,0.747)`;
+  - K=320: `T3W/N=-2.331`, `main/N=-2.197`, `Qr/N=6.516e3`,
+    `QrRem/N=2.17e2`, frac `(0.552,0.723)`;
+
+The normalized `T3W/N` and `main/N` decrease substantially from N=20k
+to N=80k for fixed K (e.g. K=160: main/N -3.3 -> -0.059), while residual
+signed/abs stays extremely small.  The trend depends on K and is finite,
+but it no longer shows an obvious persistent O(N) main term; this is
+consistent with the actual smoothed sum having `o(N)` main cancellation
+not captured by the simple finite model.  Residual `Qr/N` also decreases
+in several cases.
