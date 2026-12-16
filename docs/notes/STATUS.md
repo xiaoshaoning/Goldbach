@@ -617,3 +617,5 @@ COHOMOLOGY PAPER (latest): `docs/paper/cohomology_theories.tex/pdf` (10 pages) s
 
 GOLDBACH_FULL USAGE SECTION (latest): added §6.2 "Where each structure enters the proof" + table explicitly separating active inputs (FF etale/Weil SS22; Z KLM AC2+explicit formula+Huang-Li/Cantarini; Bagshaw; transfers) from bookkeeping/obstruction models (incidence/exterior, twisted C_{Z,q}, tensor H/J/P, Dwork-Cartier). Rebuilt 15-page PDF.
 
+GOLDBACH_FULL EXPANDED (latest): merged cohomology_theories detail into goldbach_full §6 (étale/Weil, explicit formula/Dwork-Cartier, incidence/exterior, twisted C_{Z,q}, tensor H/J/P, Frobenius candidates, maps, usage table, Galois threshold scope, gap analysis); PDF now 19 pages.
+
