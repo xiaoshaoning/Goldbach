@@ -653,3 +653,5 @@ the folder to a local disk first, or run
    Windowed pointwise A_s scan: sharp max <=0.781, smoothing reduces scale but not structure.
 
    Verified PSD Gram structure of K; full rank, trace bound loses phi.
+
+   Validated Fourier factorization of Lorentzian kernel; low frequencies |xi|<=1-2 dominate.
