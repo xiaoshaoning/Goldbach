@@ -34,6 +34,9 @@ Research repository by **Shaoning Xiao** (<xiaoshaoning@foxmail.com>).
   - `Arguments.lean` — conditional Goldbach/twin existence chains, rational
     major-arc exponent saving, machine-checked residual prime counts
     (`4497+13+2+1+1+1=4515`).
+  - `GaloisResults.lean` — Galois/commutative-conjugacy obstruction and
+    rational arithmetic for the exact-degree/gcd overlap route (`R=112`,
+    required gcd saving `29/100` to reach `R<100.98`).
 - `data/` — generated numerical data (git-ignored in the public snapshot;
   regenerate with the scripts).
 - `refs/` — third-party source papers/texts used during research (not
@@ -68,6 +71,7 @@ cd /d/Lean/verify
 lake env lean D:/math/Goldbach/lean/Goldbach/Deterministic.lean
 lake env lean D:/math/Goldbach/lean/Goldbach/PaperSkeleton.lean
 lake env lean D:/math/Goldbach/lean/Goldbach/Arguments.lean
+lake env lean D:/math/Goldbach/lean/Goldbach/GaloisResults.lean
 ```
 
 ## Verification status

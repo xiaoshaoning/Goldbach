@@ -600,3 +600,5 @@ GALOIS INVESTIGATION (latest): `GALOIS_GROUP_ACTION_INVESTIGATION.md` examines w
 
 FF-GALOIS IMPROVEMENT NOTE (latest): `FF_GALOIS_IMPROVEMENTS.md` analyzes whether further Galois action improves FF. Already fully used (Frobenius/discriminant/Deligne purity); possible gains only via exact Betti/gcd(E1,E2) overlap in SS22 degree bound R=112->101 or fixed-q exact cohomology, both open; Bagshaw 9/10, twin modulus-degree restriction, and Lemma BC coprime product need new analytic/cohomological bounds, not merely Frobenius purity.
 
+GALOIS LEAN PASS (latest): added `lean/Goldbach/GaloisResults.lean` (abelian conjugacy trivial; worst-case R=112, E1<=37/38, E2<=75/38; gcd saving 29/100 -> R=100.98; rational threshold 75353 check). Compiled; README/ENFORCERS/full paper Lean section updated.
+

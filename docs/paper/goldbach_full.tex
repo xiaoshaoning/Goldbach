@@ -615,6 +615,22 @@ argument chains:
   residual intervals ($4497+13+2+1+1+1=4515$).
 \end{itemize}
 
+\texttt{lean/Goldbach/GaloisResults.lean} verifies the deterministic
+Galois/overlap deductions:
+\begin{itemize}
+\item \texttt{conjugacy\_trivial\_of\_commGroup}: conjugacy classes in
+  the abelian cyclotomic quotient are singletons, so Galois averaging cannot
+  replace the $\max_a$ condition;
+\item \texttt{worst\_case\_R\_actual} and
+  \texttt{worst\_case\_E\_bounds}: exact-degree arithmetic
+  $R=112$, $E_1\le 37n/38$, $E_2\le 75n/38$;
+\item \texttt{gcd\_saving\_required}: lowering $R$ to $100.98$ requires a
+  common discriminant factor of degree at least $29n/100$;
+\item \texttt{rational\_threshold\_75353}: $(\frac{27183}{10000}\cdot
+  \frac{5049}{50})^2<75353$, while $\frac{27183}{10000}\cdot101$ is too
+  large.
+\end{itemize}
+
 \paragraph{Compilation.}
 With Lean 4.36 and Mathlib, the three files are compiled from the
 repository root by
@@ -622,6 +638,7 @@ repository root by
 lake env lean lean/Goldbach/Deterministic.lean
 lake env lean lean/Goldbach/PaperSkeleton.lean
 lake env lean lean/Goldbach/Arguments.lean
+lake env lean lean/Goldbach/GaloisResults.lean
 \end{verbatim}
 All three files compile with exit code 0. The remote-URL notices printed
 by Lake are non-fatal dependency configuration warnings.
