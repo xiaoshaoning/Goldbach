@@ -673,3 +673,5 @@ ROUTES 1-3 CONTINUED (latest): WITT_BOUNDED_CONDUCTOR complement proves T2 for g
 
 ROUTE1 FURTHER ANALYSIS (latest): `ROUTE1_FURTHER_ANALYSIS.md` shows bounded-L and bounded-D theorems leave central L,D~d/2 loss d^{min(D,L)}q^{min/2}; naive Weil/conductor bounds cannot cover all D+L=d+1. Needed: uniform slice Betti, 4th-moment/large sieve over Witt chars, special discriminant cohomology, or averaged transfer. Conductor probe updated with maxB/scale ratios (p3 L3/4 ~1.7-2.33; p5 L3 2.68-4.0).
 
+ROUTES1-4 FURTHER (latest): `ROUTES_1_4_FURTHER_ATTEMPTS.md`; refactored ff_witt_utils.py and added ff_witt_fourth_probe.py: p3 max/rms 1.22-2.25 kurtosis1.5-3.3, p5 1.12-2.18; finite random-flat evidence. Route1 uniform Betti open/needs new vanishing; Route3 S_d broken/rank1 monodromy no reduction; Route4 averaged transfer reduces to S2/Plancherel no new closure.
+

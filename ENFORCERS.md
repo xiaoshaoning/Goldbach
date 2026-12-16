@@ -87,6 +87,8 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ff_two_fiber_mv_probe.py` | finite two-fiber common-divisor intersection probe; checks every nonempty intersection is cone with apex gcd | F3[t]: 9/36 pairs Q=t3,D2 have nonconstant gcd, all cone/reduced homology0 |
 | `scripts/ff_cech_mv_probe.py` | finite exact Cech resolution of divisor cover for C(Q); reports homology rank and chain expansion factor 2^m-1 | exact Euler S(Q), homology rank=#squarefree, chain factor explodes up to1135 on F3 degree<=3 |
 | `scripts/ff_glued_complex_probe.py` | finite test of naive glued family poset `(h,d)` vs Mobius slice trace, F_3[t] | checked 9 cases, mismatches 7: naive gluing does not preserve Euler trace |
+| `scripts/ff_witt_utils.py` | shared t-adic/Witt scalar-line `compute_B` helper | helper module (no standalone test) |
+| `scripts/ff_witt_fourth_probe.py` | finite fourth-moment/kurtosis/max-RMS probe for B_L | p3 max/rms 1.2-2.25, kurtosis 1.5-3.3; p5 max/rms 1.1-2.2 |
 | `scripts/ff_witt_conductor_probe.py` | finite conductor-stratification probe for t-adic/Witt layer `B(u)`, coset average over `K_L`, exact-conductor-L residual | p3 L=3 condL/rmsB~0.97-1.0; p3 L=4 ~0.78-0.91; p5 L=3 ~0.995-0.999; high conductor dominates |
 | `scripts/general_ufd_local_complex_probe.py` | finite local-complex extension to multivariate `F_3[x,y]` degree<=2 (UFD, non-PID); normalised factorisation and Euler identity | 132132 (f,k) pairs, mismatches=0 |
 | `scripts/elliptic_class_character_probe.py` | finite class-group character Hecke/Mobius and Fourier inversion probe on affine elliptic curve E/F5 (Cl(A)=C9) | 27 twisted identity checks, 0 failures; Parseval diff 3.6e-15 |

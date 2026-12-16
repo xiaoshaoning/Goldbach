@@ -64,6 +64,7 @@ of the cohomological/homological/tensor tools ("the hen").
   probe),
   `scripts/ff_witt_conductor_probe.py` (conductor stratification of the
   Witt-character layer),
+  `scripts/ff_witt_fourth_probe.py` (fourth-moment/kurtosis probe),
   `scripts/general_ufd_local_complex_probe.py` (multivariate F_3[x,y]
   extension of the local complex),
   `scripts/elliptic_curve_machinery_probe.py` (elliptic-curve Frobenius /
