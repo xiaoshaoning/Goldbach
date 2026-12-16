@@ -914,3 +914,5 @@ PURITY TWIST ATTEMPT (latest): Tate/Kummer/Dwork twists shift weights only; C_Zq
 MODIFY Z COHOMOLOGY PURITY (latest): log p not finite Frobenius trace; needs s-D-module/Gauss-Manin derivative; truncation rank grows/boundary; Spec Z no global Frobenius; finite-field weight W_q rank~q; artificial finite unitary model no arithmetic trace. No modification yields purity/Weil bound.
 
 AC2 RH/TENSOR ASSESSMENT (latest): GRH theorem puts zeros on line but not spacing/pair correlation; Montgometry compact support/Lorentzian noncompact; tensor geometry H/P/J handles first-order off-line excess not second-order Hermitian on-line zero-pair, lacks uniform moduli/max_a/two-point functional. AC2 remains distinct open problem.
+
+LEVENT GRH ABSORPTION AC2 (latest): absorb GRH on-line zeros, CM theta D local valuation/weight, single-character Stepanov square-root bounds, single-variable theta-lift multiplicity; lacks averaged moduli/max_a, two-insertion Rankin-Selberg, signed Hermitian cancellation, mu parity, zero-pair repulsion. Extending theta-lift to two-insertion RTF open.
