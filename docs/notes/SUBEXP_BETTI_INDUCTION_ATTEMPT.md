@@ -1627,3 +1627,32 @@ formula does not.
 **Step 5 (fallback).**  Fallback routes unchanged: analytic FF
 (Sawin/AP, affine-box Mu cancellation, residual 4515 fields), Z-side
 Twin Type II, AC2/OFF-CHAR, growing-shift Goldbach.
+
+## D=3,d=8 and D=4,d=8 traces (steps 1-5)
+
+**D=3,d=8,p=3 (good prime).**  OpenMP C probes through `n=5` give
+\[
+  S_3=-6,\ -6,\ 135,\ 1494,\ -7236.
+\]
+No order-1 or order-2 recurrence fits the five terms; recurrence order
+is at least 3, so more terms are needed for the exact rank.
+Normalized by `q^{3/2}`, values are bounded (`2.0, 0.66, 0.66, 1.14,
+1.91`), all `O(1)`.
+
+**D=4,d=8,p=3.**  OpenMP C probes (`ff_trace_D4_d8_p3_n1..4.c`) give
+\[
+  S_4=9,\ 117,\ -243,\ 19521.
+\]
+With only four terms, an order-2 recurrence can be fitted but not
+verified (only two equations); more terms are required to determine the
+rank.  Normalized by `q^2`: `1.0, 1.44, -0.33, 2.98`, still `O(1)`.
+
+**Rank table status.**  Known/computed:
+- `D=2`: `d=4->1, d=5->3`;
+- `D=3`: `d=6->4, d=7->4`, `d=8` rank >=3 (unresolved);
+- `D=4`: `d=5->0, d=6->1, d=7->3`, `d=8` unresolved.
+No simple binomial formula yet; old `C(d-2,D)` fails at `D=3,d=7`
+and `D=4,d=7`.
+
+**Steps 3-5.**  Geometric `D=4` matrices remain open; `TRACE` scaling
+survives all new traces (`O(1)` normalized); fallback routes unchanged.
