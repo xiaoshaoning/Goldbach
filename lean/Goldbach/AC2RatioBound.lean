@@ -1,0 +1,123 @@
+module
+
+import Mathlib.Basic.Real.Basic
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Algebra.Order.Chebyshev
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Tactic
+
+namespace Goldbach
+
+set_option linter.unusedSectionVars false
+
+/-- Elementary Cauchy norm-square inequality for finite complex sums. -/
+lemma complex_normSq_sum_le_card_mul_sum
+    {α : Type*} (s : Finset α) (f : α → ℂ) :
+    Complex.normSq (∑ i ∈ s, f i)
+      ≤ (s.card : ℝ) * ∑ i ∈ s, Complex.normSq (f i) := by
+  have h1 : ‖∑ i ∈ s, f i‖ ≤ ∑ i ∈ s, ‖f i‖ := norm_sum_le _ _
+  have h1sq : ‖∑ i ∈ s, f i‖ * ‖∑ i ∈ s, f i‖
+      ≤ (∑ i ∈ s, ‖f i‖) * (∑ i ∈ s, ‖f i‖) := by
+    exact mul_self_le_mul_self (norm_nonneg _) h1
+  have h2 : (∑ i ∈ s, ‖f i‖) ^ 2
+      ≤ (s.card : ℝ) * ∑ i ∈ s, (‖f i‖) ^ 2 := by
+    simpa [sq] using (_root_.sq_sum_le_card_mul_sum_sq (s := s)
+      (f := fun i => ‖f i‖))
+  have h3 : ∑ i ∈ s, (‖f i‖) ^ 2 = ∑ i ∈ s, Complex.normSq (f i) := by
+    apply Finset.sum_congr rfl
+    intro i _
+    exact (Complex.normSq_eq_norm_sq (f i)).symm
+  calc
+    Complex.normSq (∑ i ∈ s, f i)
+        = ‖∑ i ∈ s, f i‖ * ‖∑ i ∈ s, f i‖ := by
+          rw [Complex.normSq_eq_norm_sq, sq]
+    _ ≤ (∑ i ∈ s, ‖f i‖) * (∑ i ∈ s, ‖f i‖) := h1sq
+    _ = (∑ i ∈ s, ‖f i‖) ^ 2 := by rw [sq]
+    _ ≤ (s.card : ℝ) * ∑ i ∈ s, (‖f i‖) ^ 2 := h2
+    _ = (s.card : ℝ) * ∑ i ∈ s, Complex.normSq (f i) := by rw [h3]
+
+/-- Cyclic shift on `Fin N`. -/
+def cycShift {N : ℕ} (s i : Fin N) : Fin N :=
+  ⟨(i.val + s.val) % N, Nat.mod_lt _ (lt_of_le_of_lt (Nat.zero_le i.val) i.isLt)⟩
+
+/-- The finite ratio-character Cauchy bound.
+
+`K` is the matrix of zero-pair kernels indexed by characters mod `N`;
+`A s = sum_i K i (cycShift s i)` is the ratio-character coefficient;
+`z a s` are the unit-modulus character values.
+The nonprincipal part of `F_a = sum_s z(a,s) A_s` satisfies
+`normSq(F_a) <= N^2 * sum_{s != 0} sum_i normSq(K i (cycShift s i))`.
+This is the formal version of `max_a |F_a| <= phi(q) * ||K_off||`. -/
+theorem ac2_ratio_character_bound
+    (N : ℕ)
+    (K : Fin N → Fin N → ℂ)
+    (z : Fin N → Fin N → ℂ)
+    (hz : ∀ a s, ‖z a s‖ = 1)
+    (a : Fin N) :
+    let A : Fin N → ℂ := fun s => ∑ i : Fin N, K i (cycShift s i)
+    let S : Finset (Fin N) := Finset.univ.filter (fun s : Fin N => s.val ≠ 0)
+    let F : ℂ := ∑ s ∈ S, z a s * A s
+    Complex.normSq F
+      ≤ (N : ℝ) ^ 2 *
+        ∑ s ∈ S, ∑ i : Fin N,
+          Complex.normSq (K i (cycShift s i)) := by
+  intro A S F
+  classical
+  have hcardN : S.card ≤ N := by
+    have hcard : S.card ≤ Fintype.card (Fin N) := Finset.card_filter_le _ _
+    simpa using hcard
+  have hS_card : (S.card : ℝ) ≤ (N : ℝ) := by exact_mod_cast hcardN
+  -- bound normSq F by card * sum normSq of terms
+  have hF : Complex.normSq F
+      ≤ (S.card : ℝ) * ∑ s ∈ S, Complex.normSq (z a s * A s) := by
+    simpa [F] using complex_normSq_sum_le_card_mul_sum S (fun s => z a s * A s)
+  -- unit modulus removes z
+  have hz_unit : ∀ s, Complex.normSq (z a s * A s) = Complex.normSq (A s) := by
+    intro s
+    rw [Complex.normSq_mul, Complex.normSq_eq_norm_sq, hz a s]
+    norm_num
+  have hzsum : ∑ s ∈ S, Complex.normSq (z a s * A s)
+      = ∑ s ∈ S, Complex.normSq (A s) := by
+    apply Finset.sum_congr rfl
+    intro s hs
+    exact hz_unit s
+  -- Cauchy over i for each s
+  have hA_bound : ∀ s, Complex.normSq (A s)
+      ≤ (N : ℝ) * ∑ i : Fin N, Complex.normSq (K i (cycShift s i)) := by
+    intro s
+    have h := complex_normSq_sum_le_card_mul_sum (s := Finset.univ)
+      (f := fun i : Fin N => K i (cycShift s i))
+    simpa [A] using h
+  have hsumA : ∑ s ∈ S, Complex.normSq (A s)
+      ≤ (N : ℝ) * ∑ s ∈ S, ∑ i : Fin N,
+          Complex.normSq (K i (cycShift s i)) := by
+    calc
+      ∑ s ∈ S, Complex.normSq (A s)
+          ≤ ∑ s ∈ S, (N : ℝ) *
+              ∑ i : Fin N, Complex.normSq (K i (cycShift s i)) := by
+            apply Finset.sum_le_sum
+            intro s hs
+            exact hA_bound s
+      _ = (N : ℝ) * ∑ s ∈ S, ∑ i : Fin N,
+              Complex.normSq (K i (cycShift s i)) := by
+            rw [Finset.mul_sum]
+  have hSN : (S.card : ℝ) * (N : ℝ) ≤ (N : ℝ) ^ 2 := by
+    nlinarith [hS_card, (Nat.cast_nonneg N : (0 : ℝ) ≤ (N : ℝ))]
+  calc
+    Complex.normSq F
+        ≤ (S.card : ℝ) * ∑ s ∈ S, Complex.normSq (z a s * A s) := hF
+    _ = (S.card : ℝ) * ∑ s ∈ S, Complex.normSq (A s) := by rw [hzsum]
+    _ ≤ (S.card : ℝ) * ((N : ℝ) * ∑ s ∈ S, ∑ i : Fin N,
+          Complex.normSq (K i (cycShift s i))) := by
+          exact mul_le_mul_of_nonneg_left hsumA (Nat.cast_nonneg _)
+    _ = ((S.card : ℝ) * (N : ℝ)) *
+          ∑ s ∈ S, ∑ i : Fin N,
+            Complex.normSq (K i (cycShift s i)) := by ring
+    _ ≤ (N : ℝ) ^ 2 * ∑ s ∈ S, ∑ i : Fin N,
+            Complex.normSq (K i (cycShift s i)) := by
+          exact mul_le_mul_of_nonneg_right hSN
+            (Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg
+              (fun _ _ => Complex.normSq_nonneg _)))
+
+end Goldbach

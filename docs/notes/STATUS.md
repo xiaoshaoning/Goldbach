@@ -842,3 +842,5 @@ AC2 RESIDUE FOURTH MOMENT (latest): exact expansion via P_r: total phi²|Σ_r P_
 AC2 EXPLICIT COEFFS/BOUNDS (latest): a_n(t) gaussian prime-power near log n≈t; offdiag 4th moment = phi²|Σ_r P_r(s)conj P_r(t)|² - phi Σ_{mr=ns} four-prime. Approaches: family L^4, BDHT/large sieve, divisor/Type I all fail on product-congruence four-prime parity term. No proof.
 
 AC2 Q-AVERAGE OFFDIAG (latest): q5..13 T30 offdiag ratios<=.162; cumulative<=.084. Uniform ||Koff||<=Tlog^C implies sum_q max_a <=Q²Tlog^C target (sum phi~Q²). Averaged BDHT product congruence parity still open. Clean final target; pause/pivot if no new estimate.
+
+LEAN AC2 RATIO BOUND (latest): AC2RatioBound.lean compiled; proves finite complex Cauchy and normSq(F_non)<=N² Σ_{s≠0}Σ_i normSq(K i cycShift s i), formalizing max_a<=phi*||Koff|| deterministic part. Audit updated.

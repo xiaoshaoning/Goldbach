@@ -527,3 +527,5 @@ the folder to a local disk first, or run
    Inserted explicit-formula coefficients; averaged bounds attempted, remaining four-prime product congruence parity term.
 
    AC2 q-averaged offdiag probe supports target; sum over q gives Q²Tlog^C; no proof.
+
+   Added compiled Lean AC2RatioBound.lean formalizing ratio-character Cauchy bound.

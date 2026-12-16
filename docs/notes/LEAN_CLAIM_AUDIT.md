@@ -92,3 +92,17 @@ Lean-verified rational-arithmetic claims:
 - combined theorem `twin_threshold_211540`.
 Analytic input kept as condition: the rational bound `e < 271828/100000`
 and the analytic derivation of Prop. h-twin/Cor. 6.1 remain external to Lean.
+
+## AC2 ratio-character bound (`AC2RatioBound.lean`)
+
+Lean-verified finite-dimensional inequalities:
+- `complex_normSq_sum_le_card_mul_sum`: for complex `f` on a finite set,
+  `normSq(sum f) <= card * sum normSq(f)`.
+- `ac2_ratio_character_bound`: for `K : Fin N -> Fin N -> Complex`,
+  `A_s = sum_i K i (cycShift s i)`, unit-modulus `z a s`, and
+  `F_non = sum_{s != 0} z a s A_s`,
+  `normSq(F_non) <= N^2 * sum_{s != 0} sum_i normSq(K i (cycShift s i))`.
+This formalizes the deterministic implication
+`max_a |F_a| <= phi(q) * ||K_off||` (up to the `A_0` main term and square
+root), with analytic hypotheses `||K_off||` and the zero-pair character
+interpretation remaining external.
