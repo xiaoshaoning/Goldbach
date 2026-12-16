@@ -147,3 +147,56 @@ cross-character terms but still leaves same-character zero-pair kernels
 Moreover the original AC2 target requires `max_a`, not an average over
 `a`; replacing max by average changes the theorem and does not imply
 `C2^strong`.  No alternative formulation eliminates both difficulties.
+
+## Techniques tried one by one and mixed (BV/EH, Montgomery, Katz--Sarnak, MV)
+
+### 1. Bombieri--Vinogradov / Elliott--Halberstam `max_a` mechanism
+Write `F_{q,a}` as the character sum
+`F_{q,a}=sum_{i,j} bar{chi_i}(a)chi_j(a) K_{ij}`.  Averaging over a
+kills `i!=j`, giving `sum_i K_{ii}`; bounding `max_a` by Cauchy/large
+sieve requires control of `sum_{a*}|F_{q,a}|^2`, whose off-diagonal
+terms involve four-character products `chi_i bar chi_j bar chi_k chi_l`.
+There is no bilinear/Type I--II variable to absorb the `max_a`; the
+large-sieve bound only gives the all-character energy (`O(q^2` constant
+times diagonal), not a log-saving.  This mirrors the parity barrier for
+`mu x mu`: BV works because it has a bilinear prime variable; here the
+character sum is already the final object.  No proof.
+
+### 2. Montgomery pair correlation under GRH
+Montgomery's pair-correlation theorem (under GRH) concerns smooth
+weights whose Fourier transform has compact support.  Our kernel
+`4/(4+(g1-g2)^2)` has Fourier transform `~ e^{-2|xi|}`, **not**
+compactly supported; the theorem does not apply directly.  Truncating
+the Fourier support changes the kernel at scale `1/T` and reintroduces
+the sharp-boundary/`phi(q)^2 H` loss.  Even with the pair-correlation
+asymptotic, it controls the total zero-pair energy per family, not the
+`max_a` over characters.  No proof.
+
+### 3. Katz--Sarnak / function-field random-matrix mechanism
+Over `F_q[t]`, RH is proved and families of L-functions have monodromy
+predicted by Katz--Sarnak; this can give averaged pair-correlation
+statistics over a family.  However:
+- it gives family averages, not a pointwise `max_a` or worst modulus;
+- it does not transfer to fixed-modulus Dirichlet L-functions over Z;
+- the finite `q=5,7,11` zero-gap data are only a numerical analogue.
+No direct AC2 proof.
+
+### 4. Mixed Montgomery--Vaughan/Gallagher + finite zero-gap heuristic
+Using the finite minimal gap scale `delta ~ 1/log(qT)` from
+`ac2_zero_repulsion_probe.py`, the dual large-sieve term in a
+Montgomery--Vaughan/Gallagher maximal estimate is
+`delta^{-1} ~ log(qT)`.  With `N ~ T log(qT)` zeros and pair coefficient
+energy `sum |c|^2 ~ N^2`, the resulting maximal bound is
+`~(T+log(qT)) N^2`, i.e. `~ T^3 log^2(qT)`, whereas the finite observed
+max is `~phi(q)T ~ T log q`.  The bound is far larger and, for growing
+`T,q`, loses more than the desired `T log q` with log saving; moreover
+`delta ~ 1/log(qT)` is only numerical, not proved.  Mixed approach does
+not close the maximal estimate.
+
+## Outcome
+
+All four attempts (BV/EH `max_a`, Montgomery pair correlation,
+Katz--Sarnak family statistics, mixed MV+zero-gap) leave the same two
+missing inputs: a bilinear/parity-breaking `max_a` mechanism and an
+unconditional compact-support-compatible zero-repulsion estimate.
+Finite AC2 tuning is therefore paused.

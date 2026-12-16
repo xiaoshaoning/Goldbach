@@ -507,3 +507,5 @@ the folder to a local disk first, or run
    AC2 dyadic/Fejer/Gauss window probe added; smoothing reduces max/(phi T) 3-4x but max/avg remains ~1.5-2.9.
 
    Tried MV/Gallagher, Guth-Maynard, zero repulsion, averaged formulation for AC2; none proves maximal bound.
+
+   Tried BV/EH, Montgomery, Katz-Sarnak, mixed MV+zero-gap for AC2; none closes max_a/zero-repulsion.
