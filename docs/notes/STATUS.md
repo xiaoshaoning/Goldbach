@@ -852,3 +852,5 @@ AC2 HISTORICAL 3 METHODS (latest): spectral 4th moment gives total not subtracte
 AC2 INTERNAL METHODS (latest): 7 ideas tried: q-average, principal/real split (K00~5 tiny; real partial, complex dominates), conductor (prime q all primitive), conjugation, prime-power short window, q/T regimes (unit count loses phi²), moments over q. All leave same parity four-prime moment; AC2 paused.
 
 AC2 KUZNETSOV/RTF ATTEMPT (latest): product congruence expanded to e(hmr/q) bilinear product-phase sums, not Kloosterman a+a^-1; would need reciprocity/Weil transform; relative trace formula requires level-aspect spectral bound with short window, unavailable. No proof.
+
+AC2 HISTORICAL PRODUCT METHODS (latest): product phase inner Λ linear bound loses after m-sum; spectral 4th no Kloosterman kernel; torus RTF needs nonstandard test function; level-aspect loses q^θ; Weil/Katz-Laumon finite field breaks on integer Λ weights. No proof.

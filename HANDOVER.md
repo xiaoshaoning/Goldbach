@@ -537,3 +537,5 @@ the folder to a local disk first, or run
    Tried seven AC2 internal-structure methods; all leave same parity-sensitive four-prime moment.
 
    Attempted automorphic/Kuznetsov relative trace formula for AC2 product congruence; mismatch product phase vs Kloosterman and level-aspect bounds missing.
+
+   Tried product-phase, spectral fourth moment, torus RTF, level-aspect Kuznetsov, Weil/Katz-Laumon one by one; no AC2 proof.

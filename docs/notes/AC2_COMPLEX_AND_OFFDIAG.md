@@ -752,3 +752,56 @@ are the same BDHT/q-power obstructions encountered earlier).
 Thus the automorphic representation route does not currently give the
 `T^2 log^C(qT)` bound; it identifies the missing object as a level-aspect
 relative trace formula/spectral moment theorem.
+
+## Historical product-phase / trace-formula methods tried one by one
+
+### 1. Bilinear product-phase sums (Vinogradov/Heath-Brown/Bombieri--Iwaniec)
+Expanding the product congruence gives
+\[
+  \sum_{m,r}\Lambda(m)\Lambda(r)e(hmr/q).
+\]
+For fixed `m`, the inner sum over `r` is a linear von Mangoldt
+exponential sum `sum_r Lambda(r)e((hm/q)r)`.  Classical Vaughan/Type
+I--II bounds for prime exponential sums at rational frequency `hm/q`
+give power savings in `q`, but the bound is uniform in `m` and depends
+on `q`; summing over `m` with `Lambda(m)` loses the saving.  A double
+large-sieve/Vaughan decomposition is needed to exploit variation of
+`hm/q` with `m`; this returns a bilinear prime-pair correlation and does
+not remove the product coupling.  Bombieri--Iwaniec's Kloosterman-fraction
+method requires a phase with an inverse `a^{-1}`; Poisson/modular
+reciprocity would be needed to reach it and changes the prime variables.
+No proof.
+
+### 2. Spectral fourth moments / additive divisor problem
+Motohashi/Deshouillers--Iwaniec/Conrey--Iwaniec spectral methods handle
+sums of divisor functions or fourth moments by converting to Kloosterman
+sums and using Kuznetsov.  Our product-phase fourth moment is not a
+divisor-function correlation and has no Kloosterman spectral kernel; the
+known diagonal subtraction is for total L-value moments, not the
+short-window zero-pair difference.  No proof.
+
+### 3. Torus relative trace formula
+The determinant congruence `mr==ns` is a torus-orbit condition, matching
+Waldspurger/Gross--Zagier/Jacquet--Rallis relative trace formulas in
+principle.  But those formulas require automorphic test functions/CM
+periods; encoding the short log window and `Lambda(m)Lambda(n)Lambda(r)
+Lambda(s)` weights is not a standard test function, and uniformity in
+`q<=x^{1-eps}` is absent.  No proof.
+
+### 4. Level-aspect Petersson/Kuznetsov
+Petersson/Kuznetsov in the level-aspect (`q` large) has known losses
+`q^{theta}` (Iwaniec--Luo--Sarnak, Blomer--Harcos--Milićević, Michel--
+Venkatesh).  Even the strongest level-aspect bounds do not give the
+uniform short-window fourth-moment estimate `T^2 log^C(qT)`; applying
+them to the off-diagonal term loses at least a positive power of `q` or
+requires fixed test functions.  No proof.
+
+### 5. Finite-field / Weil representation / Katz--Laumon
+Over `F_q[t]`, the Weil representation/Katz--Laumon Fourier transform
+and Deligne/Laumon stationary phase handle product/Kloosterman phases
+geometrically (as in Sawin--Shusterman).  But over `Z`, the arithmetic
+`Lambda` weights break the finite-group Fourier symmetry; one can model
+the congruence algebraically but cannot transfer the finite-field
+abelian Fourier/Weil bounds to integer prime coefficients uniformly.
+No proof for AC2; the function-field analogue is the only place where
+this structural method is fully available.
