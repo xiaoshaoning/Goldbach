@@ -687,3 +687,5 @@ SUBEXP BETTI LOW-D BASE (latest): added ff_discriminant_degree_probe.py verifyin
 
 FULL BRAID SIGN BETTI (latest): ff_braid_sign_betti_probe.py computes Orlik-Solomon sign-isotypic Betti for full UConf_d d=2..5; Hilbert dims correct, all sign Betti ZERO. Full space sign local system acyclic (B3 Fox confirms). Naive partition homology heuristic unsupported; slice cohom is relative/boundary, requiring relative vanishing-cycle induction.
 
+RELATIVE VANISHING-CYCLE TARGET (latest): ff_slice_projection_probe.py checks deg_{c0}Disc=d-1, deg_{ci}Disc=d (i>=1). Formulated VC(d): sum over critical values of projection p_D of Betti of vanishing cycles <= C p(d)d^C; induction would give subexp Betti; naive bound yields d^D. Needs critical-value cancellation via root-multiplicity strata.
+

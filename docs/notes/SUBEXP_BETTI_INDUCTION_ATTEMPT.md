@@ -164,3 +164,49 @@ Consequences:
 3. Any induction proof must work with **relative vanishing cycles**
    (pairs of slices/strata), not with a direct restriction of total
    cohomology.
+
+
+## Relative vanishing-cycle formulation
+
+The full-space acyclicity means the target cannot be a restriction of
+total cohomology.  The correct relative induction uses the projection
+\[
+  p_D: U_D \longrightarrow \mathbb A^1,
+  \qquad (c_0,\dots,c_{D-1})\mapsto c_{D-1},
+\]
+whose fiber over `c_{D-1}` is `U_{D-1}` with the corresponding fixed high
+part (after deciding which coordinate is varied).  The symbolic degree
+checks in `ff_slice_projection_probe.py` give
+`deg_{c_i} Disc(f) = d` for `i>=1` and `=d-1` for `i=0` (tested `d<=5`),
+so the discriminant polynomial in the projection variable has bounded
+degree `O(d)`.
+
+For a tame rank-one sheaf on a curve, the long exact sequence of
+compact-support cohomology for the projection gives a relative inequality
+of the form
+\[
+  B(U_D,L_\chi) \le B(U_{D-1},L_\chi)
+     + \sum_{t\in\mathrm{Crit}(p_D)} B(\mathrm{Van}_t(p_D,L_\chi)),
+\]
+up to the contribution of the base `A^1` / horizontal vanishing at
+infinity.  Therefore the following **relative vanishing-cycle condition**
+is the key weakened statement:
+\[
+  \mathrm{VC}(d):\quad
+  \sup_{D\le d}\sum_{t\in\mathrm{Crit}(p_D)}
+     B(\mathrm{Van}_t(p_D,L_\chi))
+  \le C(q)\,p(d)\,d^C .
+\]
+If `VC(d)` holds, induction in `D` gives
+`B(U_D,L_chi)<=C(q)p(d)d^{C+1}` (absorbing the base term), which is
+subexponential and suffices for the FF boundary estimate.  Naively the
+number of critical values is polynomial (`O(d)` values, each potentially
+with Betti `O(d^{D-1})`), which only yields the known `d^D` bound;
+`VC(d)` asks for cancellation across the critical values, expected to
+come from the root-multiplicity stratification: critical points of the
+slice projection occur when the discriminant in the lower coefficients
+becomes singular, i.e. when roots collide and local monodromy reduces to
+cluster/partition data.
+
+This relative `VC(d)` condition is now the precise target replacing the
+naive full-space partition-Hilbert-series hope.
