@@ -601,3 +601,5 @@ the folder to a local disk first, or run
    Recorded assessment: GRH and current tensor geometry not sufficient for AC2; distinct on-line pair-correlation/level-aspect gap.
 
    Analyzed what can be absorbed from Alpoge GRH proof into AC2; GRH/single-character/CM D partial, two-point/uniform gaps remain.
+
+   Attempted two-insertion Rankin-Selberg theta-lift for AC2; formal Hermitian period, four inputs still missing.

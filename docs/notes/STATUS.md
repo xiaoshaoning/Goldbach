@@ -916,3 +916,5 @@ MODIFY Z COHOMOLOGY PURITY (latest): log p not finite Frobenius trace; needs s-D
 AC2 RH/TENSOR ASSESSMENT (latest): GRH theorem puts zeros on line but not spacing/pair correlation; Montgometry compact support/Lorentzian noncompact; tensor geometry H/P/J handles first-order off-line excess not second-order Hermitian on-line zero-pair, lacks uniform moduli/max_a/two-point functional. AC2 remains distinct open problem.
 
 LEVENT GRH ABSORPTION AC2 (latest): absorb GRH on-line zeros, CM theta D local valuation/weight, single-character Stepanov square-root bounds, single-variable theta-lift multiplicity; lacks averaged moduli/max_a, two-insertion Rankin-Selberg, signed Hermitian cancellation, mu parity, zero-pair repulsion. Extending theta-lift to two-insertion RTF open.
+
+TWO-INSERTION THETA RS AC2 (latest): formal Hermitian period of two CM theta lifts/doubling gives signed integrand and product L; but two-variable Stepanov/determinant sign cancellation, family-uniform level aspect/max_a, integer mu/Lambda parity identity, zero-pair explicit formula/repulsion all missing. No proof.
