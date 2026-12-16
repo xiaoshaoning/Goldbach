@@ -206,3 +206,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_short_height_gaussian_probe.py` | short-height Gaussian ratio maxdev/(sqrt(2log phi) RMS) q=29..53 T=5..100; avg .9-1.3, max 1.0-2.0 | finite diagnostic pass |
 | `scripts/ac2_rms_target_probe.py` | E_q/(phi^2 T) q=29..53 T=25..100; avg 3.3-5.2 max7.1; Gaussian envelope tracks maxdev within 1-2x | finite diagnostic pass |
 | `scripts/ac2_rms_decomp_probe.py` | per-q E/(phi^2T) 2.9-6.5, D/(phi^2T) 1.8-2.3 constant, C 0.9-4.4, effective shifts ~phi/2 | finite diagnostic pass |
+| `scripts/ac2_d_energy_probe.py` | D_q vs positive zero-pair diagonal q=43,47,53 T=100; Ddiag/D 0.83-1.04, zero-count bound Ddiag<<phi^2 T log^2 | finite diagnostic pass |

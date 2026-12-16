@@ -667,3 +667,5 @@ the folder to a local disk first, or run
    Identified correct RMS target E_q<<phi^2 T log^C plus Gaussian max; finite scaling stable.
 
    Per-q E decomposition: D/(phi^2T) roughly constant, E spread over ~phi/2 shifts.
+
+   Found D_q dominated by zero-pair diagonal with trivial zero-count bound phi²T log²; cross interference remains.

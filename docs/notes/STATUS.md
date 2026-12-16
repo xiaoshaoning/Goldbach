@@ -982,3 +982,5 @@ AC2 SHORT HEIGHT GAUSSIAN (latest): direct max Gaussian ratio maxdev/(sqrt(2log 
 AC2 RMS TARGET (latest): correct second-moment scale E_q << phi^2 T log^C (observed E/(phi^2T) 3.3-5.2 avg), plus Gaussian max maxdev<<sqrt(log phi)RMS x^eps; gives AC2 in short-height T>=x^eps. Replaces too-strong E<<phi T^2. Finite diagnostic only.
 
 AC2 RMS DECOMP (latest): D/(phi^2T)~1.8-2.3 constant, C/(phi^2T)0.9-4.4, E 2.9-6.5; spread over ~half phi shifts, no sparse reduction. Finite diagnostic only.
+
+AC2 D ENERGY DIAG (latest): D_q=||Koff||² dominated by phase-free zero-pair diagonal Ddiag (Ddiag/D .83-1.04); zero counting gives Ddiag<<phi²T log²; remaining D_cross/C_q need oscillation/character orthogonality. Finite diagnostic only.
