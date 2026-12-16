@@ -166,3 +166,77 @@ Recommended next steps:
 3. study CM elliptic curves' Hecke-character decomposition as a bridge
    between rank-1 character methods and rank-2 Frobenius;
 4. keep in mind that the Z-side parity/additive gaps are unchanged.
+
+
+## 7. Explicit affine elliptic curve: ideal zeta/Möbius and class group
+
+For a smooth elliptic curve E/F_q with rational origin O, let
+A=F_q[E\setminus\{O\}].  A is a Dedekind domain, and:
+- nonzero integral ideals of A correspond effective divisors supported away
+  from O (unique factorization into closed points/prime ideals);
+- the ideal class group is
+  \[
+    \operatorname{Cl}(A)=\operatorname{Pic}(A)
+      \cong \operatorname{Pic}^0(E)(F_q)\cong E(F_q),
+  \]
+  a finite abelian group of order \#E(F_q);
+- the ideal zeta function satisfies
+  \[
+    \zeta_A(s)=\prod_{P\in E\setminus\{O\}}
+       (1-q^{-s\deg P})^{-1}
+      =(1-q^{-s})Z_E(q^{-s})
+      =\frac{P_E(q^{-s})}{1-q^{1-s}},
+    \qquad
+    P_E(T)=1-a_qT+qT^2,
+  \]
+  and the ideal Möbius Dirichlet series is
+  \[
+    \sum_{\mathfrak a}\mu_{\mathrm{id}}(\mathfrak a)N(\mathfrak a)^{-s}
+      =\frac1{\zeta_A(s)}
+      =\frac{1-qT}{P_E(T)},\qquad T=q^{-s}.
+  \]
+Thus the rank-2 Frobenius polynomial `P_E(T)` explicitly governs the
+ideal-Möbius generating series on the affine curve, while the local complex
+`C(\mathfrak a;k)` with `chi=mu_id(a)1_(a,k)=1` remains exact and
+class-group-independent.  The finite abelian class group `E(F_q)` is
+exactly the kind of group for which our verified character
+orthogonality/Fourier inversion (`FFInventedCohomology.lean`) applies.
+
+Finite probe (`scripts/elliptic_affine_ideal_probe.py`):
+for `E: y^2=x^3+x+1` over `F_5`, `#E(F_5)=9`, `a_5=-3`;
+using `#E(F_{5^k})` from Frobenius recurrence up to `k=6`:
+- affine closed-point counts `B_1..B_6 = 8,9,33,162,612,2571`;
+- ideal zeta coefficients by degree: `1,8,45,225,1125,5625,28125`,
+  matching `P_E(T)/(1-5T)` through degree `6` exactly;
+- ideal Möbius coefficients `1/zeta_A(T)`: `1,-8,19,-17,-44,217,-431`;
+- direct squarefree-ideal counts: degree 1 `-B_1=-8`, degree 2
+  `-B_2+C(B_1,2)=-9+28=19`, matching the series.
+
+This makes the allowed contribution concrete: exact ideal-Möbius/local-complex
+and class-group Fourier bookkeeping on affine elliptic curves, while BSD's
+rank/regulator/Sha/periods/central analytic data remain outside.
+
+## 8. What this area can produce next
+
+1. **Class-group-twisted ideal Möbius model on elliptic curves.**
+   For a character `chi` of `Cl(A)≅E(F_q)`, define the twisted crosscut
+   `rho_{s,chi}(a)=chi(a)N(a)^{-s}` and local character twist
+   `T_{P,chi}=chi(P)T_P`; formally
+   `rho_{s,chi}(prod_P(1-chi(P)e_P))=1/L_A(chi,s)`.
+   This extends the twisted cyclotomic model to unramified abelian class
+   characters on an elliptic function field.  Finite-character orthogonality
+   is Lean-verified; analytic uniform bounds are still open.
+2. **Ideal-Möbius UABS.** Formulate a uniform square-root sum bound for
+   squarefree ideal boxes/divisors on affine `E` using the exact
+   class-group-independent local complex; compare with the Frobenius
+   polynomial `P_E`.
+3. **Higher-genus/elliptic curve analogues** of the affine ideal Möbius
+   series identity: for a smooth projective curve `C/F_q` with rational
+   point `O`,
+   `zeta_A(s)=P_C(q^{-s})/(1-q^{1-s})`, where `P_C` is the numerator of
+   the zeta function (rank `2g` Frobenius); the exact series identity
+   extends, but no BSD/regulator/Sha data follows.
+4. **Finite computations/tests** for more curves and class characters,
+   e.g. class-group twisted ideal Möbius sums via Hecke L-polynomials for
+   unramified characters; these can test uniformity and provide new exact
+   tables.

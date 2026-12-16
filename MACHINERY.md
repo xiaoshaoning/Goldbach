@@ -58,6 +58,8 @@ of the cohomological/homological/tensor tools ("the hen").
   extension of the local complex),
   `scripts/elliptic_curve_machinery_probe.py` (elliptic-curve Frobenius /
   Hasse checks),
+  `scripts/elliptic_affine_ideal_probe.py` (affine elliptic-curve ideal
+  zeta/Mobius and class-group checks),
   `scripts/ff_aoki_check.py`, `scripts/ff_universality.py`,
   `scripts/tadic_character_probe.py`, etc. (see `ENFORCERS.md`).
 - Lean 4 files in `lean/Goldbach/`:

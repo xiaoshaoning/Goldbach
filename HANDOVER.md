@@ -367,3 +367,4 @@ the folder to a local disk first, or run
    Step5: generalized local complex to Dedekind/multivariate UFDs; added general_ufd_local_complex_probe.py (0 mismatches).
    Investigated elliptic-curve applications; added ELLIPTIC_CURVE_MACHINERY.md and finite curve probe.
    Added BSD_COHOMOLOGY_ANALYSIS.md: BSD outside invented rank-one cohomology; needs rank-2 Selmer/period/regulator/Sha data.
+   Added elliptic_affine_ideal_probe.py and elliptic affine ideal-zeta/Mobius/class-group section.

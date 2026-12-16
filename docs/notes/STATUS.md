@@ -647,3 +647,5 @@ ELLIPTIC CURVE MACHINERY (latest): `ELLIPTIC_CURVE_MACHINERY.md` + `elliptic_cur
 
 BSD COHOMOLOGY ANALYSIS (latest): `BSD_COHOMOLOGY_ANALYSIS.md` explains BSD needs rank-2 Galois/etale H^1(E), Selmer/Sha/regulator/periods/central analytic L-value; invented rank-one incidence/exterior cohomology cannot encode rank-2 Frobenius/Tamagawa/Sha/periods or prove BSD; CM factorizes L into rank-one Hecke chars but still needs periods/regulator/Sha; formal rank-2 determinant extension merely reproduces Euler product. Function-field BSD lives in Artin-Tate/Tate cohomology of surface, not divisor incidence homology.
 
+ELLIPTIC AFFINE IDEAL PROBE (latest): added elliptic_affine_ideal_probe.py and detailed ELLIPTIC_CURVE_MACHINERY §7-8: A=F5[E\{O}] for y²=x³+x+1 has #E=9 class group, zeta_A=P_E/(1-5T) matches through deg6, ideal mu coefficients 1,-8,19,-17,-44,217,-431, direct squarefree counts b1=-8,b2=19 match; class-group characters E(Fq) finite abelian Fourier applies; new directions class-group-twisted local complex/ideal-UABS/higher genus identity, BSD data still outside.
+
