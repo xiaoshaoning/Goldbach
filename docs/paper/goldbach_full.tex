@@ -614,6 +614,112 @@ bookkeeping and sharpens the obstructions, but closes none of the gaps
 (AC2/OFF-CHAR, twisted $\mathrm{EH}_\mu$, Twin Type II, Goldbach growing
 shift, or the FF exact-threshold boundary estimate).
 
+\subsection{Where each structure enters the proof}\label{sec:how-used}
+
+It is important to separate active proof inputs from bookkeeping and
+obstruction models:
+\begin{enumerate}
+\item \textbf{\'Etale/Weil cohomology over $\F_q$ is an active proof input.}
+  SS22 Theorem~4.5 and Corollary~6.1 are proved by Frobenius/discriminant
+  sheaves and Deligne purity.  They supply:
+  \begin{itemize}
+  \item the diagonal bound FF-dEH$_\mu(\theta')$ in step (4) of the Goldbach
+    transfer (Theorem~\ref{thm:ff-transfer});
+  \item for the asymptotic repair, the short- and long-divisor bounds in the
+    slicing of $S_D(k)$;
+  \item for twin primes, directly the bound FF-EH$^h_\mu(\theta')$ in the
+    twin proposition (which uses Cor.~6.1 on
+    $\Lambda(a+kg)\mu(a+h+kg)$);
+  \item the explicit $q$-condition constants that produce the thresholds
+    $q>75353\,p^2$ (conditional modulo Lemma BC) and $q>212000\,p^2$
+    (unconditional twin side).
+  \end{itemize}
+  Bagshaw's FF-EH$(\theta)$ is the other active arithmetic input, and
+  Theorem~\ref{thm:ff-transfer} (resp. the twin transfer) converts these bounds
+  into positivity of the weighted Goldbach/twin sum.
+
+\item \textbf{Analytic explicit formula and KLM/AC2 are active proof inputs
+  on the Z side.}  In the conditional Z theorem, GRH plus AC2 implies
+  EH$_\Lambda(\theta)$ for every $\theta<1$ via the KLM explicit-formula
+  argument, and the Huang--Li/Cantarini (resp. Murty--Vatwani) transfer
+  combines EH$_\Lambda$ with twisted EH$_\mu$ to produce Goldbach/twin
+  representations.  The Li--Liu operator $T_N$ and its hypotheses $R,S$
+  provide an alternative conditional spectral route; they are not used as
+  premises of our main conditional theorem.
+
+\item \textbf{Incidence/exterior homology is not an analytic estimate; it is
+  an exact bookkeeping and obstruction model.}  It proves
+  $\widetilde\chi(\Delta(P_n))=\mu(n)$, identifies prime suspension and the
+  crosscut $\rho_s$, and gives the exact decomposition
+  $S_2=D+\operatorname{Off}$ for the FF boundary gap.  In the proof it enters
+  only through these deterministic identities (Lean-verified in
+  \texttt{Deterministic.lean}) and through the statement of the remaining
+  off-diagonal estimate; it does not replace the \'etale/Weil input.
+
+\item \textbf{The twisted model $C_{\Z,q}$ is not used to prove an estimate.}
+  It absorbs the fixed-$q$ cyclotomic Frobenius algebraically and shows why
+  the abelian quotient $(\Z/q\Z)^\times$ cannot convert the diagonal average
+  into $\max_a$ or handle growing $q$; it is a structural obstruction model,
+  not a step in the proof of AC2 or twisted EH$_\mu$.
+
+\item \textbf{Tensor geometry and its functionals $H,J,P$ are used only in the
+  attempted Z route and failure analysis.}  Theorem~5.5/5.6 of the ERH
+  tensor method require a prime excess $\gtrsim X^{-1/2+\varepsilon}$ and a
+  single finite Galois/Frobenius class; failure of EH gives
+  $X^{-\theta}$ with $\theta>1/2$, and the multi-modulus union has degree
+  $\exp(cQ)$.  Thus tensor geometry identifies the square-root barrier but
+  supplies no step of the present conditional proof.
+
+\item \textbf{Dwork--Cartier structures} provide a differential/Frobenius
+  comparison for modular/theta $q$-series ($D=q\,d/dq$, mod-$p$ kernel and
+  Cartier operator) but do not enter the positivity or transfer proofs; their
+  missing extension is the divided-power/Frobenius-lift sector needed for
+  $\Lambda$ and higher multiplicities.
+
+\item \textbf{Galois action} is genuinely used in the FF proof via
+  Frobenius/discriminant purity.  On the Z side it explains the obstruction:
+  there is no canonical Frobenius/purity over $\Q$, and
+  $(\Z/q\Z)^\times$ is abelian with singleton conjugacy classes, so
+  $\max_a$ is an $\ell^\infty$ Fourier condition not controlled by Galois
+  averaging.
+\end{enumerate}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm}
+                >{\raggedright\arraybackslash}p{4.8cm}
+                >{\raggedright\arraybackslash}p{5.6cm}}
+\toprule
+Structure & Role in the proof & Remaining gap / limitation \\
+\midrule
+\'Etale/Weil cohomology ($\F_q$) &
+Active: supplies SS22 Thm.~4.5 and Cor.~6.1 for FF-dEH$_\mu$ and
+FF-EH$^h_\mu$, hence both FF transfers and thresholds &
+Lemma BC coprime boundary / exact threshold constants; no Z analogue \\
+Explicit formula, KLM AC2, Huang--Li/Cantarini &
+Active in the conditional Z theorem: AC2 $\Rightarrow$ EH$_\Lambda$, then
+transfer with twisted EH$_\mu$ &
+AC2/OFF-CHAR and twisted EH$_\mu$ are open \\
+Incidence/exterior homology &
+Exact $\mu$/Euler-product identities and $S_2=D+\mathrm{Off}$ bookkeeping &
+infinite rank, no small model/purity/additive convolution \\
+Twisted $C_{\Z,q}$ &
+Absorbs fixed-$q$ cyclotomic Frobenius algebraically; proves the
+$\max_a$/abelian obstruction &
+no growing-$q$ compression, no divided powers/Dwork, no signed two-point \\
+Tensor geometry $H,J,P$ &
+Attempted Z route; identifies the $\sqrt X$ barrier and Frobenius-class
+obstruction &
+no signed two-point functional; excess $X^{-\theta}$ below resolution \\
+Dwork--Cartier &
+Differential/Frobenius comparison ($D$, mod-$p$ kernel, Cartier) &
+no finite-dimensional trace object with trace $\mu$ or prime-power sector \\
+\bottomrule
+\end{tabular}
+\caption{How each cohomological/homological/tensor structure is used.}
+\end{table}
+
 \subsection{Can Galois action improve the function-field thresholds?}
 
 In the exact-degree SS22 bound one has $R_{\mathrm{actual}}=112$ at

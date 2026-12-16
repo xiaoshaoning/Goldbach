@@ -615,3 +615,5 @@ ZHANG/TAO/MAYNARD APPLICABILITY (latest): `ZHANG_TAO_MAYNARD_APPLICABILITY.md` r
 
 COHOMOLOGY PAPER (latest): `docs/paper/cohomology_theories.tex/pdf` (10 pages) surveys all cohomology/homology/tensor theories used (finite-field etale/Weil, analytic Dwork-Cartier/explicit formula/Li-Liu, integer order-complex/exterior homology, twisted C_{Z,q}, tensor H/J/P), maps, identities (Z_sheaf Stickelberger, rho_s V=1/zeta, rho_{s,chi}=1/L), gap analysis, Lean verification scope.
 
+GOLDBACH_FULL USAGE SECTION (latest): added §6.2 "Where each structure enters the proof" + table explicitly separating active inputs (FF etale/Weil SS22; Z KLM AC2+explicit formula+Huang-Li/Cantarini; Bagshaw; transfers) from bookkeeping/obstruction models (incidence/exterior, twisted C_{Z,q}, tensor H/J/P, Dwork-Cartier). Rebuilt 15-page PDF.
+
