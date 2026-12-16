@@ -611,3 +611,5 @@ PAPERS+LEAN FROBENIUS UPDATE (latest): all three PDFs updated with Galois action
 
 NUMBER-FIELD EVIDENCE (latest): `NUMBER_FIELD_GOLDBACH_EVIDENCE.md` + `scripts/number_field_goldbach_probe.py`. Statements (G-K)/(T-K): local admissibility requires alpha≡0 mod all norm-2 prime ideals (Goldbach) and delta≡0 mod all norm-2 prime ideals (twin). Finite scans: Z[i] excluding norm2 prime gives 144 failures all inadmissible residue a+b odd, 0 admissible failures; admissible twin shifts have 22-26 large pairs vs 0 for inadmissible; Z[omega] no norm2 prime ideal, 0 additive failures and 13-25 large twin pairs for all tested shifts. No proof in general number fields; class group/units/Hecke obstructions noted.
 
+ZHANG/TAO/MAYNARD APPLICABILITY (latest): `ZHANG_TAO_MAYNARD_APPLICABILITY.md` reviews Zhang bounded gaps/smooth-moduli distribution, Maynard multidimensional sieve, Tao/MRT log-averaged Chowla; none fills AC2/OFF-CHAR (no all-moduli max_a/sharp-T pair correlation), twisted EH_mu/Twin TypeII (sieve nonnegative/parity, log-average loses pointwise AP/growing modulus/shift), or FF exact boundary; only partial distribution/averaged analogies.
+

@@ -353,3 +353,4 @@ the folder to a local disk first, or run
    Added Z_COHOMOLOGY_FROBENIUS_ABSORPTION.md: fixed-q cyclotomic Frobenius absorbed by twisted exterior model; Dwork/Adams/additive convolution not.
    Papers updated with Galois/Frobenius/cohomology sections; added CohomologyFrobenius.lean.
    Added number_field_goldbach_probe.py and NUMBER_FIELD_GOLDBACH_EVIDENCE.md (norm-2 local obstructions/evidence in Z[i], Z[omega]).
+   Added ZHANG_TAO_MAYNARD_APPLICABILITY.md: bounded-gap/log-Chowla methods do not fill remaining gaps.
