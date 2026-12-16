@@ -723,3 +723,5 @@ the folder to a local disk first, or run
    Lean-verified DFT autocorrelation bound ac2_autocorrelation_bound.
 
    Wrote quantitative Type III target and tool-loss analysis.
+
+   Optimized shell kernel over L; max/Ddiag ~1.2, no resonance.

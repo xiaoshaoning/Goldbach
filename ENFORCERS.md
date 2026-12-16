@@ -234,3 +234,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `docs/notes/AC2_INDEX.md` | index of AC2 notes, targets, diagnostics, negative attempts | documentation pass |
 | `lean/Goldbach/AC2RatioBound.lean` | added Lean `ac2_autocorrelation_bound` (DFT autocorrelation bound for unit character z) | lake env lean exits 0 |
 | `docs/notes/AC2_TYPE_III_QUANTITATIVE.md` | explicit-formula reduction and quantitative TIII-RMS target; documents losses of large sieve/Kuznetsov/Vaughan/etc | documentation pass |
+| `scripts/ac2_shell_maximize_probe.py` | numerical shell maximization q43 T100 L<=1e4; maxD/Ddiag 1.189/1.203 for shells .5-1/1-2 | finite diagnostic pass |
