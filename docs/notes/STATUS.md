@@ -824,3 +824,5 @@ AC2 MULTISCALE WINDOW PROBE (latest): q11 T<=30; Fejer max/(phi T) reduced ~3-4x
 AC2 HISTORICAL TOOLS (latest): MV/Gallagher needs zero gap delta control/max constant; Guth-Maynard needs Dirichlet polynomial form; zero-gap probe q5/7/11 min gaps ~0.84-1.26 near 2pi/log(qT) numerically but no unconditional proof; max_a cannot be replaced by average. No proof.
 
 AC2 TECHNIQUES MIXED (latest): BV/EH max_a lacks bilinear structure; Montgomery kernel noncompact support; Katz-Sarnak family only; MV+zero-gap bound scales T^3 log² huge. All leave same gap; finite AC2 paused.
+
+AC2 RATIO-CHAR DECOMPOSITION (latest): F_a=Σ_s χ_s(a)A_s; A0=avg, variation nonprincipal; finite max/avg1.2-1.8, sqrtphi||A||2 bound 2-3x loose. A_s is family average over characters i between χ_i and χ_iχ_s; target bound A_s via orthogonality/family L-functions; no proof yet.

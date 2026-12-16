@@ -200,3 +200,43 @@ Katz--Sarnak family statistics, mixed MV+zero-gap) leave the same two
 missing inputs: a bilinear/parity-breaking `max_a` mechanism and an
 unconditional compact-support-compatible zero-repulsion estimate.
 Finite AC2 tuning is therefore paused.
+
+## Ratio-character Fourier decomposition (internal-structure attempt)
+
+For prime q, index characters by k mod n=q-1.  With
+`K_{ij}` the zero-pair kernel, write
+\[
+  F_{q,a}=\sum_{i,j}\bar\chi_i(a)\chi_j(a)K_{ij}
+          =\sum_{s\bmod n}\chi_s(a)A_s,\qquad
+  A_s=\sum_i K_{i,i+s}.
+\]
+`ac2_ratio_character_probe.py` computes `A_s`, `||A||2`, the Cauchy bound
+`sqrt(phi)*||A||2`, the actual max/average and nonprincipal variation:
+- q=5: max/avg 1.396 (logx=10), 1.226 (logx=100);
+  `sqrtphi||A||2` 140/127 vs max 94/77;
+  nonprincipal norm `18.8/8.9` and `sqrtphi*nonnorm` 37.5/17.7;
+- q=7: max/avg 1.339/1.569; bound 358/356 vs max 192/215;
+- q=11: max/avg 1.481/1.789; bound 896/796 vs max 394/419;
+  nonnorm 98.3/92.4, bound_dev 310.8/292.3.
+
+Internal structure exploited:
+1. `A_0=avg` exactly (principal-ratio/diagonal `i=j` terms); all
+   variation in `a` comes from nonprincipal `s!=0`.
+2. Parseval reduces `max_a` to `||A||2` via
+   `max_a |F_a| <= sqrt(phi(q)) ||A||2`.
+3. `A_s` is a **family average over all characters i** of the pair
+   kernel between `chi_i` and `chi_i chi_s`: it is a ratio-character
+   shifted family correlation of Dirichlet L-zeros.
+
+The finite-group bound `sqrt(phi)||A||2` is exact but loose by factor
+~2-3 in tested cases and loses `q^{1/2}`.  To improve it one needs a
+uniform bound on `A_s` using the family over `i`.  Candidate tools:
+- character orthogonality/large sieve over the family
+  `i -> (chi_i, chi_i chi_s)` (complete family mod prime q);
+- explicit formula/product L-functions: summing over `i` converts
+  character factors to congruence/Ramanujan conditions;
+- conductor/parity decomposition: s=0 principal, s of order 2 real
+  quadratic, etc.
+No new proof yet, but this reduces the `max_a` problem to bounding the
+ratio-character family coefficients `A_s`, with the exact finite Fourier
+inequality `max <= sqrt(phi)||A||2` as a structural starting point.

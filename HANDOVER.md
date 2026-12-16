@@ -509,3 +509,5 @@ the folder to a local disk first, or run
    Tried MV/Gallagher, Guth-Maynard, zero repulsion, averaged formulation for AC2; none proves maximal bound.
 
    Tried BV/EH, Montgomery, Katz-Sarnak, mixed MV+zero-gap for AC2; none closes max_a/zero-repulsion.
+
+   Ratio-character decomposition of AC2 F_a computed; A_s family coefficient target formulated.
