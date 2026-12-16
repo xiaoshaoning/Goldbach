@@ -136,3 +136,32 @@ Twin Type II/AC2 finite diagnostics remain encouraging
 (sign-preserving QY cancellation, small normalized AC2 moments), but the
 required analytic operator/Kloosterman bound and `C2^strong` are still
 open.  No FF/Z-side theorem improved in this pass.
+
+## Step 1: dominant rank-one mode analysis of QY matrix
+
+Added `qy_rank1_mode_probe.py` (N=5000, K=40, m=21 entries).
+Results:
+- `Qr=4.663e7`, `T3W=-2.126e4`, `T3W^2/Qr=9.69` (bounded by
+  `R=maxr=90`).
+- Eigenmode decomposition of `Qr`:
+  - mode 0: eigenvalue `1.419e7`, `91.45%` of `Qr`,
+    `cos(v,c_a)=0.391`, `cos(v,1)=0.378`;
+  - mode 1: eigenvalue `1.298e6`, `8.33%` of `Qr`,
+    `cos(v,c_a)=0.390`, `cos(v,1)=0.377`;
+  - top two modes carry **99.78%** of `Qr`; remaining modes have
+    negligible `Qr` fraction.
+- The top eigenvector is **not** proportional to `c_a` or the all-ones
+  vector; it is supported predominantly on the entries
+  `a=77,91,119` (products containing prime 7 from P1 with P2 primes),
+  while other entries have near-zero components.  Thus the dominant
+  mode is an arithmetic/subset main term, not a simple smooth weight.
+- The dominant mode also gives `T3W_projection≈-2.30e4`, close to the
+  full `T3W=-2.13e4`, while mode 1 gives `+1.97e3`; the cancellation in
+  `T3W` is partly between the two large modes.
+
+Interpretation: in this finite model the QY operator is nearly rank 2,
+but the dominant subspace is arithmetic (specific band divisors) rather
+than a universal smooth mode.  A norm bound cannot work; one must either
+isolate this arithmetic subspace/main term or take larger N/K to see
+whether its rank grows.  The next test should run the eigen-decomposition
+for larger N/K and check the support pattern/rank scaling.

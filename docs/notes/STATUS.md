@@ -790,3 +790,5 @@ TCHAR N8-N9 + STEPS (latest): p3 n8/9 e3 max ratios2.020/3.136, |T_F|0.513/1.593
 ALL-K CROSS PROBE (latest): ff_cross_allk_probe.py p3 n4-6 S2/qn O1 max1.016; cross mostly negative/comparable; supports decomposition but no proof. Twisted bilinear stuck at character twist; decision: FF averaged S2 on hold, pivot Z-side Twin Type II/AC2.
 
 Z-SIDE PROBES (latest): qy_r_cauchy signed/abs .026-.072, T3W²/(R Qr)<=.146; matrix M PSD rank1 dominant => naive operator norm insufficient. Minor arc Kloosterman gap remains; AC2 C2strong still open. No theorem improved.
+
+QY RANK1 MODE (latest): qy_rank1_mode_probe N5000 K40; top2 modes carry 99.78% Qr; top eigenvector not proportional c_a (cos.391) or ones, supported on a=77,91,119; dominant arithmetic subset mode, not smooth. Need larger N/K rank scaling.

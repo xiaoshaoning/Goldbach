@@ -475,3 +475,5 @@ the folder to a local disk first, or run
    All-k cross-character probe completed; FF averaged S2 on hold; pivot to Z-side Twin Type II/AC2.
 
    Rechecked QY r-Cauchy/matrix probes and minor-arc/AC2 status; sign cancellation holds but rank1 matrix blocks operator-norm proof.
+
+   QY matrix dominant mode analysis: top2 modes 99.78% Qr, arithmetic support a=77,91,119.
