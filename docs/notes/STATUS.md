@@ -665,3 +665,5 @@ CROSS DIFFERENTIAL TOY SUCCESS (latest): scripts/ff_cross_differential_probe.py 
 
 CROSS-DIFF CANONICAL OBSTRUCTION (latest): `CROSS_DIFFERENTIAL_OBSTRUCTION.md` records that natural common-divisor/poset chain maps are induced through cones and zero on reduced homology; toy arbitrary lift cancels classes but is noncanonical; translation/scaling/factor deletion/affine h-shift do not preserve divisor complexes. T3b needs a canonical coefficient-space Fourier/Koszul operator.
 
+COEFF-FOURIER OBSTRUCTION (latest): `COEFF_FOURIER_OBSTRUCTION.md` + `ff_coeff_fourier_probe.py`: translation h->h+c changes fiber Betti rank 14/27 pairs (F3 Q=t4,D2); Euler-trace DFT all 9 frequencies nonzero; naive coefficient-space Fourier/Koszul differential unavailable due varying rank/no sparse support; remaining routes t-adic/multiplicative chars, discriminant sheaf, or new homology pairing.
+

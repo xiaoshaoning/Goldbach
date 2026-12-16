@@ -300,3 +300,20 @@ factor deletion, multiplication by a factor, and affine shifts of `h`
 do not preserve divisor intervals between same-degree fibers.  Therefore
 T3b cannot be achieved by a natural common-divisor/poset map; a new
 coefficient-space Fourier/Koszul operator is required.
+
+
+## 10. Coefficient-space Fourier/Koszul probe
+
+`scripts/ff_coeff_fourier_probe.py` tests prerequisites for a
+Fourier/Koszul differential on the `h`-coefficient space:
+
+- `F_3[t]`, `Q=t^4`, `D=2`: translation `h->h+c` changes the Betti rank
+  of the fiber in `14/27` pairs (e.g. nonsquarefree `t^4` <-> squarefree
+  `t^4-t`), so no canonical constant-rank parallel transport exists;
+- additive DFT of the Euler trace `mu(Q-h)` has all `9/9` frequencies
+  nonzero (`max|Fhat|=3`, `sum|mu|=5`), no sparse Fourier subcomplex.
+
+Thus the naive coefficient-space Fourier/Koszul differential is not
+available; remaining possibilities are multiplicative/t-adic character
+analysis (existing Witt layer), discriminant-sheaf cohomology, or a new
+arithmetic pairing of squarefree fibers on homology.

@@ -58,6 +58,8 @@ of the cohomological/homological/tensor tools ("the hen").
   `scripts/ff_two_fiber_mv_probe.py` (two-fiber MV common-divisor probe),
   `scripts/ff_cross_differential_probe.py` (toy non-topological cross-fiber
   chain map),
+  `scripts/ff_coeff_fourier_probe.py` (coefficient-space translation/Fourier
+  obstruction probe),
   `scripts/ff_witt_conductor_probe.py` (conductor stratification of the
   Witt-character layer),
   `scripts/general_ufd_local_complex_probe.py` (multivariate F_3[x,y]
