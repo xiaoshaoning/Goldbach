@@ -595,3 +595,5 @@ the folder to a local disk first, or run
    Checked Z cohomology for low-conductor Frobenius/sheaf; rank grows q/T/infinite, no low-conductor trace.
 
    Assessed purity/Tate/Kummer/Dwork twists on Z cohomology; shift weights but not rank/trace.
+
+   Analyzed modifications for purity/Weil: s-D-module needed for log p/Λ, truncation unbounded, no finite Frobenius over Spec Z.

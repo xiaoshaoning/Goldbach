@@ -910,3 +910,5 @@ IMITATE FF GEOMETRIC TYPE III (latest): congruence over F_q is quadric and Weil 
 Z COHOMOLOGY LOW-CONDUCTOR CHECK (latest): C_Zq char dim phi(q)~q; exterior/divided powers infinite; local complex mu not Lambda/coprime bulk; spectral zero dim~phi*Tlog; no low-conductor trace for W_q; rank at least ~q; no function-field imitation.
 
 PURITY TWIST ATTEMPT (latest): Tate/Kummer/Dwork twists shift weights only; C_Zq already pure weight0 chars; spectral complex unit eigenvalues under GRH but infinite/no trace; divided powers p-adic/nonuniform; rank/conductor/trace obstructions unchanged. No twist gives Weil bound.
+
+MODIFY Z COHOMOLOGY PURITY (latest): log p not finite Frobenius trace; needs s-D-module/Gauss-Manin derivative; truncation rank grows/boundary; Spec Z no global Frobenius; finite-field weight W_q rank~q; artificial finite unitary model no arithmetic trace. No modification yields purity/Weil bound.
