@@ -553,3 +553,5 @@ the folder to a local disk first, or run
    Constructed divided-power, spectral zero, growing-q extension forms for AC2; all bookkeeping only, AC2 bound still open.
 
    Attempted Kakeya/decoupling reduction for AC2 product phase; flat bilinear phase, no curved geometry, arithmetic parity untouched.
+
+   Applied invented Möbius incidence/exterior cohomology to AC2; exact Euler bookkeeping but huge Betti/no cross differential/no purity.

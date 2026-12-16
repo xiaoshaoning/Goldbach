@@ -868,3 +868,5 @@ AC2 COHOMOLOGY CORRESPONDENCE (latest): applied C_{Z,q} twisted exterior/tensor-
 AC2 COHOMOLOGY EXTENSIONS (latest): constructed divided-power sector (all prime powers/Lambda formally, infinite rank), formal spectral zero complex (kernel bookkeeping, zero repulsion open), growing-q compression dimension sum phi²~Q³ no small model. None yields bound; AC2 gap unchanged.
 
 KAKEYA/DECOUPLING AC2 ATTEMPT (latest): product phase flat bilinear mixed Hessian constant; van der Corput/Weil exhausts geometry; prime weights/parity/zero repulsion untouched; no curved reduction found. Hong Wang tools not applicable without new reduction.
+
+AC2 MOBIUS INCIDENCE ATTEMPT (latest): C_AC2 = direct sum over mr=ns tuples of tensor interval complexes; Euler char encodes four-Lambda congruence; Betti ~X^4/q huge, no cross-fiber differential, no Frobenius purity/Weil; fixed-q twist only bookkeeping. Does not prove Koff bound.
