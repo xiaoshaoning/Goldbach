@@ -567,3 +567,5 @@ the folder to a local disk first, or run
    Tried four Langlands/spectral methods (RS, Kuznetsov, torus RTF, Katz-Sarnak) for AC2; all fail.
 
    Considered Mazur Eisenstein ideal/Tate theory for AC2; helps diagonal/Eisenstein side only, no zero-pair analytic bound.
+
+   Tried Soundararajan/Young/CIS fourth/sixth moment methods for AC2; AFE/central-value mismatch blocked.

@@ -882,3 +882,5 @@ LANGLANDS COUNTERPART AC2 (latest): identified GL2 principal series Ind(chi_i,ch
 LANGLANDS FOUR METHODS (latest): RS gives four-GL1 factorization/diagonal but no short-window bound; Kuznetsov lacks Kloosterman kernel/no level aspect; torus RTF test function mismatch/two pairs; Katz-Sarnak random matrix predictions only. All fail; AC2 open.
 
 MAZUR THEORY AC2 ATTEMPT (latest): Eisenstein ideal/Mazur-Tate organizes diagonal/constant-term/mod-p congruences and Hecke Frobenius; no archimedean zeros/pair correlation, composite growing level uniform bounds, or zero-pair Frobenius weights. Does not close AC2.
+
+CSY METHODS AC2 (latest): Soundararajan/Young/Conrey-Iwaniec-Soundararajan fourth/sixth moment templates rely on AFE shortening/central values; zero-pair kernel lacks AFE, variable height, four-prime congruence/level aspect; no proof.
