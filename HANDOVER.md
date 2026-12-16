@@ -565,3 +565,5 @@ the folder to a local disk first, or run
    Identified Langlands counterpart of AC2 zero-pair kernel: GL2 principal-series Kuznetsov/relative trace formula + Rankin-Selberg factorization.
 
    Tried four Langlands/spectral methods (RS, Kuznetsov, torus RTF, Katz-Sarnak) for AC2; all fail.
+
+   Considered Mazur Eisenstein ideal/Tate theory for AC2; helps diagonal/Eisenstein side only, no zero-pair analytic bound.
