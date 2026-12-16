@@ -226,3 +226,31 @@ local complex has modest chain/hom ratio on small boxes but still grows with
 bad prime factors, and its Euler cancellation remains comparable.  This
 quantifies the need for a **cross-h differential** or a genuine small-model
 theorem; it is not supplied by per-fiber Morse reduction.
+
+
+## 8. Step 3: naive glued family complex fails Euler preservation
+
+`scripts/ff_glued_complex_probe.py` tests the natural glued poset
+`P_glue(Q,D)` of pairs `(h,g)` with `h in M_D` and `1<g<Q-h` a monic
+divisor, with strict order `(h,g)<(h',g')` when `g|g'` and either `g<g'`
+or `h=h'`.  Thus different fibers are glued across strict divisor
+incidence.
+
+Results on `F_3[t]`, `Q=t^d` (`d<=3`, all `D`): ordinary/reduced Euler
+characteristic of the glued poset matches `S(Q)=sum_h mu(Q-h)` in only
+2 of 9 cases; 7 mismatches (`Q=t^3,D=3`: glued reduced chi `308` vs
+`S(Q)=-3`).  Also, empty open divisor complexes (prime `Q-h`) contribute
+`mu=-1` via `H_{-1}` which a naive order complex omits, and gluing changes
+Euler characteristic by intersection terms.  Replacing the order by
+compatibility `h == h' mod g'` still fails (`Q=t^3,D=3`: `92` vs `-3`).
+
+Conclusion: a naive common-divisor gluing is not a valid chain model for
+`S(Q)`.  A corrected glued complex needs:
+1. the degree `-1` (empty-interval) classes carrying `mu(p)=-1`;
+2. explicit boundary/intersection correction terms for shared divisor
+   strata (Mayer--Vietoris/Čech terms) so that the Euler trace is preserved;
+3. a differential whose signs match the per-fiber incidence orientation.
+This is a sharper negative result: the family direct sum is the correct
+Euler model; any cross-`h` compression must keep track of intersection
+terms, e.g. via a Čech/Mayer--Vietoris bicomplex rather than simple poset
+identification.

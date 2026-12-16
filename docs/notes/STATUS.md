@@ -637,3 +637,5 @@ MACHINERY REORG + STEP1 (latest): created MACHINERY.md hen-first index; implemen
 
 STEP2 FAMILY COMPLEX PROBE (latest): scripts/ff_family_complex_probe.py computes finite chain/homology/Euler compression ratios: F3 chain/hom~8, |Euler|/abs~0.024-0.037; F5 chain/hom~3, |Euler|/abs~0.03-0.12; coprime local complex C^cop avg chain/hom~2.5 (F3)/1.64 (F5), max9/4. Shows family homology rank ~q^D and Euler cancellation much stronger than homology compression; cross-h differential/small model needed.
 
+STEP3 GLUED COMPLEX PROBE (latest): scripts/ff_glued_complex_probe.py tests naive glued poset (h,g) with strict divisor incidence; matches S(Q) only 2/9 cases F_3[t] (mismatches 7; e.g. Q=t^3,D=3 chi 308 vs -3); compatibility variant also fails (92 vs -3). Empty H_-1 and intersection correction terms missing; need Cech/Mayer-Vietoris bicomplex for valid cross-h gluing.
+
