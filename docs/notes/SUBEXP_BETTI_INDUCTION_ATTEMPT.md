@@ -434,3 +434,43 @@ the primary target now: exponential Betti with strong Frobenius
 eigenvalue cancellation (or sign alternation across strata) would still
 suffice.  Finite probes so far show normalized traces small
 (`|S_D|/q^{D/2}` of order 1 or less), consistent with `TRACE(d)`.
+
+
+## Direct trace cancellation across codimension strata: a model calculation
+
+Suppose the local contribution of codimension-`j` strata enters the
+`D`-slice trace with the cohomological sign `(-1)^{D-j}` (the standard
+degree shift from vanishing cycles / failure of properness).  Replacing
+the unsigned stratum count `C(d-1,j)` by its alternating sum gives
+\[
+  A(D)=\sum_{j=0}^{D}(-1)^{D-j}\binom{d-1}{j}
+      =\binom{d-2}{D},
+\]
+verified in `scripts/ff_alternating_strata_probe.py`.
+
+This is a genuine cancellation, but it only changes `C(d-1,D)` to
+`C(d-2,D)`.  At the middle `D~d/2`,
+\[
+  \binom{d-2}{D}\sim \frac{2^{d-2}}{\sqrt d},
+\]
+still exponentially larger than `p(d)d^C=exp(O(\sqrt d))`.  Therefore
+alternating signs across codimension strata alone cannot prove
+`TRACE(d)`.
+
+What would be needed beyond this model:
+1. **Cancellation inside a fixed codimension stratum:** the local
+   monodromy/Frobenius eigenvalues at different points of the same
+   `C(d-2,D)`-type stratum must cancel, not just alternate by codimension.
+   At `D=2`, cusps and nodes each have rank-one local vanishing cycle, so
+   there is no same-stratum cancellation in that base case.
+2. **Horizontal Leray cancellation:** the total trace is the Euler
+   characteristic of the full Leray complex on the base; `R^{D-1}p_*L`
+   has nontrivial horizontal monodromy, and the exact top-slice vanishing
+   shows strong global cancellation not visible in local stratum signs.
+3. **Frobenius phase cancellation:** eigenvalues of Frobenius on
+   different strata have phases of size `q^{w/2}`; bounding the trace
+   requires square-root cancellation in these phases, not just counting
+   strata with signs.
+
+Status: model sign alternation does not suffice; the remaining task is
+same-stratum/local-monodromy or horizontal cancellation.

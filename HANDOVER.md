@@ -397,3 +397,4 @@ the folder to a local disk first, or run
    D=4,d=6 check after symmetry: total C(5,4)=5; pattern consistent.
    Top slice D=d-1 vanishes by translation/full-space acyclicity; finite S=0 checked.
    Duality test negative; primary target revised to trace cancellation TRACE(d).
+   Alternating codim-stratum signs reduce C(d-1,D) to C(d-2,D), still exponential; needs same-stratum/horizontal cancellation.

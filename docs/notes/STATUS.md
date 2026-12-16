@@ -705,3 +705,5 @@ TOP SLICE D=d-1 VANISHES (latest): translation M_d=C x U_{d-1}; full sign acycli
 
 DUALITY/TARGET REVISION (latest): finite traces not symmetric D<->d-1-D (d4 q3 -1,0,3,0; q5 1,0,-5,0); reciprocal only birational/boundary c0=0, no slice duality. VC blocked by C(d-1,D); revised primary weaker target TRACE(d): |S_D(Q;k)|<=q^{D/2} p(d)d^C uniformly (trace cancellation, not Betti). Finite probes consistent.
 
+TRACE CANCELLATION MODEL (latest): alternating sign (-1)^{D-j} across codim-j strata reduces C(d-1,D) to alternating partial sum C(d-2,D) (ff_alternating_strata_probe.py). Middle D remains ~2^d/sqrt d exponential; sign alternation across strata insufficient for TRACE(d). Need same-stratum Frobenius phase cancellation or horizontal Leray monodromy; top slice zero shows global cancellation.
+
