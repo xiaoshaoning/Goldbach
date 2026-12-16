@@ -8,6 +8,7 @@ So |c*S(N) - G(N)| <= Lambda_N is necessary for R.  This script measures that ra
 Definitions: eq (1.2) singular series, (1.3) G(N), (1.4) c = int_0^1 phi^2.
 Weight: phi(u) = (1 - (6(u-1/2))^2)^2 on [1/3, 2/3] (symmetric, matches the paper's support).
 """
+import os
 import math
 import numpy as np
 
@@ -98,6 +99,7 @@ def main():
     for N in (30, 210, 2310, 30030, 60000):
         row = next(x for x in rows if x[0] == N)
         print(f"  {N:6d} {row[1]:8.3f}  {row[2]:.3e}  {row[3]:.3e}  {row[4]:.4f}")
+    os.makedirs("data", exist_ok=True)
     np.savetxt("data/probe_results.csv", np.array(rows), delimiter=",",
                header="N,S,err,Lambda,ratio", comments="")
 
