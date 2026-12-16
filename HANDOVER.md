@@ -603,3 +603,5 @@ the folder to a local disk first, or run
    Analyzed what can be absorbed from Alpoge GRH proof into AC2; GRH/single-character/CM D partial, two-point/uniform gaps remain.
 
    Attempted two-insertion Rankin-Selberg theta-lift for AC2; formal Hermitian period, four inputs still missing.
+
+   Tried classical doubling/theta kernel for two-insertion AC2; additive vs multiplicative mismatch, character insertion returns core.
