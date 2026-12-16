@@ -521,3 +521,5 @@ the folder to a local disk first, or run
    Corrected AC2 sufficient target to off-diagonal K energy; finite ratios support; fourth-moment expansion formulated.
 
    Derived explicit off-diagonal fourth-moment expansion for K_off; no proof yet.
+
+   Exact residue-class fourth-moment expansion for AC2 K_off derived; no bound.

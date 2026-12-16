@@ -418,3 +418,51 @@ four-prime congruence correlation; no proof of the target
 `||K_off||_F^2 << T^2 log^C(qT)` is obtained.  The expansion identifies
 the exact object: a fourth moment over a full character family, not a
 fixed-shift Chowla correlation.
+
+## Exact residue-class expansion of the off-diagonal fourth moment (step 1)
+
+Write the explicit-formula representation of the zero-sum for character
+`chi` as
+\[
+  F_\chi(t)=\sum_{n\ge1} a_n(t)\chi(n)+\text{(archimedean/trivial)},
+\]
+where `a_n(t)` are independent of `chi` (for minor arc; principal terms
+handled separately).  Define for residues `r` mod q
+\[
+  P_r(t)=\sum_{n\equiv r\ (q)} a_n(t).
+\]
+Character orthogonality over the complete family `i` gives
+\[
+  \sum_i F_i(s)\overline{F_i(t)}
+  =\varphi(q)\sum_{r\in(\mathbb Z/q)^\times}P_r(s)\overline{P_r(t)} .
+\]
+Consequently the total fourth moment is
+\[
+  \sum_{i,j}|F_i(s)|^2|F_j(t)|^2
+  =\varphi(q)^2
+   \Bigl|\sum_r P_r(s)\overline{P_r(t)}\Bigr|^2 .
+\]
+The same-character diagonal is, by orthogonality,
+\[
+  \sum_i |F_i(s)|^2|F_i(t)|^2
+  =\varphi(q)\sum_{m r\equiv n s\ (q)}
+     a_m(s)\overline{a_n(s)}\,a_r(t)\overline{a_s(t)} ,
+\]
+(with units `m,n,r,s`; nonunits separated).
+Therefore the off-diagonal fourth moment is exactly the difference
+\[
+  \sum_{i\ne j}|F_i(s)|^2|F_j(t)|^2
+  =\varphi(q)^2\Bigl|\sum_r P_r(s)\overline{P_r(t)}\Bigr|^2
+   -\varphi(q)\sum_{m r\equiv n s\ (q)}
+     a_m(s)\overline{a_n(s)}a_r(t)\overline{a_s(t)} .
+\]
+This is an **average over all character pairs and all residue classes**
+(no `max_a`), involving four prime-power coefficients with:
+- two independent congruence constraints in the first term;
+- one product congruence `mr==ns mod q` in the diagonal term.
+
+The archimedean/trivial terms are lower-order averages and do not affect
+the main fourth-moment structure.  No bound of this difference by
+`T^2 log^C(qT)` is proved; the next analytic step is to insert the
+explicit-formula coefficients `a_n(t)` and apply averaged BDHT/
+fourth-moment/divisor-sum estimates to the two residue-class sums.

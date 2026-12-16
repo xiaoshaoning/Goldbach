@@ -836,3 +836,5 @@ AC2 L2/K FROBENIUS TARGET (latest): ||A_non||2/(sqrtφ T logqT)<=.31; ||K||F2/(T
 AC2 OFFDIAG K TARGET (latest): corrected target ||K_off||F²<<T²log^C; off2/(T²log²) .011/.040/.162 q5/q7/q11 T30; avoids diagonal phi T². Fourth-moment expansion over i!=j via character orthogonality; no proof.
 
 AC2 OFFDIAG EXPLICIT EXPANSION (latest): derived exact integral formula K_ij via F_i; ||Koff||F² = total 4th moment - same-char diagonal; explicit formula + orthogonality selects four-prime congruence correlation. No proof; target exact.
+
+AC2 RESIDUE FOURTH MOMENT (latest): exact expansion via P_r: total phi²|Σ_r P_r(s)conj P_r(t)|² minus same-char phi Σ_{mr=ns} four-prime; no max_a. No bound yet; next insert a_n(t) and averaged BDHT/moment.
