@@ -693,3 +693,5 @@ the folder to a local disk first, or run
    Empirical zero-density check supports Ddiag zero-count bound.
 
    Added AC2_PROOF_ARCHITECTURE.md consolidating reductions and remaining R1-R3.
+
+   Negative result: positive L2-in-xi bound loses factor 44-86.
