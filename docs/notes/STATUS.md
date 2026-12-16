@@ -942,3 +942,5 @@ AC2 SHIFT PROFILE (latest): D_s uniform across s, D_norm~1.8 phi/T, E_norm~3.9 p
 AC2 MOMENT TAIL (latest): high moments up to r=6; logx25 heavy-tailed outliers (q53 m4=8.41,m12=1e6,maxdev/RMS=4.4) invalidate simple Gaussian-tail assumption; moment bound B_r saturates actual max but fixed-r has phi^{1/(2r)} loss. Finite diagnostic only.
 
 AC2 OUTLIER PROBE (latest): worst residue decomposes collectively: top5 character pairs <10% D, many ratio shifts align in phase, |gamma-delta|<=2 carries most D; no sparse outlier; A0=sum Kii correction recorded. Finite diagnostic only.
+
+AC2 PHASE ENVELOPE (latest): dense logx q43,47,53 T100; logx5 coherent regime max~2.57, logx>=10 max<=2.28, maxdev/L1<=0.79, no fixed outlier residue; spikes at specific logx; L1 target possible but hard. Finite diagnostic only.
