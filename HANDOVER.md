@@ -593,3 +593,5 @@ the folder to a local disk first, or run
    Attempted imitating FF geometric Type III bound over Z via F_q congruence; prime weight function has degree/rank ~q, no low-conductor bound.
 
    Checked Z cohomology for low-conductor Frobenius/sheaf; rank grows q/T/infinite, no low-conductor trace.
+
+   Assessed purity/Tate/Kummer/Dwork twists on Z cohomology; shift weights but not rank/trace.

@@ -908,3 +908,5 @@ TYPE III WEAPONS AC2 (latest): primitive core symmetric Type III bilinear sum; V
 IMITATE FF GEOMETRIC TYPE III (latest): congruence over F_q is quadric and Weil applies unweighted; prime weight W_q(a) arbitrary function on F_q, interpolation degree/heaf rank ~q -> Weil bound q^{3/2} useless; composite ring; no low-conductor Frobenius sheaf; Katz-Laumon preserves rank. No bound.
 
 Z COHOMOLOGY LOW-CONDUCTOR CHECK (latest): C_Zq char dim phi(q)~q; exterior/divided powers infinite; local complex mu not Lambda/coprime bulk; spectral zero dim~phi*Tlog; no low-conductor trace for W_q; rank at least ~q; no function-field imitation.
+
+PURITY TWIST ATTEMPT (latest): Tate/Kummer/Dwork twists shift weights only; C_Zq already pure weight0 chars; spectral complex unit eigenvalues under GRH but infinite/no trace; divided powers p-adic/nonuniform; rank/conductor/trace obstructions unchanged. No twist gives Weil bound.
