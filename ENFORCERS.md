@@ -213,3 +213,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/ac2_rms_short_probe.py` | short-height E/(phi^2T) q=29..53 T=5..100; avg1.4-5.1 max10.1, maxdev/G avg .92-1.30 | finite diagnostic pass |
 | `scripts/ac2_fourier_truncation_probe.py` | Fourier truncation of D,E,C q=43,47,53 T=100; |xi|<=1 within few%, |xi|<=2 <1% error | finite diagnostic pass |
 | `scripts/ac2_distance_decomp_probe.py` | zero-distance decomposition q=43,47,53 T=100; d<=2 captures 76-89% D, 55-99% E; d<=4 93-99% D | finite diagnostic pass |
+| `scripts/ac2_dyadic_distance_probe.py` | dyadic shells q=43,47,53 T=100; D≈Ddiag shell-by-shell, geometric decay ~4 per doubling, near d<=2 ~80% | finite diagnostic pass |

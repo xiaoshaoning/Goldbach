@@ -996,3 +996,5 @@ AC2 RMS SHORT (latest): E/(phi^2T) avg1.4-5.1 max10.1 down to T=5, maxdev/G avg 
 AC2 FOURIER TRUNCATION (latest): |xi|<=1 captures D/E/C within few%, |xi|<=2 <1%; can truncate Fourier proof target. Finite diagnostic only.
 
 AC2 DISTANCE DECOMP (latest): d<=2 captures 76-89% D, 55-99% E; d<=4 93-99% D, 68-100% E; 10-30% tail d4-10, dyadic distance decomposition possible. Finite diagnostic only.
+
+AC2 DYADIC SHELL (latest): D≈Ddiag shell-by-shell, geometric decay ~4/doubling; near d<=2 ~80%; dyadic proof structure with per-shell Ddiag zero-count bound and tiny cross interference. Finite diagnostic only.

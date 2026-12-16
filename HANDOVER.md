@@ -681,3 +681,5 @@ the folder to a local disk first, or run
    Truncation probe: |xi|<=1-2 captures D/E/C; truncation viable for proof.
 
    Distance decomposition of D/E; near pairs dominate, tail summable by Lorentzian.
+
+   Dyadic distance shells show D≈Ddiag per shell and geometric decay.
