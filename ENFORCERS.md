@@ -178,3 +178,4 @@ Scripts live in `scripts/`; notes often refer to them by bare filename.
 | `scripts/elliptic_utils.py` | shared affine point enumeration helper for elliptic-curve diagnostics | helper module (no standalone test) |
 | `scripts/ac2_uniform_probe.py` | uniform finite AC2 diagnostic over all q<=Qmax (all phi(q) chars, prime/composite), T<=100; default Qmax=10; run Qmax=12 T=100: max/(phiT)<=1.521, offdiag ratio<=0.028 | finite diagnostic pass |
 | `scripts/ac2_primitive_probe.py` | primitive-conductor cached AC2 with sharp/Fejer/Gauss windows; q<=20 T=100 (127 chars ->80 primitive, 2 min) and q<=11 T=200 (26 primitive, 1.8 min); normalized max/offdiag decay with T | finite diagnostic pass |
+| `scripts/ac2_qgrowth_baseline.py` | actual vs Poisson/CUE baseline q=19,23,29,31 T=100; sharp offdiag actual .091-.204 (logx10), .145-.267 (logx100) tracks random q^2/T growth | finite diagnostic pass |

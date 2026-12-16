@@ -611,3 +611,5 @@ the folder to a local disk first, or run
    Added ac2_uniform_probe.py and ran q<=12, T<=100, all chars: normalized max O(1), offdiag ratio small; finite diagnostic only.
 
    Added primitive-conductor cached/windowed AC2 probe; Q=20 T=100 and T=200 q<=11 runs confirm decreasing offdiag with T.
+
+   Ran q=19,23,29,31 T=100 actual vs Poisson/CUE baseline; actual sharp offdiag tracks generic q^2/T random growth, no extra arithmetic cancellation.
