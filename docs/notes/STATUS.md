@@ -659,3 +659,5 @@ T2 BOUNDED CONDUCTOR THEOREM (latest): `WITT_BOUNDED_CONDUCTOR_THEOREM.md` prove
 
 STEP1 CECH RESOLUTION PROBE (latest): added ff_cech_mv_probe.py; exact Cech resolution of divisor cover preserves Euler S(Q) and homology rank=#squarefree but expands chain dimension by 2^m-1 (e.g. F3 Q=t3,D3 factor sum1135 max255). Split h-label differentials prevent compression; need non-split quotient/MV differential.
 
+TWO-FIBER MV PROBE (latest): added ff_two_fiber_mv_probe.py; common-divisor intersection always has maximum gcd g (nonconstant) -> cone, reduced homology0; MV mapping cone Euler=sum mu, homology=direct sum no reduction. F3 Q=t3,D2 9/36 nonconst gcd all cones. Natural common-divisor gluing homologically trivial; compression needs non-topological spectral/Fourier chain map.
+

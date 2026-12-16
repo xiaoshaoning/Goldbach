@@ -225,3 +225,33 @@ different `h` fibers (not merely the split one).  Together with C1 (naive
 glued poset fails), this sharpens T3b: one needs an explicit quotient/
 Mayer--Vietoris map with non-split boundary corrections, not just a cover
 resolution.
+
+
+## 7. Two-fiber Mayer--Vietoris: common-divisor intersections are cones
+
+`scripts/ff_two_fiber_mv_probe.py` examines two fibers `F_h,F_{h'}`.
+
+For `f=Q-h`, `f'=Q-h'` of the same monic degree `d`, `f-f'=h'-h` has
+degree `<d`, so `g=gcd(f,f')` has degree `<d`.  The common vertices of
+`Delta(P_f)` and `Delta(P_{f'})` are divisors `1<e|g`, and if `g` is
+nonconstant then `g` itself is a common proper divisor of `f,f'` and is the
+maximum of the common-divisor subposet.  Hence the intersection complex is
+a cone with apex `g`, so its reduced homology vanishes and its reduced
+Euler characteristic is 0.
+
+Consequences:
+- the two-fiber Mayer--Vietoris mapping cone of the inclusion has Euler
+  characteristic `mu(f)+mu(f')` (no correction term), and its homology is
+  isomorphic to the direct sum of the two fiber homologies;
+- gluing along common divisors is **homologically trivial** for pairs:
+  it cannot reduce the direct-sum homology rank.
+
+Finite check (`F_3[t]`, degree `<=3`): for `Q=t^3,D=2`, `9` of `36` pairs
+have nonconstant `gcd(g)`; all `9` intersection complexes are cones
+(reduced homology zero), `27` have `gcd=1`.
+
+This explains why neither naive poset gluing (C1) nor split Čech/MV
+gluing (§6) compresses: the natural intersection subcomplexes carry no
+reduced homology to glue.  Any homological compression must use a
+non-topological chain map (spectral/Fourier operator) between fibers, not
+just common-divisor identifications.
