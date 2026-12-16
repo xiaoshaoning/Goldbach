@@ -609,3 +609,5 @@ the folder to a local disk first, or run
    Assessed discrete/analytic logarithm linearization for AC2; loses Lambda/parity/zero pair, no finite Frobenius.
 
    Added ac2_uniform_probe.py and ran q<=12, T<=100, all chars: normalized max O(1), offdiag ratio small; finite diagnostic only.
+
+   Added primitive-conductor cached/windowed AC2 probe; Q=20 T=100 and T=200 q<=11 runs confirm decreasing offdiag with T.

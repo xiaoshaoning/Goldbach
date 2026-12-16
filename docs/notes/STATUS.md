@@ -924,3 +924,5 @@ TWO-INSERTION DOUBLING ATTEMPT (latest): classical theta/Heisenberg Hermitian pe
 LOGARITHM LINEARIZATION AC2 (latest): discrete log makes mr=ns additive mod q-1 but loses integer prime size/Lambda/parity/zero window; analytic log/d log L gives additive prime powers/Lambda as D-module in s but infinite/no finite Frobenius and zeros analytic pair correlation still open. No proof.
 
 AC2 UNIFORM PROBE (latest): implemented scripts/ac2_uniform_probe.py; ran q<=12 all chars, T<=100, logx=10/100. max/(phiT)<=1.521, offdiag/(T^2log^2)<=0.028, sum_max/(Q^2T)~0.372. Finite diagnostic only; no proof.
+
+AC2 PRIMITIVE CACHE (latest): scripts/ac2_primitive_probe.py; ran q<=20,T<=100 (80 primitive chars) and q<=11,T<=200 (26 primitive). Sharp T100 sum_max/(Q^2T)~0.41-0.43; offdiag q19 .633->.091; q11 T100->200 .0247->.0117; Fejer/Gauss reduce boundary excursions but T25 max/avg ~1.8-2.2. Finite diagnostic only.
