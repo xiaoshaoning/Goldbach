@@ -768,3 +768,5 @@ D3/D4 D8 TRACES (latest): D3 d8 p3 -6,-6,135,1494,-7236 (order>=3); D4 d8 p3 9,1
 HISTORICAL ROUTES 1-4 (latest): Fourier/stationary phase critical strata exponential; averaged large sieve plausible but no new input; Newton slopes mixed for p3, uniform p5/p7 no split; Katz reflection decomposes but no Frobenius phases. None gives uniform weighted trace bound.
 
 ATTEMPTS (a)/(b) (latest): averaged S2/q^n O(1) in lemma_bc tests max .82, diagonal dominates; target averaged S2<=q^{n+o} still needs large-sieve/Kuznetsov. Newton slopes mixed p3 but uniform p5/p7 -> no p-adic splitting. No FF improvement yet.
+
+FF ALTERNATIVE IDEAS (latest): new note FF_BOUNDARY_ALTERNATIVE_IDEAS.md records six ideas tried (FF BV/averaged S2, Fourier monic, Vaughan coprime, L-moment, local complex/affine fibration, threshold/twin). None closes Lemma BC; averaged S2/Off remains most promising but reduces to prime-pair growing modulus.
